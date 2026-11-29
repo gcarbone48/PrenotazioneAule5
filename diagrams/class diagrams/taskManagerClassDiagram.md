@@ -23,10 +23,6 @@ classDiagram
 
     + TaskManager(String path)
     
-    %% getter
-    + getGestoreAule() GestoreAule
-    + getGestoreDocenti() GestoreDocenti
-    + getGestorePrenotazioni() GestorePrenotazioni
 
     %% qui contatta il fileManager 
 
