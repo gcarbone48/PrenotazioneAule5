@@ -21,10 +21,8 @@ import java.util.UUID;
  * @invariant dataInizio != null && dataFine != null && !dataFine.isBefore(dataInizio)
  * @invariant oraInizio != null && oraFine != null && oraFine.isAfter(oraInizio)
  * @invariant idSerie != null && !idSerie.isEmpty()
- * @invariant !ricorrente implica dataFine.equals(dataInizio)
+ * @invariant !ricorrente => dataFine.equals(dataInizio)
  */
-
-
 public class Prenotazione implements Serializable, Comparable<Prenotazione>{
     /** aula oggetto della prenotazione */
     private final Aula aula;
@@ -64,8 +62,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      * @pre !ricorrente || (dataFine != null && dataFine.isAfter(dataInizio))
      *
      * @post isRicorrente() == ricorrente
-     * @post !isRicorrente() implica getDataFine().equals(getDataInizio())
-     * @post isRicorrente() implica getDataFine().equals(dataFine)
+     * @post !isRicorrente() => getDataFine().equals(getDataInizio())
+     * @post isRicorrente() => getDataFine().equals(dataFine)
      * @post getIdSerie() != null && !getIdSerie().isEmpty()
      *
      * @param aula aula da prenotare
@@ -78,7 +76,6 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      * @param oraFine orario di fine dell'occupazione
      * @param ricorrente indica se la prenotazione fa parte di una serie ricorrente
      */
-    
     public Prenotazione(Aula aula, Docente docente, TipoAttivita attivita,  String nomeAttivita, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente) {
         this.aula = aula;
         this.docente = docente;
@@ -122,8 +119,6 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      * @param oraFine orario di fine delle singole occorrenze
      * @param idSerie identificativo univoco (es. UUID) condiviso dalla serie
      */
-    
-
     public Prenotazione(Aula aula, Docente docente, TipoAttivita attivita, String nomeAttivita, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, String idSerie) {
         this.aula = aula;
         this.docente = docente;
@@ -142,109 +137,94 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      * 
      * @return oggetto Aula prenotato
      */
-    
     public Aula getAula() {
         return aula;
     }
     
     /**
      * @brief Restituisce il docente responsabile della prenotazione.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return oggetto Docente responsabile
      */
-
     public Docente getDocente() {
         return docente;
     }
     
     /**
      * @brief Restituisce la tipologia dell'attività.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return elemento dell'enumerazione TipoAttivita
      */
-
     public TipoAttivita getAttivita() {
         return attivita;
     }
     
     /**
      * @brief Restituisce la data di inizio della prenotazione.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return LocalDate di inizio
      */
-
     public LocalDate getDataInizio() {
         return dataInizio;
     }
     
     /**
      * @brief Restituisce la data di fine della prenotazione.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return LocalDate di fine
      */
-
     public LocalDate getDataFine() {
         return dataFine;
     }
     
     /**
      * @brief Restituisce l'orario di inizio della prenotazione.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return LocalTime di inizio
      */
-
     public LocalTime getOraInizio() {
         return oraInizio;
     }
     
     /**
      * @brief Restituisce l'orario di fine della prenotazione.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return LocalTime di fine
      */
-
     public LocalTime getOraFine() {
         return oraFine;
     }
     
     /**
      * @brief Indica se la prenotazione fa parte di una serie ricorrente.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return true se la prenotazione è ricorrente, false altrimenti
      */
-
     public boolean isRicorrente() {
         return ricorrente;
     }
     
     /**
      * @brief Restituisce l'identificativo univoco della serie di appartenenza.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return stringa idSerie 
      */
-
     public String getIdSerie() {
         return idSerie;
     }
     
     /**
      * @brief Restituisce il nome descrittivo dell'attività.
-     * 
+     * @post Lo stato dell'oggetto rimane invariato
      * @return stringa contenente il nome dell'attività
      */
-
     public String getNomeAttivita() {
         return nomeAttivita;
     }
     
 /**
      * @brief il metodo effettua un controllo su data di inizio e ora di fine,
-     * comparandole con la data e ora di esecuzione del metodo. Se la prenotazione
-     * risulta scaduta, cioè se è terminata nel momento in cui si esegue il
-     * metodo (come definito nel SRS), il metodo restituisce true. 
-     * Il confronto avviene con dataInizio e oraFine perchè sia per prenotazione
-     * singola che per prenotazione ricorrente, dataInizio indica anche la data
-     * di fine della singola occorrenza
+     * comparandole con la data e ora di esecuzione del metodo. 
      * @pre Nessuna
      * 
      * @post Restituisce true se (dataInizio, oraFine) è precedente al timestamp
@@ -259,9 +239,10 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
     /**
      * @brief Calcola il codice hash della prenotazione su dataInizio, oraInizio
      * e idSerie
-     * In questo modo due prenotazioni sono diverse se:
-     * 1) hanno id diverso
-     * 2) hanno id uguale ma cadono in giorni diversi (serie)
+     * @pre Nessuna (oggetto già costruito e rispetta gli invarianti di classe)
+     * @post Il valore restituito dipende solo da dataInizio, oraInizio e idSerie
+     * @post Se x.equals(y) allora x.hashCode() == y.hashCode()
+     * @post Il metodo è deterministico
      * @return Valore hash della prenotazione.
      */
     @Override
@@ -299,17 +280,19 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
     public int compareTo(Prenotazione o) {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
-    
+
+        
     /**
      * @brief Restituisce una rappresentazione testuale dettagliata della prenotazione.
      * 
      * @return stringa contenente i valori di tutti gli attributi della prenotazione
      */
-
     @Override
     public String toString() {
-        return "Prenotazione{" + "aula=" + aula + ", docente=" + docente + ", attivita=" + attivita + ", dataInizio=" + dataInizio + ", dataFine=" + dataFine + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", idSerie=" + idSerie + '}';
+        return "Prenotazione{" + "aula=" + aula + ", docente=" + docente + ", attivita=" + attivita + ", nomeAttivita=" + nomeAttivita + ", dataInizio=" + dataInizio + ", dataFine=" + dataFine + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", idSerie=" + idSerie + '}';
     }
+
+
     
     
 }
