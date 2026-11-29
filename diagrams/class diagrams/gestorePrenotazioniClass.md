@@ -15,8 +15,8 @@ classDiagram
         - final LocalDate dataInizio
         - final LocalDate dataFine
         - final LocalTime oraInizio
-        - final LocalTime oraFine
-        - final boolean isRicorrente
+        - final LocalTime oraFine    
+        - final boolean ricorrente
         - final String idSerie     
         %% codice interno x controlli nostri
     }
