@@ -57,7 +57,7 @@ classDiagram
         %% aula == null / docente == null --> === visualizzaPrenotazioniDefault()
         + filtraPrenotazioni(Aula a, Docente d) List~Prenotazione~
 
-
+        + toString() String
     }
 
     class EsitoPrenotazione {

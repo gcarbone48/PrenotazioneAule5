@@ -195,4 +195,20 @@ public class GestorePrenotazioni implements Serializable{
     public List<Prenotazione> filtraPrenotazioni(Aula a, Docente d){
         return null;
     }
+
+    /**
+     * @brief Restituisce una rappresentazione testuale del gestore e delle
+     * prenotazioni contenute
+     * 
+     * @post Lo stato dell'oggetto rimane invariato
+     * 
+     * @return stringa formattata con i dettagli del gestore
+     */
+    
+    @Override
+    public String toString() {
+        return "GestorePrenotazioni{" + "prenotazioni=" + prenotazioni + '}';
+    }
+    
+    
 }

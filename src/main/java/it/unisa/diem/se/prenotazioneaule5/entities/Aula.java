@@ -8,7 +8,7 @@ import java.io.Serializable;
  *  Un'aula è costituita da un codice identificativo univoco, un nome, l'edificio a cui appartiene,
  *  il piano in cui è collocata e la sua capienza massima
  * 
- *  @invariant id != null
+ *  @invariant id != null && !id.isBlank()
  *  @invariant nome != null
  *  @invariant edificio != null
  *  @invariant piano != null
@@ -68,7 +68,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief cosente di ottenere l'edificio a cui appartiene l'aula su cui è chiamato
+     * @brief consente di ottenere l'edificio a cui appartiene l'aula su cui è chiamato
      *        il metodo
      * 
      * @return edificio a cui appartiene
@@ -80,7 +80,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief consente di ottenere il piano in cui è collocata l'aula su cui è chiamato
+     * @brief Consente di ottenere il piano in cui è collocata l'aula su cui è chiamato
      *        il metodo
      * 
      * @return piano in cui è collocata
@@ -92,7 +92,7 @@ public class Aula implements Serializable {
     }
     
     /**
-     * @brief consente di ottenere il nome dell'aula su cui è chiamato il metodo
+     * @brief Consente di ottenere il nome dell'aula su cui è chiamato il metodo
      * 
      * @return nome dell'aula
      * 
@@ -103,7 +103,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief consente di ottenere la capienza massima dell'aula su cui è chiamato il metodo
+     * @brief Consente di ottenere la capienza massima dell'aula su cui è chiamato il metodo
      * 
      * @return capienza massima
      * 
@@ -114,13 +114,14 @@ public class Aula implements Serializable {
     }
 
     /**
-     * @brief cosente di settare il codice identificativo univoco dell'aula
+     * @brief Consente di settare il codice identificativo univoco dell'aula
      * 
      * @param id nuovo codice identificativo univoco
      * 
      * @pre id != null
      * 
-     * @post this.id = id
+     * @post this.id == id
+     * @post Gli altri attributi restano invariati
      */
     public void setId(String id) {
         this.id = id;
@@ -134,6 +135,7 @@ public class Aula implements Serializable {
      * @pre nome != null
      * 
      * @post this.nome = nome
+     * @post Gli altri attributi restano invariati
      */
     public void setNome(String nome) {
         this.nome = nome;
@@ -147,6 +149,7 @@ public class Aula implements Serializable {
      * @pre edificio != null
      * 
      * @post this.edificio = edificio
+     * @post Gli altri attributi restano invariati
      */
     public void setEdificio(String edificio) {
         this.edificio = edificio;
@@ -160,6 +163,7 @@ public class Aula implements Serializable {
      * @pre piano != null
      * 
      * @post this.piano = piano
+     * @post Gli altri attributi restano invariati
      */
     public void setPiano(String piano) {
         this.piano = piano;
@@ -173,6 +177,7 @@ public class Aula implements Serializable {
      * @pre capienza > 0
      * 
      * @post this.capienza = capienza
+     * @post Gli altri attributi restano invariati
      */
     public void setCapienza(int capienza) {
         this.capienza = capienza;
@@ -181,7 +186,10 @@ public class Aula implements Serializable {
     /**
      * @brief Confronta se l'aula su cui è chiamato il metodo e l'oggetto passato come parametro sono uguali.
      *        Vengono considerati uguali se hanno lo stesso codice identificativo univoco. 
-     *  
+     * @pre Nessuna
+     * @post Restituisce true se e solo se l'oggetto passato ha lo stesso id
+     * dell'oggetto su cui è chiamato il metodo. Restituisce false se o == null
+     * oppure o non è istanza di Aula
      * @param o oggetto da confrontare con l'aula corrente
      * 
      * @return true se i due oggetti sono considerati uguali
