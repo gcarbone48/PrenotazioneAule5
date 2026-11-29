@@ -107,30 +107,13 @@ public class GestoreDocenti implements Serializable{
     }
     
     /**
-     * @brief Cerca i docenti in base al cognome (anche parziale e case-insensitive)
+     * @brief Legge una stringa e confronta cognome o email del docente per capire quale
+     * combacia
      * 
-     * @pre @p cognome != null
-     * @post Lo stato della collezione rimane invariato
-     * 
-     * @param cognome stringa o frammento di cognome da ricercare
-     * @return una List di oggetti Docente che soddisfano il criterio di ricerca
+     * @param query stringa contenente cognome o email (controllo in implementazione)
+     * @return docente che combacia con i parametri di ricerca
      */
-    
-    public List<Docente> ricercaCognome(String cognome){
-        return null;
-    }
-    
-    /**
-     * @brief Cerca i docenti in base all'indirizzo email (anche parziale e case-insensitive)
-     * 
-     * @pre email != null.
-     * @post Lo stato della collezione rimane invariato
-     * 
-     * @param email stringa o frammento di email da ricercare
-     * @return una List di oggetti Docente che soddisfano il criterio di ricerca
-     */
-    
-    public List<Docente> ricercaEmail(String email){
+    public List<Docente> ricercaDocente(String query){
         return null;
     }
 
@@ -141,7 +124,6 @@ public class GestoreDocenti implements Serializable{
      * 
      * @return stringa formattata con i dettagli del gestore
      */
-    
     @Override
     public String toString() {
         return "GestoreDocenti{" + "docenti=" + docenti + '}';
