@@ -51,38 +51,7 @@ public class TaskManager{
         this.fileManager = new FileManager(path);
     }
     
-    /**
-     * @brief Restituisce il GestoreAule
-     * 
-     * @return il gestoreAule
-     * 
-     * @post Lo stato dell'oggetto rimane invariato
-     */
-    public GestoreAule getGestoreAule(){
-        return this.gestoreAule;
-    }
-    
-    /**
-     * @brief Restituisce il GestoreDocenti
-     * 
-     * @return il gestoreDocenti
-     * 
-     * @post Lo stato dell'oggetto rimane invariato
-     */
-    public GestoreDocenti getGestoreDocenti() {
-        return gestoreDocenti;
-    }
 
-    /**
-     * @brief Restituisce il GestorePrenotazioni
-     * 
-     * @return il gestorePrenotazioni
-     * 
-     * @post Lo stato dell'oggetto rimane invariato
-     */
-    public GestorePrenotazioni getGestorePrenotazioni() {
-        return gestorePrenotazioni;
-    }
 
     /**
      * @brief Carica i dati dai file di persistenza tramite FileManager
