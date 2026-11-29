@@ -114,7 +114,7 @@ public class GestoreAule implements Serializable {
      * @post restituisce aule.get(id) o null se id è null o non è presente come
      * chiave della collezione
      * @post lo stato della collezione rimane invariato
-     * @post Modificare la lista restituita non altera la collezione del gestore
+     * 
      * @param id l'identificativo associato all'aula da cercare.
      * 
      * @return l'istanza di Aula corrispondente all'id;
