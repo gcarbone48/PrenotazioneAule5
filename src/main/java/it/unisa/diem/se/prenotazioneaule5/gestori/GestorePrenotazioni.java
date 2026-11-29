@@ -27,17 +27,29 @@ import java.util.TreeSet;
 public class GestorePrenotazioni implements Serializable{
     Map<LocalDate, TreeSet<Prenotazione>>  prenotazioni;
     
+    /**
+     * @brief Costruisce un gestore con le collezione di prenotazioni vuota
+     * @pre Nessuna
+     * @post prentoazioni != null && prenotazioni.isEmpty()
+     */
     public GestorePrenotazioni(){
         prenotazioni = new TreeMap<>();
     }
     
     /**
-     * @brief il metodo verifica che la prenotazione sia valida e la aggiunge
-     * alla collezione
+     * @brief aggiunge la prenotazione passata come parametro se aula e docente
+     * sono disponibili. Se p è ricorrente, vengono verificate e inserite tutte 
+     * le occorrenze settimanali comprese tra dataInizio e dataFine. 
+     * L'inserimento è atomico: se anche una sola occorrenza è in conflitto, non 
+     * viene inserita nessuna occorrenza.
      * @pre p != null 
-     * @post Se this.isAulaDisponibile() == true && 
-     * this.isDocenteDisponibile() == true
-     * @param p
+     * @post Se this.isAulaDisponibile() && this.isDocenteDisponibile(), per p
+     * e tutte le sue eventuali occorrenze, la prenotazione viene aggiunta alla 
+     * collezione. La collezione incrementa la propria dimensione
+     * @post Se !this.isAulaDisponibile() || !this.isDocenteDisponbile(), la prenotazione
+     * non viene aggiunta alla collezione. La collezione mantiene costante la 
+     * propria dimensione
+     * @param p la prenotazione da aggiungere
      * @return EsitoPrenotazione, enum che traduce l'esito dell'operazione
      * con un messaggio testuale
      */
@@ -45,36 +57,141 @@ public class GestorePrenotazioni implements Serializable{
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
+    /**
+     * @brief metodo che rimuove una prenotazione, o tutte le prenotazioni della
+     * stessa serie successive alla prenotazione passata dalla collezione
+     * @param p prenotazione di riferimento
+     * @param eliminaRicorrenza se true indica che è necessario eliminare
+     * tutte le occorrenze successive a p, della rispettiva serie di appartenenza
+     * @pre p != null
+     * @post se eliminaRicorrenza == false, e p è presente, allora
+     * p viene eliminata => la dimensione del TreeSet decrementa di 1
+     * Se eliminaRicorrenza == true, vengono eliminate p e tutte le prenotazioni
+     * successive a p, appartenenti alla stessa serie. La dimensione del treeSet
+     * decrementa di un intero positivo N
+     * @post se p non è presente, la collezione resta invariata
+     * @return esito dell'operazione, con relativo messaggio testuale
+     */
     public EsitoPrenotazione rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenza){
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
+    /**
+     * @brief rimuove le prenotazioni associate ad Aula a. Metodo da invocare
+     * quando un'aula viene eliminata dal sistema
+     * @pre a != null 
+     * @post La collezione non presenta alcuna prenotazione con Aula a ad essa
+     * associata
+     * @post Le prenotazioni di altre aule restano invariate
+     * @param a Aula di cui rimuovere le prenotazioni
+     * @return esito dell'operazione, con relativo messaggio testuale
+     */
     public EsitoPrenotazione rimuoviPrenotazioniAula(Aula a){
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
+    /**
+     * @brief rimuove le prenotazioni associate a Docente d. Metodo da invocare
+     * quando un docente viene eliminato dal sistema
+     * @pre d != null 
+     * @post La collezione non presenta alcuna prenotazione con Docente d ad essa
+     * associata
+     * @post Le prenotazioni di altri docenti restano invariate
+     * @param d Docente di cui rimuovere le prenotazioni
+     * @return esito dell'operazione, con relativo messaggio testuale
+     */
     public EsitoPrenotazione rimuoviPrenotazioniDocente(Docente d){
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
+    /**
+     * @brief Metodo che elimina le prenotazioni scadute, ossia tutte le prenotazioni
+     * per cui prenotazione.isScaduta() == true
+     * Metodo da chiamare in modo ricorrente prima di ogni visualizzazione
+     * @pre Nessuna
+     * @post Nessuna prenotazione della collezione restituisce true quando viene
+     * invocato isScaduta() su di essa
+     * @post Le prenotazioni non scadute restano invariate
+     * @post Le chiavi della mappa con TreeSet vuoto vengono eliminate
+     * @return 
+     */
     public EsitoPrenotazione rimuoviPrenotazioniScadute(){
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
+    /**
+     * @brief Il metodo verifica che l'aula passato sia disponibile in una
+     * data e fascia oraria
+     * L'aula è libera se nessuna prenotazione della stessa aula, nella data
+     * indicata, ha una fascia oraria che si sovrappone a [inizio, fine).
+     * Due fasce adiacenti (es. 9-11 e 11-13) non si sovrappongono.
+     * @pre a != null && data != null && inizio != null && fine != null
+     * @pre fine.isAfter(inizio)
+     * @post Restituisce true se e solo se non esiste una prenotazione con 
+     * Aula a in data e ora sovrapposta alla fascia richiesta
+     * @post La collezione rimane invariata
+     * @param a Aula di cui verificare la disponibilità
+     * @param data giorno di interesse
+     * @param inizio ora di inizio della fascia
+     * @param fine ora di fine della fascia
+     * @return true se l'aula è disponibile, false altrimenti
+     */
     public boolean isAulaDisponibile(Aula a, LocalDate data, LocalTime inizio,
                 LocalTime fine){
         return false;
     }
     
-    public boolean isDocenteDisponibile(Aula a, LocalDate data, LocalTime inizio,
+    /**
+     * @brief Il metodo verifica che l'aula passata sia disponibile in una data
+     * e fascia oraria
+     * Il docente è libero se non è responsabile di alcuna prenotazione, nella
+     * data indicata, con fascia oraria sovrapposta a [inizio, fine).
+     * @pre a != null && data != null && inizio != null && fine != null
+     * @pre fine.isAfter(inizio)
+     * @post Restituisce true se e solo se non esiste una prenotazione con 
+     * Docente d in data e ora sovrapposta alla fascia richiesta
+     * @post La collezione rimane invariata
+     * @param d Docente di cui verificare la disponibilità
+     * @param data giorno di interesse
+     * @param inizio ora di inizio della fascia
+     * @param fine ora di fine della fascia
+     * @return true se il docente è disponibile, false altrimenti
+     */
+    public boolean isDocenteDisponibile(Docente d, LocalDate data, LocalTime inizio,
                 LocalTime fine){
         return false;
     }
     
+    /**
+     * @brief Restituisce tutte le prenotazioni della collezione con ordinamento
+     * di default. L'ordinamento è per data e ora di inizio crescenti
+     * @pre Nessuna
+     * @post La collezione rimane invariata
+     * @post Il risultato contiene tutte e sole le prenotazioni della collezione
+     * Se la collezione è vuota, la lista restituita è vuota
+     * @post Modificare la lista non altera la collezione
+     * @return Lista ordinata delle prenotazioni
+     */
     public List<Prenotazione> visualizzaPrenotazioniDefault(){
         return null;
     }
     
+    /**
+     * @brief restituisce la lista delle prenotazioni filtrare per aula
+     * e/o docente. 
+     * I criteri nulli vengono ignorati: se a == null il filtro sull'aula non
+     * viene applicato, se d == null non viene applicato quello sul docente.
+     * Se entrambi sono null restituisce tutte le prenotazioni.
+     * @pre Nessuna
+     * @post La collezione originale rimane inalterata
+     * @post Ogni prenotazione interna alla lista soddisfa i parametri richiesti
+     * Se nessuna prenotazione della collezione soddisfa i requisiti, la lista
+     * è vuota
+     * @post La lista è ordinata per data e ora crescenti
+     * @param a aula da filtrare, o null
+     * @param d docente da filtrare, o null
+     * @return Lista ordinata delle prenotazioni filtrate
+     */
     public List<Prenotazione> filtraPrenotazioni(Aula a, Docente d){
         return null;
     }
