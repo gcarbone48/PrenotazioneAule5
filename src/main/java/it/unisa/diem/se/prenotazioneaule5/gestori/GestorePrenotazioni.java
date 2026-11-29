@@ -25,12 +25,12 @@ import java.util.TreeSet;
  */
 
 public class GestorePrenotazioni implements Serializable{
-    Map<LocalDate, TreeSet<Prenotazione>>  prenotazioni;
+    private Map<LocalDate, TreeSet<Prenotazione>>  prenotazioni;
     
     /**
      * @brief Costruisce un gestore con le collezione di prenotazioni vuota
      * @pre Nessuna
-     * @post prentoazioni != null && prenotazioni.isEmpty()
+     * @post prenotazioni != null && prenotazioni.isEmpty()
      */
     public GestorePrenotazioni(){
         prenotazioni = new TreeMap<>();
@@ -61,7 +61,7 @@ public class GestorePrenotazioni implements Serializable{
      * @brief metodo che rimuove una prenotazione, o tutte le prenotazioni della
      * stessa serie successive alla prenotazione passata dalla collezione
      * @param p prenotazione di riferimento
-     * @param eliminaRicorrenza se true indica che è necessario eliminare
+     * @param eliminaRicorrenze se true indica che è necessario eliminare
      * tutte le occorrenze successive a p, della rispettiva serie di appartenenza
      * @pre p != null
      * @post se eliminaRicorrenza == false, e p è presente, allora
@@ -72,7 +72,7 @@ public class GestorePrenotazioni implements Serializable{
      * @post se p non è presente, la collezione resta invariata
      * @return esito dell'operazione, con relativo messaggio testuale
      */
-    public EsitoPrenotazione rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenza){
+    public EsitoPrenotazione rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenze){
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
@@ -113,7 +113,7 @@ public class GestorePrenotazioni implements Serializable{
      * invocato isScaduta() su di essa
      * @post Le prenotazioni non scadute restano invariate
      * @post Le chiavi della mappa con TreeSet vuoto vengono eliminate
-     * @return 
+     * @return esito dell'operazione
      */
     public EsitoPrenotazione rimuoviPrenotazioniScadute(){
         return EsitoPrenotazione.PRENOTAZIONE_OK;
@@ -142,11 +142,11 @@ public class GestorePrenotazioni implements Serializable{
     }
     
     /**
-     * @brief Il metodo verifica che l'aula passata sia disponibile in una data
+     * @brief Il metodo verifica che il docente passato sia disponibile in una data
      * e fascia oraria
      * Il docente è libero se non è responsabile di alcuna prenotazione, nella
      * data indicata, con fascia oraria sovrapposta a [inizio, fine).
-     * @pre a != null && data != null && inizio != null && fine != null
+     * @pre d != null && data != null && inizio != null && fine != null
      * @pre fine.isAfter(inizio)
      * @post Restituisce true se e solo se non esiste una prenotazione con 
      * Docente d in data e ora sovrapposta alla fascia richiesta
@@ -177,7 +177,7 @@ public class GestorePrenotazioni implements Serializable{
     }
     
     /**
-     * @brief restituisce la lista delle prenotazioni filtrare per aula
+     * @brief restituisce la lista delle prenotazioni filtrate per aula
      * e/o docente. 
      * I criteri nulli vengono ignorati: se a == null il filtro sull'aula non
      * viene applicato, se d == null non viene applicato quello sul docente.
