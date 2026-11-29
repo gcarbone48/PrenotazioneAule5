@@ -43,21 +43,25 @@ classDiagram
 
     class EsitoAula {
         <<enumeration>>
-        %%esito corretto
+        
+        %%esito corretto    
         AULA_OK
+        
         %%restituita se l'aula passata non esiste
         AULA_INESISTENTE
+        
         %%restituita se l'id è già associato ad un'altra aula
         ID_DUPLICATO
+        
         %%restituita se l'aula passata è null
         AULA_NULL
-        DATI_NON_VALIDI
-        DATI_MANCANTI
-        CAPIENZA_NON_VALIDA
+        
         %%attributo privato immutabile che memorizza il testo descrittivo dell'esito
         - String messaggio
+        
         %%costruttore
         - EsitoAula(String messaggio)
+        
         %%metodo pubblico per accedere al testo descrittivo dell'esito
         + getMessaggio() String
     }
