@@ -220,7 +220,7 @@ public class TaskManager{
      *
      * @post Lo stato corrente rimane invariato.
      */
-    public List<Aula> filtraAule(String nome, String codice, String capienza) {
+    public List<Aula> filtraAule(String nome, String codice, int capienza) {
         return null;
     }
     
