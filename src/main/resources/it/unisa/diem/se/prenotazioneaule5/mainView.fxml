@@ -37,7 +37,7 @@
          <tabs>
 
             <!-- =========================== DOCENTI =========================== -->
-            <Tab fx:id="docentiTab" text="Aule">
+            <Tab fx:id="AuleTab" text="Aule">
                <content>
                   <VBox spacing="10.0">
                      <padding>
@@ -47,18 +47,26 @@
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                            <children>
                               <Label text="Cerca per" />
-                              <ChoiceBox fx:id="filtro_ricerca_aula" prefWidth="150.0" />
-                              <TextField promptText="Valore da cercare" />
-                              <Button mnemonicParsing="false" text="Cerca" />
+                              <ChoiceBox fx:id="filterRicercaAule" prefWidth="150.0" />
+                              <TextField fx:id="ricercaAuletf" promptText="Valore da cercare" />
+                              <Button fx:id="cercaAuleButton" mnemonicParsing="false" text="Cerca" />
                            </children></HBox>
                         <HBox prefHeight="27.0" prefWidth="1092.0">
                            <children>
-                              <Label text="Libere il " />
-                              <DatePicker fx:id="date" />
-                              <Label text="dalle" />
-                              <ChoiceBox fx:id="ora_inizio" prefHeight="25.0" prefWidth="70.0" />
-                              <Label text="alle" />
-                              <ChoiceBox fx:id="ora_fine" prefHeight="25.0" prefWidth="70.0" />
+                              <Label prefHeight="33.0" prefWidth="45.0" text="Libere il " />
+                              <DatePicker fx:id="datePickerAule" promptText="Data " />
+                              <Label prefHeight="51.0" prefWidth="25.0" text="dalle">
+                                 <HBox.margin>
+                                    <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <ChoiceBox fx:id="oraInizioAulaFilter" prefHeight="25.0" prefWidth="70.0" />
+                              <Label prefHeight="65.0" prefWidth="19.0" text="alle">
+                                 <HBox.margin>
+                                    <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <ChoiceBox fx:id="oraFineAulaFilter" prefHeight="25.0" prefWidth="70.0" />
                            </children>
                         </HBox>
                         <TableView fx:id="docentiTable" VBox.vgrow="ALWAYS">
@@ -66,11 +74,11 @@
                               <Label fx:id="docentiPlaceholder" />
                            </placeholder>
                            <columns>
-                              <TableColumn prefWidth="172.66665172576904" resizable="false" text="Codice" />
-                              <TableColumn prefWidth="285.33335876464844" text="Nome" />
-                              <TableColumn prefWidth="240.66659545898438" text="Edificio" />
-                              <TableColumn prefWidth="189.3333740234375" text="Piano" />
-                              <TableColumn prefWidth="202.6666259765625" text="Capienza" />
+                              <TableColumn fx:id="codiceAuleColumn" prefWidth="172.66665172576904" resizable="false" text="Codice" />
+                              <TableColumn fx:id="nomeAuleColumn" prefWidth="285.33335876464844" text="Nome" />
+                              <TableColumn fx:id="edificioAuleColumn" prefWidth="240.66659545898438" text="Edificio" />
+                              <TableColumn fx:id="pianoAuleColumn" prefWidth="189.3333740234375" text="Piano" />
+                              <TableColumn fx:id="capienzaAuleColumn" prefWidth="202.6666259765625" text="Capienza" />
                            </columns>
                         </TableView>
                         <HBox alignment="CENTER_RIGHT" spacing="10.0">
@@ -84,44 +92,78 @@
                   </VBox>
                </content>
             </Tab>
-            <Tab fx:id="docentiTab1" text="Docenti">
+            <Tab fx:id="docentiTab" text="Docenti">
                <content>
                   <VBox spacing="10.0">
                      <padding>
                         <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                      </padding>
                      <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Cerca per cognome o e-mail" />
+                              <TextField fx:id="ricercaDocenteField" promptText="Cognome o e-mail" />
+                              <Button fx:id="cercaDocentiButton" mnemonicParsing="false" text="Cerca" />
+                              <Button fx:id="azzeraDocentiButton" mnemonicParsing="false" text="Azzera" />
+                           </children>
+                        </HBox>
                         <TableView fx:id="docentiTable1" VBox.vgrow="ALWAYS">
                            <placeholder>
                               <Label fx:id="docentiPlaceholder1" />
                            </placeholder>
+                           <columns>
+                              <TableColumn fx:id="cognomeDocenteColumn" prefWidth="282.5" text="Cognome" />
+                              <TableColumn fx:id="nomeDocenteColumn" prefWidth="282.5" text="Nome" />
+                              <TableColumn fx:id="emailDocenteColumn" prefWidth="526.0" text="E-mail istituzionale" />
+                           </columns>
                         </TableView>
                         <HBox alignment="CENTER_RIGHT" spacing="10.0">
                            <children>
-                              <Button fx:id="aggiungiDocenteButton1" mnemonicParsing="false" onAction="#onAggiungiDocente" text="TEST" />
+                              <Button fx:id="aggiungiDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Aggiungi Docente" />
+                              <Button fx:id="rimuoviDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Rimuovi Docente" />
+                              <Button fx:id="modificaDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Modifica Docente" />
                            </children>
                         </HBox>
                      </children>
                   </VBox>
                </content>
             </Tab>
-            <Tab fx:id="docentiTab11" text="Prenotazioni">
+            <Tab fx:id="PrenotazioniTab" text="Prenotazioni">
                <content>
                   <VBox spacing="10.0">
                      <padding>
                         <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                      </padding>
                      <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Aula" />
+                              <ChoiceBox fx:id="aulaPickerPrenotazioni" prefWidth="150.0" />
+                              <Label text="Docente" />
+                              <ChoiceBox fx:id="docentePickerPrenotazione" prefWidth="150.0" />
+                              <Button fx:id="filterPrenotazioniButton" mnemonicParsing="false" text="Filtra" />
+                              <Button fx:id="azzeraPrenotazioniButton" mnemonicParsing="false" text="Azzera Filtri" />
+                           </children>
+                        </HBox>
                         <TableView fx:id="docentiTable11" VBox.vgrow="ALWAYS">
                            <placeholder>
                               <Label fx:id="docentiPlaceholder11" />
                            </placeholder>
+                           <columns>
+                              <TableColumn fx:id="dataPrenotazioneColumn" prefWidth="108.00000286102295" text="Data" />
+                              <TableColumn fx:id="inizioPrenotazioneColumn" prefWidth="100.0" text="Inizio" />
+                              <TableColumn fx:id="finePrenotazioneColumn" prefWidth="100.0" text="Fine" />
+                              <TableColumn fx:id="aulaPrenotazioneColumn" prefWidth="200.0" text="Aula" />
+                              <TableColumn fx:id="docentePrenotazioneColumn" prefWidth="200.0" text="Docente" />
+                              <TableColumn fx:id="tipoPrenotazioneColumn" prefWidth="100.0" text="Tipo" />
+                              <TableColumn fx:id="attivitaPrenotazioneColumn" prefWidth="170.0" text="Attività" />
+                              <TableColumn fx:id="ricorrentePrenotazioneColumn" prefWidth="112.0" text="Ricorrente" />
+                           </columns>
                         </TableView>
                         <HBox alignment="CENTER_RIGHT" spacing="10.0">
                            <children>
-                              <Button fx:id="aggiungiDocenteButton11" mnemonicParsing="false" onAction="#onAggiungiDocente" text="TEST" />
+                              <Button fx:id="nuovaPrenotazioneButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Nuova Prenotazione" />
+                              <Button fx:id="rimuoviPrenotazioneButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Rimuovi Prenotazione" />
                            </children>
                         </HBox>
                      </children>
