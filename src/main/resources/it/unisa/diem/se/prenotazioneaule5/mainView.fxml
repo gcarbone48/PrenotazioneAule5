@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="720.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.unidesk.gui.MainController">
+<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="720.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.unidesk.gui.MainController">
    <top>
       <VBox>
          <children>
@@ -36,7 +36,7 @@
       <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
          <tabs>
 
-            <!-- =========================== DOCENTI =========================== -->
+            <!-- =========================== AULE =========================== -->
             <Tab fx:id="AuleTab" text="Aule">
                <content>
                   <VBox spacing="10.0">
@@ -49,12 +49,13 @@
                               <Label text="Cerca per" />
                               <ChoiceBox fx:id="filterRicercaAule" prefWidth="150.0" />
                               <TextField fx:id="ricercaAuletf" promptText="Valore da cercare" />
-                              <Button fx:id="cercaAuleButton" mnemonicParsing="false" text="Cerca" />
-                           </children></HBox>
+                              <Button fx:id="cercaAuleButton" mnemonicParsing="false" onAction="#onCercaAule" text="Cerca" />
+                           </children>
+                        </HBox>
                         <HBox prefHeight="27.0" prefWidth="1092.0">
                            <children>
                               <Label prefHeight="33.0" prefWidth="45.0" text="Libere il " />
-                              <DatePicker fx:id="datePickerAule" promptText="Data " />
+                              <DatePicker fx:id="datePickerAule" editable="false" promptText="Data " />
                               <Label prefHeight="51.0" prefWidth="25.0" text="dalle">
                                  <HBox.margin>
                                     <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
@@ -83,15 +84,17 @@
                         </TableView>
                         <HBox alignment="CENTER_RIGHT" spacing="10.0">
                            <children>
-                              <Button fx:id="aggiungiAulaButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Aggiungi Aula" />
-                              <Button fx:id="rimuoviAulaButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Rimuovi Aula" />
-                              <Button fx:id="modificaAulaButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Modifica Aula" />
+                              <Button fx:id="aggiungiAulaButton" mnemonicParsing="false" onAction="#onAggiungiAula" text="Aggiungi Aula" />
+                              <Button fx:id="rimuoviAulaButton" mnemonicParsing="false" onAction="#onRimuoviAula" text="Rimuovi Aula" />
+                              <Button fx:id="modificaAulaButton" mnemonicParsing="false" onAction="#onModificaAula" text="Modifica Aula" />
                            </children>
                         </HBox>
                      </children>
                   </VBox>
                </content>
             </Tab>
+
+            <!-- =========================== DOCENTI =========================== -->
             <Tab fx:id="docentiTab" text="Docenti">
                <content>
                   <VBox spacing="10.0">
@@ -103,8 +106,8 @@
                            <children>
                               <Label text="Cerca per cognome o e-mail" />
                               <TextField fx:id="ricercaDocenteField" promptText="Cognome o e-mail" />
-                              <Button fx:id="cercaDocentiButton" mnemonicParsing="false" text="Cerca" />
-                              <Button fx:id="azzeraDocentiButton" mnemonicParsing="false" text="Azzera" />
+                              <Button fx:id="cercaDocentiButton" mnemonicParsing="false" onAction="#onCercaDocenti" text="Cerca" />
+                              <Button fx:id="azzeraDocentiButton" mnemonicParsing="false" onAction="#onAzzeraDocenti" text="Azzera" />
                            </children>
                         </HBox>
                         <TableView fx:id="docentiTable1" VBox.vgrow="ALWAYS">
@@ -120,14 +123,16 @@
                         <HBox alignment="CENTER_RIGHT" spacing="10.0">
                            <children>
                               <Button fx:id="aggiungiDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Aggiungi Docente" />
-                              <Button fx:id="rimuoviDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Rimuovi Docente" />
-                              <Button fx:id="modificaDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Modifica Docente" />
+                              <Button fx:id="rimuoviDocenteButton" mnemonicParsing="false" onAction="#onRimuoviDocente" text="Rimuovi Docente" />
+                              <Button fx:id="modificaDocenteButton" mnemonicParsing="false" onAction="#onModificaDocente" text="Modifica Docente" />
                            </children>
                         </HBox>
                      </children>
                   </VBox>
                </content>
             </Tab>
+
+            <!-- =========================== PRENOTAZIONI =========================== -->
             <Tab fx:id="PrenotazioniTab" text="Prenotazioni">
                <content>
                   <VBox spacing="10.0">
@@ -141,8 +146,8 @@
                               <ChoiceBox fx:id="aulaPickerPrenotazioni" prefWidth="150.0" />
                               <Label text="Docente" />
                               <ChoiceBox fx:id="docentePickerPrenotazione" prefWidth="150.0" />
-                              <Button fx:id="filterPrenotazioniButton" mnemonicParsing="false" text="Filtra" />
-                              <Button fx:id="azzeraPrenotazioniButton" mnemonicParsing="false" text="Azzera Filtri" />
+                              <Button fx:id="filterPrenotazioniButton" mnemonicParsing="false" onAction="#onFiltraPrenotazioni" text="Filtra" />
+                              <Button fx:id="azzeraPrenotazioniButton" mnemonicParsing="false" onAction="#onAzzeraPrenotazioni" text="Azzera Filtri" />
                            </children>
                         </HBox>
                         <TableView fx:id="docentiTable11" VBox.vgrow="ALWAYS">
@@ -162,8 +167,8 @@
                         </TableView>
                         <HBox alignment="CENTER_RIGHT" spacing="10.0">
                            <children>
-                              <Button fx:id="nuovaPrenotazioneButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Nuova Prenotazione" />
-                              <Button fx:id="rimuoviPrenotazioneButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Rimuovi Prenotazione" />
+                              <Button fx:id="nuovaPrenotazioneButton" mnemonicParsing="false" onAction="#onNuovaPrenotazione" text="Nuova Prenotazione" />
+                              <Button fx:id="rimuoviPrenotazioneButton" mnemonicParsing="false" onAction="#onRimuoviPrenotazione" text="Rimuovi Prenotazione" />
                            </children>
                         </HBox>
                      </children>
