@@ -189,7 +189,57 @@ public class TaskManager{
      *
      * @post Lo stato corrente rimane invariato.
      */
+    
+    /* SE VOGLIAMO POSSIAMO TENERLA. <---------------
     public List<Aula> filtraAule(String nome, String codice, int capienza) {
+        return null;
+    }*/
+    
+    /**
+     * @brief Restituisce una lista delle aule che hanno il nome compatibile a quello passato
+     * come parametro
+     * 
+     * @pre nome != null
+     * 
+     * @post Lo stato corrente rimane invariato
+     * 
+     * @param nome query sul nome dell'aula per il filtraggio
+     * 
+     * @return lista di aule filtrate
+     */
+    public List<Aula> filtraAuleNome(String nome){
+        return null;
+    }
+    
+    /**
+     * @brief Restituisce una lista delle aule che hanno il codice compatibile a quello passato
+     * come parametro
+     * 
+     * @pre codice != null
+     * 
+     * @post Lo stato corrente rimane invariato
+     * 
+     * @param codice query sul codice dell'aula per il filtraggio
+     * 
+     * @return lista di aule filtrate
+     */
+    public List<Aula> filtraAuleCodice(String codice){
+        return null;
+    }
+    
+    /**
+     * @brief Restituisce una lista delle aule che hanno uan capienza compatibile a quella passata
+     * come parametro
+     * 
+     * @pre n > 0
+     * 
+     * @post Lo stato corrente rimane invariato
+     * 
+     * @param n query sulla capienza dell'aula per il filtraggio
+     * 
+     * @return lista di aule filtrate
+     */
+    public List<Aula> filtraAuleCapienza(int n){
         return null;
     }
     
