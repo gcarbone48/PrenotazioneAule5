@@ -34,28 +34,39 @@ classDiagram
             + setNome(String nome) void
             + getCognome() String
             + setCognome(String cognome) void
-            + equals(Object o) boolean
             + hashCode() int
+            + equals(Object o) boolean
+            + compareTo(Docente altro) int
             + toString() String
         }
 
         class Prenotazione {
-            - Aula aula
-            - Docente docente
-            - LocalDate dataInizio
-            - LocalTime oraInizio
-            - LocalTime oraFine
-            - TipoAttivita attivita
-            + Prenotazione(Aula aula, Docente docente, LocalDate dataInizio, LocalTime oraInizio, LocalTime oraFine, TipoAttivita attivita)
+            - final Aula aula
+            - final Docente docente
+            - final TipoAttivita attivita
+            - final String nomeAttivita
+            - final LocalDate dataInizio
+            - final LocalDate dataFine
+            - final LocalTime oraInizio
+            - final LocalTime oraFine
+            - final boolean ricorrente
+            - final String idSerie
+            + Prenotazione(Aula aula, Docente docente, TipoAttivita attivita, String nomeAttivita, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente)
+            + Prenotazione(Aula aula, Docente docente, TipoAttivita attivita, String nomeAttivita, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, String idSerie)
             + getAula() Aula
             + getDocente() Docente
+            + getAttivita() TipoAttivita
             + getDataInizio() LocalDate
+            + getDataFine() LocalDate
             + getOraInizio() LocalTime
             + getOraFine() LocalTime
-            + getAttivita() TipoAttivita
-            + compareTo(Prenotazione o) int
-            + equals(Object o) boolean
+            + isRicorrente() boolean
+            + getIdSerie() String
+            + getNomeAttivita() String
+            + isScaduta() boolean
             + hashCode() int
+            + equals(Object obj) boolean
+            + compareTo(Prenotazione o) int
             + toString() String
         }
 
@@ -64,7 +75,8 @@ classDiagram
             LEZIONE
             ESAME
             SEMINARIO
-            RIUNIONE
+            LAUREA
+            ALTRO
         }
     }
 
@@ -79,6 +91,7 @@ classDiagram
     Serializable <|.. Aula
     Serializable <|.. Docente
     Serializable <|.. Prenotazione
+    Comparable <|.. Docente
     Comparable <|.. Prenotazione
 
     Prenotazione "*" --> "1" Aula : aula
