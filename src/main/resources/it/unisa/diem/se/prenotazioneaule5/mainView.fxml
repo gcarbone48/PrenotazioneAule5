@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="720.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.unidesk.gui.MainController">
+<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaula5.gui.Controller">
    <top>
       <VBox>
          <children>
@@ -89,6 +89,11 @@
                               <Button fx:id="modificaAulaButton" mnemonicParsing="false" onAction="#onModificaAula" text="Modifica Aula" />
                            </children>
                         </HBox>
+                        <HBox prefHeight="14.0" prefWidth="871.0">
+                           <children>
+                              <Label fx:id="lblResultAule" text="ResultAule" />
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
                </content>
@@ -125,6 +130,11 @@
                               <Button fx:id="aggiungiDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="Aggiungi Docente" />
                               <Button fx:id="rimuoviDocenteButton" mnemonicParsing="false" onAction="#onRimuoviDocente" text="Rimuovi Docente" />
                               <Button fx:id="modificaDocenteButton" mnemonicParsing="false" onAction="#onModificaDocente" text="Modifica Docente" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="13.0" prefWidth="871.0">
+                           <children>
+                              <Label fx:id="lblResultDocenti" text="ResultDocenti" />
                            </children>
                         </HBox>
                      </children>
@@ -169,6 +179,11 @@
                            <children>
                               <Button fx:id="nuovaPrenotazioneButton" mnemonicParsing="false" onAction="#onNuovaPrenotazione" text="Nuova Prenotazione" />
                               <Button fx:id="rimuoviPrenotazioneButton" mnemonicParsing="false" onAction="#onRimuoviPrenotazione" text="Rimuovi Prenotazione" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="0.0" prefWidth="871.0">
+                           <children>
+                              <Label fx:id="lblResultPrenotazione" text="ResultPrenotazione" />
                            </children>
                         </HBox>
                      </children>
