@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<DialogPane prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaula5.gui.controllerPrenotazioni">
    <buttonTypes>
       <ButtonType fx:constant="CANCEL" />
       <ButtonType fx:constant="OK" />

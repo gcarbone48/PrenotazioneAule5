@@ -25,7 +25,7 @@ import javafx.scene.control.TextField;
  *
  * @author Giovanni
  */
-public class Controller implements Initializable {
+public class controllerMain implements Initializable {
 
     @FXML
     private TabPane tabPane;
@@ -64,6 +64,8 @@ public class Controller implements Initializable {
     @FXML
     private Button modificaAulaButton;
     @FXML
+    private Label lblResultAule;
+    @FXML
     private Tab docentiTab;
     @FXML
     private TextField ricercaDocenteField;
@@ -87,6 +89,8 @@ public class Controller implements Initializable {
     private Button rimuoviDocenteButton;
     @FXML
     private Button modificaDocenteButton;
+    @FXML
+    private Label lblResultDocenti;
     @FXML
     private Tab PrenotazioniTab;
     @FXML
@@ -121,10 +125,6 @@ public class Controller implements Initializable {
     private Button nuovaPrenotazioneButton;
     @FXML
     private Button rimuoviPrenotazioneButton;
-    @FXML
-    private Label lblResultAule;
-    @FXML
-    private Label lblResultDocenti;
     @FXML
     private Label lblResultPrenotazione;
 
