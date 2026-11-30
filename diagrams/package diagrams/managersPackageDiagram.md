@@ -34,10 +34,11 @@ classDiagram
 
         class EsitoTm {
             <<enumeration>>
-            SUCCESSO
+            SUCCESS
             ERRORE_IO
-            ERRORE_FORMATO
-            OPERAZIONE_FALLITA
+            ERRORE_SALVATAGGIO
+            ERRORE_CARICAMENTO
+            DATI_NON_VALIDI
         }
     }
 
