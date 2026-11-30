@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="720.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.unidesk.gui.MainController">
+   <top>
+      <VBox>
+         <children>
+            <Label text="UniDesk">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+               <padding>
+                  <Insets bottom="2.0" left="16.0" right="16.0" top="12.0" />
+               </padding>
+            </Label>
+            <Label text="Gestione aule e prenotazioni">
+               <padding>
+                  <Insets bottom="10.0" left="16.0" right="16.0" />
+               </padding>
+            </Label>
+            <Separator />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+
+            <!-- =========================== DOCENTI =========================== -->
+            <Tab fx:id="docentiTab" text="PROVA">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" />
+                        <TableView fx:id="docentiTable" VBox.vgrow="ALWAYS">
+                           <placeholder>
+                              <Label fx:id="docentiPlaceholder" />
+                           </placeholder>
+                        </TableView>
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <Button fx:id="aggiungiDocenteButton" mnemonicParsing="false" onAction="#onAggiungiDocente" text="TEST" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+         </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <VBox />
+   </bottom>
+</BorderPane>
