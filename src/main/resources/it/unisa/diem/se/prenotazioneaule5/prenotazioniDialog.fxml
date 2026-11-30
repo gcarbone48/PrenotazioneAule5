@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<DialogPane prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <buttonTypes>
       <ButtonType fx:constant="CANCEL" />
       <ButtonType fx:constant="OK" />
@@ -63,23 +63,23 @@
                   <Label text="Data inizio / Data fine" GridPane.rowIndex="5" />
                   <Label text="Ora inizio / Ora fine" GridPane.rowIndex="6" />
                   
-                  <TextField promptText="Es. Lezione Ingegneria del Software" GridPane.columnIndex="1" />
-                  <ComboBox maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <ComboBox maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <ComboBox maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <TextField fx:id="tfNPnomeAttivita" promptText="Es. Lezione Ingegneria del Software" GridPane.columnIndex="1" />
+                  <ComboBox fx:id="cbNPtipoAttivita" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <ComboBox fx:id="cbNPdocente" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="cbNPaula" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <CheckBox fx:id="chbNPricorrente" mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                   
                   <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
                      <children>
-                        <DatePicker maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-                        <DatePicker maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                        <DatePicker fx:id="dpNPdataInizio" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                        <DatePicker fx:id="dpNPdataFine" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
                      </children>
                   </HBox>
                   
                   <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
                      <children>
-                        <ComboBox maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-                        <ComboBox maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="cbNPoraInizio" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="cbNPoraFine" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
                      </children>
                   </HBox>
                </children>
