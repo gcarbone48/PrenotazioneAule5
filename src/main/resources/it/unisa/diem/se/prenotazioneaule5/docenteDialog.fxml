@@ -74,7 +74,7 @@
    <bottom>
       <HBox alignment="CENTER_RIGHT" prefHeight="69.0" prefWidth="600.0" style="-fx-background-color: #f4f4f4;" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="btnSalvaDocente" mnemonicParsing="false" onAction="#salvaNDocente" text="Salva Docente">
+            <Button fx:id="btnSalvaDocente" mnemonicParsing="false" onAction="#salvaNDocente" text="OK">
                <HBox.margin>
                   <Insets right="15.0" />
                </HBox.margin>
