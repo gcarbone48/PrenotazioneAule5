@@ -1,6 +1,5 @@
 ```mermaid
-%% Package managers e gestori
-%% Package managers e gestori
+%% Package manager, gestori ed eccezioni
 classDiagram
     namespace it.unisa.diem.se.prenotazioneaule5.managers {
         class TaskManager
@@ -10,15 +9,6 @@ classDiagram
         class GestoreAule
         class GestoreDocenti
         class GestorePrenotazioni
-    }
-
-    namespace it.unisa.diem.se.prenotazioneaule5.entities {
-        class Aula
-        class Docente
-        class Prenotazione
-        class EsitoAula
-        class EsitoPrenotazione
-        class EsitoDocente
     }
 
     namespace it.unisa.diem.se.prenotazioneaule5.managers.eccezioni {
@@ -34,10 +24,5 @@ classDiagram
 
     TaskManager --> PersistenzaException
 
-    GestoreAule --> Aula
-    GestoreAule --> EsitoAula
-    GestoreDocenti --> Docente
-    GestoreDocenti --> EsitoDocente
-    GestorePrenotazioni --> Prenotazione
-    GestorePrenotazioni --> EsitoPrenotazione
+
 ```
