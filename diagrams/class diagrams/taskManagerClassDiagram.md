@@ -59,7 +59,7 @@ classDiagram
     %% wrapping di GestorePrenotazioni
 
     + aggiungiPrenotazioneTm(Prenotazione p) EsitoTm
-    + rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenza) EsitoTm
+    + rimuoviPrenotazioneTm(Prenotazione p, boolean eliminaRicorrenza) EsitoTm
     + getListaPrenotazioniAttive() List~Prenotazione~
     + filtraPrenotazioni(Aula a, Docente d) List~Prenotazione~
     
