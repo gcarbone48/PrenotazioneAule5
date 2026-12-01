@@ -330,7 +330,7 @@ public class TaskManager{
      *
      * @return Esito dell'operazione.
      */
-    public EsitoTm rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenza) {
+    public EsitoTm rimuoviPrenotazioneTm(Prenotazione p, boolean eliminaRicorrenza) {
         return EsitoTm.SUCCESS;
     }
     
