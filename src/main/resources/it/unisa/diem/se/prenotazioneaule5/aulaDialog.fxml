@@ -56,11 +56,11 @@
                   <Label text="Piano" GridPane.rowIndex="3" />
                   <Label text="Capienza" GridPane.rowIndex="4" />
                   
-                  <TextField fx:id="codiceField" promptText="Es. AB1234" GridPane.columnIndex="1" />
-                  <TextField fx:id="nomeField" promptText="Es. Aula Magna" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <TextField fx:id="edificioField" promptText="Es. Edificio F" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField fx:id="pianoField" promptText="Es. 4" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <TextField fx:id="capienzaField" promptText="Es. 120" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <TextField fx:id="tfNAcodice" promptText="Es. AB1234" GridPane.columnIndex="1" />
+                  <TextField fx:id="tfNAnome" promptText="Es. Aula Magna" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="tfNAedificio" promptText="Es. Edificio F" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="tfNApiano" promptText="Es. 4" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField fx:id="tfNAcapienza" promptText="Es. 120" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                </children>
             </GridPane>
             <Label fx:id="erroreLabel" text="Label" textFill="#b3261e" visible="false" wrapText="true" />
