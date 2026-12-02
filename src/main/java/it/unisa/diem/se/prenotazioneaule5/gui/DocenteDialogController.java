@@ -31,6 +31,8 @@ public class DocenteDialogController implements Initializable {
     private TextField tfNDCognomeDocente;
     @FXML
     private TextField tfNDEmailDocente;
+    @FXML
+    private Label erroreLbl;
 
     /**
      * @brief Inizializza il controller della classe.
@@ -43,6 +45,16 @@ public class DocenteDialogController implements Initializable {
         // TODO
     }    
     
+    /**
+     * @bried Inizializza i campi del form con i dati di un docente esistente (Modalità modifica)
+     * 
+     * @param docente Il docente selezionato dalla tabella da modificare
+     */
+    public void initData(Docente docente){
+        return;
+    }
+            
+           
     /**
      * @brief Legge i campi di input e restituisce un nuovo oggetto Docente.
      * @return Un'istanza di Docente popolata con i dati inseriti dall'utente.

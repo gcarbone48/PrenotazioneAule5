@@ -39,13 +39,22 @@ public class AulaDialogController implements Initializable {
     @FXML
     private TextField tfNAcapienza;
     @FXML
-    private Label erroreLabel;
+    private Label erroreLbl;
 
     /**
      * @brief Inizializza il controller della classe.
      * @param url L'ubicazione per risolvere i percorsi relativi, o null.
      * @param rb Le risorse utilizzate per localizzare l'oggetto root, o null.
      */
+    
+    /**
+     * @bried Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica)
+     * 
+     * @param docente L'aula selezionata dalla tabella da modificare
+     */
+    public void initData(Aula aula){
+        return;
+    }
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {

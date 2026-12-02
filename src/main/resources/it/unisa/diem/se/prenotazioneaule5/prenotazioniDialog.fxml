@@ -84,7 +84,7 @@
                   </HBox>
                </children>
             </GridPane>
-            <Label fx:id="lblErrore" textFill="#b3261e" visible="false" wrapText="true" />
+            <Label fx:id="erroreLbl" textFill="#b3261e" visible="false" wrapText="true" />
          </children>
       </VBox>
    </content>
