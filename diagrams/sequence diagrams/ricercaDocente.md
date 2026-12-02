@@ -15,15 +15,15 @@
            alt param == null || param.trim().isEmpty()
                GD ->> GD: listaOrdinata()
                activate GD
-               GD -->> GD: risultati: List~Docente~
+               GD -->> GD: risultati: List<Docente>
                deactivate GD
             else param non vuoto
         Note over GD: Normalizza param (rimuove spazi, lowercase)<br/>e filtra docenti per cognome o e-mail<br/>mantenendo l'ordinamento del TreeSet
     end
 
-    GD -->> TM: risultati: List~Docente~
+    GD -->> TM: risultati: List<Docente>
     deactivate GD
 
-    TM -->> Operatore: risultati: List~Docente~
+    TM -->> Operatore: risultati: List<Docente>
     deactivate TM
 ```
