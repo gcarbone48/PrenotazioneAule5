@@ -163,12 +163,13 @@ public class GestorePrenotazioni implements Serializable{
     }
     
     /**
-     * @brief Restituisce tutte le prenotazioni della collezione con ordinamento
-     * di default. L'ordinamento è per data e ora di inizio crescenti
+     * @brief Restituisce tutte le prenotazioni attive della collezione con 
+     * ordinamento di default. L'ordinamento è per data e ora di inizio crescenti
      * @pre Nessuna
      * @post La collezione rimane invariata
-     * @post Il risultato contiene tutte e sole le prenotazioni della collezione
-     * Se la collezione è vuota, la lista restituita è vuota
+     * @post Il risultato contiene tutte e sole le prenotazioni attive della 
+     * collezione. Se la collezione non contiene prenotazioni non scadute, 
+     * la lista restituita è vuota
      * @post Modificare la lista non altera la collezione
      * @return Lista ordinata delle prenotazioni
      */
@@ -182,6 +183,10 @@ public class GestorePrenotazioni implements Serializable{
      * I criteri nulli vengono ignorati: se a == null il filtro sull'aula non
      * viene applicato, se d == null non viene applicato quello sul docente.
      * Se entrambi sono null restituisce tutte le prenotazioni.
+     * @details aula == null && docente != null --> filtra docente
+     *          aula != null && docente == null --> filtra aula
+     *          aula != null && docente != null --> filtra x entrambi
+     *          aula == null && docente == null --> viene mostra la lista completa
      * @pre Nessuna
      * @post La collezione originale rimane inalterata
      * @post Ogni prenotazione interna alla lista soddisfa i parametri richiesti
