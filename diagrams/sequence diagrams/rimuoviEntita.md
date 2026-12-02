@@ -1,7 +1,7 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Attore as Attore / GUI
+    actor Attore as Operatore
     participant TM as TaskManager
     participant GE as GestoreEntità<br/>(GestoreDocenti / GestoreAule)
     participant GP as GestorePrenotazioni
