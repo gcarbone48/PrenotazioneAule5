@@ -1,8 +1,9 @@
-%% Diagramma di sequenza: rimozione prenotazione con rollback (fix deactivate FM)
+```mermaid
+%% Diagramma di sequenza: rimozione prenotazione (solo caso di successo)
 sequenceDiagram
     autonumber
     actor Operatore
-    participant TM as :TaskManager
+    participant TM as taskManager:TaskManager
     participant GP as gestorePrenotazione:GestorePrenotazione
     participant P as p:Prenotazione
     participant Pi as pi:Prenotazione
@@ -10,8 +11,6 @@ sequenceDiagram
 
     Operatore ->> TM: rimuoviPrenotazioneTm(p, eliminaRicorrenze)
     activate TM
-
-    Note over TM: Inizializza lista backupRimosse = []
 
     opt eliminaRicorrenze == true
         TM ->> P: isRicorrente()
@@ -45,47 +44,24 @@ sequenceDiagram
             opt idSerieCorrente == idSerieTarget
                 TM ->> GP: rimuoviPrenotazione(pi)
                 activate GP
-                GP -->> TM: EsitoPrenotazione
+                GP -->> TM: PRENOTAZIONE_OK
                 deactivate GP
-
-                opt EsitoPrenotazione == PRENOTAZIONE_OK
-                    Note over TM: backupRimosse.add(pi)
-                end
             end
         end
 
     else eliminaRicorrenze == false || ricorrente == false
         TM ->> GP: rimuoviPrenotazione(p)
         activate GP
-        GP -->> TM: EsitoPrenotazione
+        GP -->> TM: PRENOTAZIONE_OK
         deactivate GP
-
-        opt EsitoPrenotazione == PRENOTAZIONE_OK
-            Note over TM: backupRimosse.add(p)
-        end
     end
 
-    %% Salvataggio su file
+    %% Salvataggio su file (solo caso positivo)
     TM ->> FM: salvaPrenotazioni()
     activate FM
-
-    alt salvataggio riuscito
-        FM -->> TM: void
-    else lancia ScritturaException
-        FM --x TM: ScritturaException
-    end
+    FM -->> TM: void
     deactivate FM
 
-    %% Gestione esito e rollback
-    alt salvataggio riuscito
-        Note over TM: esitoFinale = SUCCESS
-    else ScritturaException
-        loop per ogni elem in backupRimosse
-            TM ->> GP: aggiungiPrenotazione(elem)
-        end
-
-        Note over TM: esitoFinale = ERRORE_SALVATAGGIO
-    end
-
-    TM -->> Operatore: esitoFinale
+    TM -->> Operatore: SUCCESS
     deactivate TM
+```
