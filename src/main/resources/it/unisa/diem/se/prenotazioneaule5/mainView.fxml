@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaula5.gui.controllerMain">
+<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaula5.gui.controllerMain">
    <top>
       <VBox>
          <children>
@@ -70,9 +70,9 @@
                               <ChoiceBox fx:id="oraFineAulaFilter" prefHeight="25.0" prefWidth="70.0" />
                            </children>
                         </HBox>
-                        <TableView fx:id="docentiTable" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="auleTable" VBox.vgrow="ALWAYS">
                            <placeholder>
-                              <Label fx:id="docentiPlaceholder" />
+                              <Label fx:id="aulaPlaceholder" />
                            </placeholder>
                            <columns>
                               <TableColumn fx:id="codiceAuleColumn" prefWidth="172.66665172576904" resizable="false" text="Codice" />
@@ -115,9 +115,9 @@
                               <Button fx:id="azzeraDocentiButton" mnemonicParsing="false" onAction="#onAzzeraDocenti" text="Azzera" />
                            </children>
                         </HBox>
-                        <TableView fx:id="docentiTable1" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="docentiTable" VBox.vgrow="ALWAYS">
                            <placeholder>
-                              <Label fx:id="docentiPlaceholder1" />
+                              <Label fx:id="docentiPlaceholder" />
                            </placeholder>
                            <columns>
                               <TableColumn fx:id="cognomeDocenteColumn" prefWidth="282.5" text="Cognome" />
@@ -160,9 +160,9 @@
                               <Button fx:id="azzeraPrenotazioniButton" mnemonicParsing="false" onAction="#onAzzeraPrenotazioni" text="Azzera Filtri" />
                            </children>
                         </HBox>
-                        <TableView fx:id="docentiTable11" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="prenotazioniTable" VBox.vgrow="ALWAYS">
                            <placeholder>
-                              <Label fx:id="docentiPlaceholder11" />
+                              <Label fx:id="prenotazioniPlaceholder" />
                            </placeholder>
                            <columns>
                               <TableColumn fx:id="dataPrenotazioneColumn" prefWidth="108.00000286102295" text="Data" />
