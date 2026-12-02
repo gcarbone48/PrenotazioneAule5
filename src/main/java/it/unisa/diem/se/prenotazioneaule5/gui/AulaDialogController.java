@@ -5,6 +5,7 @@
  */
 package it.unisa.diem.se.prenotazioneaule5.gui;
 
+import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -14,14 +15,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 /**
- * FXML Controller class
- *
- * @author marco
+ * @class AulaDialogController
+ * @brief Controller per il DialogPane di inserimento e modifica aula.
+ * 
+ * Gestisce l'interfaccia e la raccolta dei dati identificativi e strutturali
+ * di un'aula universitaria (codice, nome, edificio, piano e capienza).
+ * 
  */
 public class AulaDialogController implements Initializable {
 
     @FXML
-    private DialogPane dialogPane;
+    private DialogPane aulaDialogPane;
     @FXML
     private Label titoloLabel;
     @FXML
@@ -38,11 +42,34 @@ public class AulaDialogController implements Initializable {
     private Label erroreLabel;
 
     /**
-     * Initializes the controller class.
+     * @brief Inizializza il controller della classe.
+     * @param url L'ubicazione per risolvere i percorsi relativi, o null.
+     * @param rb Le risorse utilizzate per localizzare l'oggetto root, o null.
      */
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
     
+    /**
+     * @brief Legge i campi di testo e restituisce un nuovo oggetto Aula.
+     * 
+     * @return Un'istanza di Aula creata con i dati inseriti nei campi.
+     */
+    public Aula getAulaInserita() {
+        return null;
+    }
+    
+   /**
+     * @brief Verifica la validità formale dei campi inseriti nel form.
+     * In caso di dati mancanti o incoerenti imposta il messaggio di errore su lblErrore.
+     *
+     * @return true se tutti i campi sono validi, false altrimenti
+     * @pre I componenti @FXML sono inizializzati
+     * @post Se restituisce false, lblErrore mostra la descrizione dell'errore
+     */
+    private boolean validaCampi() {
+        return false;
+    }
 }

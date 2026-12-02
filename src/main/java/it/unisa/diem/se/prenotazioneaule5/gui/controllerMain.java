@@ -5,7 +5,13 @@
  */
 package it.unisa.diem.se.prenotazioneaule5.gui;
 
+import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
+import it.unisa.diem.se.prenotazioneaule5.entities.Docente;
+import it.unisa.diem.se.prenotazioneaule5.entities.Prenotazione;
+import it.unisa.diem.se.prenotazioneaule5.entities.TipoAttivita;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -45,23 +51,23 @@ public class controllerMain implements Initializable {
     @FXML
     private DatePicker datePickerAule;
     @FXML
-    private ChoiceBox<?> oraInizioAulaFilter;
+    private ChoiceBox<LocalTime> oraInizioAulaFilter;
     @FXML
-    private ChoiceBox<?> oraFineAulaFilter;
+    private ChoiceBox<LocalTime> oraFineAulaFilter;
     @FXML
-    private TableView<?> docentiTable;
+    private TableView<Aula> auleTable;
     @FXML
-    private TableColumn<?, ?> codiceAuleColumn;
+    private TableColumn<Aula, String> codiceAuleColumn;
     @FXML
-    private TableColumn<?, ?> nomeAuleColumn;
+    private TableColumn<Aula, String> nomeAuleColumn;
     @FXML
-    private TableColumn<?, ?> edificioAuleColumn;
+    private TableColumn<Aula, String> edificioAuleColumn;
     @FXML
-    private TableColumn<?, ?> pianoAuleColumn;
+    private TableColumn<Aula, String> pianoAuleColumn;
     @FXML
-    private TableColumn<?, ?> capienzaAuleColumn;
+    private TableColumn<Aula, Integer> capienzaAuleColumn;
     @FXML
-    private Label docentiPlaceholder;
+    private Label aulaPlaceholder;
     @FXML
     private Button aggiungiAulaButton;
     @FXML
@@ -79,15 +85,15 @@ public class controllerMain implements Initializable {
     @FXML
     private Button azzeraDocentiButton;
     @FXML
-    private TableView<?> docentiTable1;
+    private TableView<Docente> docentiTable;
     @FXML
-    private TableColumn<?, ?> cognomeDocenteColumn;
+    private TableColumn<Docente, String> cognomeDocenteColumn;
     @FXML
-    private TableColumn<?, ?> nomeDocenteColumn;
+    private TableColumn<Docente, String> nomeDocenteColumn;
     @FXML
-    private TableColumn<?, ?> emailDocenteColumn;
+    private TableColumn<Docente, String> emailDocenteColumn;
     @FXML
-    private Label docentiPlaceholder1;
+    private Label docentiPlaceholder;
     @FXML
     private Button aggiungiDocenteButton;
     @FXML
@@ -99,33 +105,33 @@ public class controllerMain implements Initializable {
     @FXML
     private Tab PrenotazioniTab;
     @FXML
-    private ChoiceBox<?> aulaPickerPrenotazioni;
+    private ChoiceBox<Aula> aulaPickerPrenotazioni;
     @FXML
-    private ChoiceBox<?> docentePickerPrenotazione;
+    private ChoiceBox<Docente> docentePickerPrenotazione;
     @FXML
     private Button filterPrenotazioniButton;
     @FXML
     private Button azzeraPrenotazioniButton;
     @FXML
-    private TableView<?> docentiTable11;
+    private TableView<Prenotazione> prenotazioniTable;
     @FXML
-    private TableColumn<?, ?> dataPrenotazioneColumn;
+    private TableColumn<Prenotazione, LocalDate> dataPrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> inizioPrenotazioneColumn;
+    private TableColumn<Prenotazione, LocalTime> inizioPrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> finePrenotazioneColumn;
+    private TableColumn<Prenotazione, LocalTime> finePrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> aulaPrenotazioneColumn;
+    private TableColumn<Prenotazione, Aula> aulaPrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> docentePrenotazioneColumn;
+    private TableColumn<Prenotazione, Docente> docentePrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> tipoPrenotazioneColumn;
+    private TableColumn<Prenotazione, TipoAttivita> tipoPrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> attivitaPrenotazioneColumn;
+    private TableColumn<Prenotazione, String> attivitaPrenotazioneColumn;
     @FXML
-    private TableColumn<?, ?> ricorrentePrenotazioneColumn;
+    private TableColumn<Prenotazione, Boolean> ricorrentePrenotazioneColumn;
     @FXML
-    private Label docentiPlaceholder11;
+    private Label prenotazioniPlaceholder;
     @FXML
     private Button nuovaPrenotazioneButton;
     @FXML
