@@ -46,7 +46,9 @@ classDiagram
 
     + cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine) List~Aula~
     + getListaAule() List~Aula~
-    + filtraAule(String nome, String codice, String capienza) List~Aula~
+    + filtraAuleNome(String nome) List~Aula~
+    + filtraAuleCodice(String codice) List~Aula~
+    + filtraAuleCapienza(int capienza) List~Aula~
 
     %% wrapping di GestoreDocenti
 
@@ -65,10 +67,10 @@ classDiagram
     
     }
 
-    TaskManager "1" *-- "1" GestoreAule
-    TaskManager "1" *-- "1" GestoreDocenti
-    TaskManager "1" *-- "1" GestorePrenotazioni
-    TaskManager "1" *-- "1" FileManager
+    TaskManager "1" --> "1" GestoreAule
+    TaskManager "1" --> "1" GestoreDocenti
+    TaskManager "1" --> "1" GestorePrenotazioni
+    TaskManager "1" --> "1" FileManager
     TaskManager ..> EsitoTm : utilizza
 
 ```
