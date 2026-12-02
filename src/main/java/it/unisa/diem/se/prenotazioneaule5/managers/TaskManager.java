@@ -348,10 +348,10 @@ public class TaskManager{
     /**
      * @brief Filtra le prenotazioni attive per aula e/o docente.
      * 
-     * @details aula == null / docente != null --> filtra docente
-     *          aula != null / docente == null --> filtra aula
-     *          aula != null / docente != null --> filtra x entrambi
-     *          aula == null / docente == null --> viene mostra la lista completa
+     * @details aula == null && docente != null --> filtra docente
+     *          aula != null && docente == null --> filtra aula
+     *          aula != null && docente != null --> filtra x entrambi
+     *          aula == null && docente == null --> viene mostra la lista completa
      * 
      * @param a Aula per cui filtrare (può essere null).
      * @param d Docente per cui filtrare (può essere null).
@@ -360,7 +360,7 @@ public class TaskManager{
      *
      * @post Lo stato corrente rimane invariato.
      */
-    public List<Prenotazione> filtraPrenotazioni(Aula a, Docente d) {
+    public List<Prenotazione> filtraPrenotazioniTm(Aula a, Docente d) {
         return null;
     }
     

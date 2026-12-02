@@ -61,7 +61,7 @@ classDiagram
     + aggiungiPrenotazioneTm(Prenotazione p) EsitoTm
     + rimuoviPrenotazioneTm(Prenotazione p, boolean eliminaRicorrenza) EsitoTm
     + getListaPrenotazioniAttive() List~Prenotazione~
-    + filtraPrenotazioni(Aula a, Docente d) List~Prenotazione~
+    + filtraPrenotazioniTm(Aula a, Docente d) List~Prenotazione~
     
     }
 
