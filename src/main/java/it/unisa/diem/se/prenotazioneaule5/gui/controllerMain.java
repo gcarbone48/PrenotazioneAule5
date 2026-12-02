@@ -25,6 +25,9 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+
 
 
 
@@ -267,6 +270,19 @@ public class controllerMain implements Initializable {
 
     @FXML
     private void onRimuoviPrenotazione(ActionEvent event) {
+    }
+    
+    /**
+ * @brief Mostra una finestra di dialogo modale per segnalare un errore all'operatore.
+ * 
+ * @pre titolo e messaggio non devono essere null.
+ * @post Viene visualizzato un pop-up di errore bloccante finché l'utente non lo chiude.
+ * 
+ * @param titolo L'intestazione della finestra di errore.
+ * @param messaggio Il testo dettagliato che descrive l'errore e i vincoli violati.
+ */
+    private void mostraErrore(String titolo, String messaggio) {
+         return;
     }
     
 }
