@@ -20,10 +20,15 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+
+
 /**
- * FXML Controller class
- *
- * @author Giovanni
+ * @class controllerMain.java
+ * @brief Controller principale per la gestione dell'interfaccia grafica di UniDesk.
+ * 
+ * Gestisce la vista principale dell'applicazione, coordinando le schede relative
+ * ad Aule, Docenti e Prenotazioni e i rispettivi eventi di interazione utente.
+ * 
  */
 public class controllerMain implements Initializable {
 
@@ -129,60 +134,130 @@ public class controllerMain implements Initializable {
     private Label lblResultPrenotazione;
 
     /**
-     * Initializes the controller class.
+     * @brief Inizializza il controller della classe.
+     * 
+     * Viene chiamato automaticamente dopo che il file FXML è stato caricato completamente.
+     * 
+     * @param url L'ubicazione utilizzata per risolvere i percorsi relativi per l'oggetto root, o null.
+     * @param rb Le risorse utilizzate per localizzare l'oggetto root, o null se non localizzato.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
 
+    /**
+     * @brief Gestisce l'evento di ricerca delle aule.
+     * @param event L'evento di azione generato dal click sul bottone di ricerca.
+     */
+    
     @FXML
     private void onCercaAule(ActionEvent event) {
     }
 
+    /**
+     * @brief Gestisce l'apertura del modulo per l'aggiunta di una nuova aula.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
+    
     @FXML
     private void onAggiungiAula(ActionEvent event) {
     }
 
+    /**
+     * @brief Gestisce la rimozione dell'aula selezionata.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
+    
     @FXML
     private void onRimuoviAula(ActionEvent event) {
     }
 
+    /**
+     * @brief Gestisce la modifica dei dati dell'aula selezionata.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */ 
+    
     @FXML
     private void onModificaAula(ActionEvent event) {
     }
 
+    /**
+     * @brief Gestisce l'evento di ricerca dei docenti.
+     * @param event L'evento di azione generato dal click sul bottone di ricerca.
+     */
+    
     @FXML
     private void onCercaDocenti(ActionEvent event) {
     }
+    
+    /**
+     * @brief Azzera i filtri di ricerca applicati alla sezione docenti.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
 
     @FXML
     private void onAzzeraDocenti(ActionEvent event) {
     }
+    
+    /**
+     * @brief Gestisce l'apertura del modulo per l'inserimento di un nuovo docente.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
 
     @FXML
     private void onAggiungiDocente(ActionEvent event) {
     }
+    
+    /**
+     * @brief Gestisce la rimozione del docente selezionato.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
 
     @FXML
     private void onRimuoviDocente(ActionEvent event) {
     }
+    
+    /**
+     * @brief Gestisce la modifica dei dati del docente selezionato.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
 
     @FXML
     private void onModificaDocente(ActionEvent event) {
     }
 
+    /**
+     * @brief Filtra la tabella delle prenotazioni in base ai criteri selezionati.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
+    
     @FXML
     private void onFiltraPrenotazioni(ActionEvent event) {
     }
 
+    /**
+     * @brief Azzera i filtri applicati alla visualizzazione delle prenotazioni.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
+    
     @FXML
     private void onAzzeraPrenotazioni(ActionEvent event) {
     }
+    
+    /**
+     * @brief Gestisce l'apertura del modulo per effettuare una nuova prenotazione.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
 
     @FXML
     private void onNuovaPrenotazione(ActionEvent event) {
     }
+    
+    /**
+     * @brief Gestisce la rimozione della prenotazione selezionata.
+     * @param event L'evento di azione generato dal click sul rispettivo bottone.
+     */
 
     @FXML
     private void onRimuoviPrenotazione(ActionEvent event) {
