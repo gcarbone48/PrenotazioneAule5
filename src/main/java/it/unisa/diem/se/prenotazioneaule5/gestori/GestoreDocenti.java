@@ -63,12 +63,12 @@ public class GestoreDocenti implements Serializable{
      * @post Se l'operazione ha successo, il docente viene rimosso dalla collezione
      * 
      * @param d l'oggetto Docente da rimuovere
-     * @return DOCENTE_OK se la rimozione ha successo, DOCENTE_INESISTENTE se il docente non è presente
+     * @return docente rimosso, null se non è presente.
      * 
      */
     
-    public EsitoDocente rimuoviDocente(Docente d){
-        return EsitoDocente.DOCENTE_OK;
+    public Docente rimuoviDocente(Docente d){
+        return null;
     }
     
     /**
