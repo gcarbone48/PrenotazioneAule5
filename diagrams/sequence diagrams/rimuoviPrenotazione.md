@@ -1,10 +1,9 @@
-```mermaid
 %% Diagramma di sequenza: rimozione prenotazione (solo caso di successo)
 sequenceDiagram
     autonumber
     actor Operatore
     participant TM as taskManager:TaskManager
-    participant GP as gestorePrenotazione:GestorePrenotazione
+    participant GP as gestorePrenotazioni:GestorePrenotazioni
     participant P as p:Prenotazione
     participant Pi as pi:Prenotazione
     participant FM as fileManager:FileManager
@@ -12,61 +11,45 @@ sequenceDiagram
     Operatore ->> TM: rimuoviPrenotazioneTm(p, eliminaRicorrenze)
     activate TM
 
+    TM ->> GP: rimuoviPrenotazione(p, eliminaRicorrenze)
+    activate GP
+
     opt eliminaRicorrenze == true
-        TM ->> P: isRicorrente()
+        GP ->> P: isRicorrente()
         activate P
-        P -->> TM: ricorrente: boolean
+        P -->> GP: ricorrente: boolean
         deactivate P
     end
 
     alt eliminaRicorrenze == true && ricorrente == true
-        TM ->> P: getDataInizio()
+        GP ->> P: getIdSerie()
         activate P
-        P -->> TM: dataInizio
+        P -->> GP: idSerieTarget
         deactivate P
 
-        TM ->> P: getDataFine()
-        activate P
-        P -->> TM: dataFine
-        deactivate P
-
-        TM ->> P: getIdSerie()
-        activate P
-        P -->> TM: idSerieTarget
-        deactivate P
-
-        TM ->> P: visualizzaPrenotazioniDefault()
-        activate P
-        P -->> TM: List<Prenotazione> list
-        deactivate P
-
-        loop per ogni pi in list da dataInizio a dataFine
-            TM ->> Pi: getIdSerie()
+        loop per ogni pi nella collezione interna
+            GP ->> Pi: getIdSerie()
             activate Pi
-            Pi -->> TM: idSerieCorrente
+            Pi -->> GP: idSerieCorrente
             deactivate Pi
 
             opt idSerieCorrente == idSerieTarget
-                TM ->> GP: rimuoviPrenotazione(pi)
-                activate GP
-                GP -->> TM: prenotazioniRimosse: List<Prenotazione>
-                deactivate GP
+                GP ->> GP: rimuovi da lista/mappa(pi)
             end
         end
 
     else eliminaRicorrenze == false || ricorrente == false
-        TM ->> GP: rimuoviPrenotazione(p)
-        activate GP
-        GP -->> TM: prenotazioniRimosse: List<Prenotazione>
-        deactivate GP
+        GP ->> GP: rimuovi da lista/mappa(p)
     end
 
+    GP -->> TM: List<Prenotazione> (rimosse)
+    deactivate GP
+
     %% Salvataggio su file (solo caso positivo)
-    TM ->> FM: salvaPrenotazioni()
+    TM ->> FM: salvaPrenotazioni(gp)
     activate FM
     FM -->> TM: void
     deactivate FM
 
-    TM -->> Operatore: SUCCESS
+    TM -->> Operatore: EsitoTm.OK
     deactivate TM
-```
