@@ -5,7 +5,7 @@ flowchart TD
 
     %% Verifica ricorrenza
     CheckParam -- Sì --> GetRec["ricorrente = p.isRicorrente()"]
-    CheckParam -- No --> RemoveSingle["esito = gestorePrenotazione.rimuoviPrenotazione(p)"]
+    CheckParam -- No --> RemoveSingle["esito = gestorePrenotazioni.rimuoviPrenotazione(p)"]
     GetRec --> CheckRec{"ricorrente == true?"}
 
     %% Ramo Ricorrente
@@ -15,7 +15,7 @@ flowchart TD
     
     LoopSeries -- Prossimo pi --> CheckSeriesAndDate{"pi.getIdSerie() == idSerieTarget &&<br/>pi in [dataInizio, dataFine]?"}
     CheckSeriesAndDate -- No --> LoopSeries
-    CheckSeriesAndDate -- Sì --> RemovePi["esito = gestorePrenotazione.rimuoviPrenotazione(pi)"]
+    CheckSeriesAndDate -- Sì --> RemovePi["esito = gestorePrenotazioni.rimuoviPrenotazione(pi)"]
     
     RemovePi --> CheckOkPi{"esito == PRENOTAZIONE_OK?"}
     CheckOkPi -- Sì --> BackupPi["backupRimosse.add(pi)"] --> LoopSeries
@@ -35,7 +35,7 @@ flowchart TD
     CheckSave -- Sì --> SetSuccess["esitoFinale = SUCCESS"] --> Return
     
     CheckSave -- No (ScritturaException) --> LoopRollback{"Per ogni elem in backupRimosse"}
-    LoopRollback -- Prossimo elem --> Restore["gestorePrenotazione.aggiungiPrenotazione(elem)"] --> LoopRollback
+    LoopRollback -- Prossimo elem --> Restore["gestorePrenotazioni.aggiungiPrenotazione(elem)"] --> LoopRollback
     LoopRollback -- Fine ciclo --> SetError["esitoFinale = ERRORE_SALVATAGGIO"] --> Return
 
     Return["Restituisci esitoFinale all'Operatore"] --> End((Fine))

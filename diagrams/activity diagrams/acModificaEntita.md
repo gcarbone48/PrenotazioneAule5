@@ -1,20 +1,23 @@
 ```mermaid
 flowchart TD
     Start((Inizio)) --> CallMod["TaskManager: modificaEntitàTm(rif, nuovaEntità)"]
-    CallMod --> ExecMod["GestoreEntità: modificaEntità(rif, nuoviCampi...)"]
     
+    %% Copia diretta dell'oggetto passato come riferimento
+    CallMod --> MakeCopy["copia = new Entita(rifData...) (salva stato precedente)"]
+    
+    %% Esecuzione modifica
+    MakeCopy --> ExecMod["esito = gestoreEntità.modificaEntità(rif, nuoviCampi...)"]
     ExecMod --> CheckEsito{"esito == OK?"}
     
-    CheckEsito -- No --> RetAnn["Restituisci EsitoTm (Operazione annullata)"]
-    RetAnn --> End(((Fine)))
+    CheckEsito -- No --> RetAnn["Restituisci EsitoTm (esito)"] --> End(((Fine)))
     
-    CheckEsito -- Sì --> CallSalva["FileManager: salvaEntità(ge)"]
+    %% Persistenza su file
+    CheckEsito -- Sì --> CallSalva["fileManager.salvaEntità(gestoreEntità)"]
     CallSalva --> CheckScrittura{"Scrittura riuscita?"}
     
-    CheckScrittura -- Sì --> RetOk["Restituisci EsitoTm.OK"]
-    RetOk --> End
+    CheckScrittura -- Sì --> RetOk["Restituisci EsitoTm.OK"] --> End
     
-    CheckScrittura -- No (ScritturaException) --> Rollback["Rollback: ripristino stato precedente dell'entità"]
-    Rollback --> RetErr["Restituisci EsitoTm (Errore scrittura)"]
-    RetErr --> End
+    %% Logica dettagliata di Rollback
+    CheckScrittura -- No (ScritturaException) --> Restore["gestoreEntità.modificaEntità(rif, copia.getCampi()...)"]
+    Restore --> RetErr["Restituisci EsitoTm.ERRORE_SALVATAGGIO"] --> End
 ```
