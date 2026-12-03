@@ -15,4 +15,5 @@ sequenceDiagram
     FM-->>-TM: void
 
     TM-->>-Operatore: EsitoTm.OK
+
 ```

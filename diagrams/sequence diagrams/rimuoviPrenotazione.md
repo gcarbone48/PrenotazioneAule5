@@ -35,8 +35,10 @@ sequenceDiagram
         P -->> TM: idSerieTarget
         deactivate P
 
-        TM ->> P : visualizzaPrenotazioniDefault()
-        P ->> TM : List<Prenotazione> list
+        TM ->> P: visualizzaPrenotazioniDefault()
+        activate P
+        P -->> TM: List<Prenotazione> list
+        deactivate P
 
         loop per ogni pi in list da dataInizio a dataFine
             TM ->> Pi: getIdSerie()
@@ -47,7 +49,7 @@ sequenceDiagram
             opt idSerieCorrente == idSerieTarget
                 TM ->> GP: rimuoviPrenotazione(pi)
                 activate GP
-                GP -->> TM: PRENOTAZIONE_OK
+                GP -->> TM: prenotazioniRimosse: List<Prenotazione>
                 deactivate GP
             end
         end
@@ -55,7 +57,7 @@ sequenceDiagram
     else eliminaRicorrenze == false || ricorrente == false
         TM ->> GP: rimuoviPrenotazione(p)
         activate GP
-        GP -->> TM: PRENOTAZIONE_OK
+        GP -->> TM: prenotazioniRimosse: List<Prenotazione>
         deactivate GP
     end
 
