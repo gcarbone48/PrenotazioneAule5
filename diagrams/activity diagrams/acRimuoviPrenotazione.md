@@ -10,11 +10,12 @@ flowchart TD
 
     %% Ramo Ricorrente
     CheckRec -- Sì --> GetSeriesData["Ottieni dataInizio, dataFine e idSerieTarget da p"]
-    GetSeriesData --> LoopSeries{"Per ogni pi da dataInizio a dataFine"}
+    GetSeriesData --> GetList["listaPrenotazioni = gestorePrenotazioni.visualizzaPrenotazioniDefault()"]
+    GetList --> LoopSeries{"Per ogni pi in listaPrenotazioni"}
     
-    LoopSeries -- Prossimo pi --> CheckSeriesId{"pi.getIdSerie() == idSerieTarget?"}
-    CheckSeriesId -- No --> LoopSeries
-    CheckSeriesId -- Sì --> RemovePi["esito = gestorePrenotazione.rimuoviPrenotazione(pi)"]
+    LoopSeries -- Prossimo pi --> CheckSeriesAndDate{"pi.getIdSerie() == idSerieTarget &&<br/>pi in [dataInizio, dataFine]?"}
+    CheckSeriesAndDate -- No --> LoopSeries
+    CheckSeriesAndDate -- Sì --> RemovePi["esito = gestorePrenotazione.rimuoviPrenotazione(pi)"]
     
     RemovePi --> CheckOkPi{"esito == PRENOTAZIONE_OK?"}
     CheckOkPi -- Sì --> BackupPi["backupRimosse.add(pi)"] --> LoopSeries
