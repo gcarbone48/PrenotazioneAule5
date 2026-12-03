@@ -84,10 +84,10 @@ public class GestorePrenotazioni implements Serializable{
      * associata
      * @post Le prenotazioni di altre aule restano invariate
      * @param a Aula di cui rimuovere le prenotazioni
-     * @return esito dell'operazione, con relativo messaggio testuale
+     * @return prenotazioni rimosse, null se la prenotazione non esiste.
      */
-    public EsitoPrenotazione rimuoviPrenotazioniAula(Aula a){
-        return EsitoPrenotazione.PRENOTAZIONE_OK;
+    public List<Prenotazione> rimuoviPrenotazioniAula(Aula a){
+        return null;
     }
     
     /**
@@ -98,10 +98,10 @@ public class GestorePrenotazioni implements Serializable{
      * associata
      * @post Le prenotazioni di altri docenti restano invariate
      * @param d Docente di cui rimuovere le prenotazioni
-     * @return esito dell'operazione, con relativo messaggio testuale
+     * @return prenotazioni rimosse, null se la prenotazione non esiste.
      */
-    public EsitoPrenotazione rimuoviPrenotazioniDocente(Docente d){
-        return EsitoPrenotazione.PRENOTAZIONE_OK;
+    public List<Prenotazione> rimuoviPrenotazioniDocente(Docente d){
+        return null;
     }
     
     /**
