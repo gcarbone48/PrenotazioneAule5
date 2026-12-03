@@ -25,8 +25,8 @@ classDiagram
         %% modifica un'aula esistente gestendo anche l'eventuale cambio di ID
         + modificaAula(String vecchioId, String nuovoId, String nome, String edificio, String piano, int capienza) EsitoAula
         %% rimuove un'aula tramite il suo id 
-        + rimuoviAula(String id) EsitoAula
-        + rimuoviAula (Aula a) EsitoAula
+        + rimuoviAula(String id) Aula
+        + rimuoviAula (Aula a) Aula
         %% cerca e restituisce un'aula tramite il suo id
         + ricercaId(String id) Aula
         %% restituisce una collezione di tutte le aule registrate
