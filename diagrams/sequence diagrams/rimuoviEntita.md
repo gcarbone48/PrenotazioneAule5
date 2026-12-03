@@ -14,7 +14,7 @@ sequenceDiagram
 
     loop Per ogni prenotazione p associata a e
         TM->>+GP: rimuoviPrenotazione(p, true)
-        GP-->>-TM: EsitoPrenotazione.OK
+        GP-->>-TM: List<Prenotazione>
     end
 
     TM->>+FM: salvaEntità(ge: GestoreEntità)
