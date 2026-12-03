@@ -35,7 +35,10 @@ sequenceDiagram
         P -->> TM: idSerieTarget
         deactivate P
 
-        loop per ogni pi da dataInizio a dataFine
+        TM ->> P : visualizzaPrenotazioniDefault()
+        P ->> TM : List<Prenotazione> list
+
+        loop per ogni pi in list da dataInizio a dataFine
             TM ->> Pi: getIdSerie()
             activate Pi
             Pi -->> TM: idSerieCorrente
