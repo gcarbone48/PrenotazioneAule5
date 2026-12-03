@@ -3,7 +3,7 @@ sequenceDiagram
     autonumber
     actor Attore as Operatore
     participant TM as TaskManager
-    participant GP as GestorePrenotazioni
+    participant GP as gestorePrenotazioni:GestorePrenotazioni
     participant P as Prenotazione
 
     Attore->>TM: getListaPrenotazioniAttive()
