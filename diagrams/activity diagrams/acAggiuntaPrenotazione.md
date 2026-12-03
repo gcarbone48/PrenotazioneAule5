@@ -14,7 +14,7 @@ flowchart TD
     CheckRic -- "Sì" --> InitLoop["dataCorr = p.getDataInizio()<br/>dataFine = p.getDataFine()"]
     InitLoop --> LoopCond{"dataCorr <= dataFine<br/>AND esito == PRENOTAZIONE_OK?"}
     LoopCond -- "No" --> MergeMain
-    LoopCond -- "Sì" --> CreateOcc["occ = creaOccorrenza(p, dataCorr)<br/>esito = GP.aggiungiPrenotazione(occ)"]
+    LoopCond -- "Sì" --> CreateOcc["occ = new Prenotazione(..., dataCorr,...)<br/>esito = GP.aggiungiPrenotazione(occ)"]
     CreateOcc --> CheckOkOcc{"esito == PRENOTAZIONE_OK?"}
     CheckOkOcc -- "Sì" --> BackupOcc["backupInserite.add(occ)<br/>dataCorr = dataCorr.plusWeeks(1)"]
     CheckOkOcc -- "No" --> MergeOcc(( ))
