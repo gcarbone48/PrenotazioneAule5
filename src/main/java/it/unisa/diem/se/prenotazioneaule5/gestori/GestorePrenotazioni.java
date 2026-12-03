@@ -70,10 +70,10 @@ public class GestorePrenotazioni implements Serializable{
      * successive a p, appartenenti alla stessa serie. La dimensione del treeSet
      * decrementa di un intero positivo N
      * @post se p non è presente, la collezione resta invariata
-     * @return esito dell'operazione, con relativo messaggio testuale
+     * @return prenotazioni rimosse, null se la prenotazione non esiste.
      */
-    public EsitoPrenotazione rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenze){
-        return EsitoPrenotazione.PRENOTAZIONE_OK;
+    public List<Prenotazione> rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenze){
+        return null;
     }
     
     /**
