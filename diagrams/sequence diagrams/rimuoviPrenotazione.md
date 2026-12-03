@@ -1,3 +1,4 @@
+```mermaid
 %% Diagramma di sequenza: rimozione prenotazione (solo caso di successo)
 sequenceDiagram
     autonumber
@@ -53,3 +54,4 @@ sequenceDiagram
 
     TM -->> Operatore: EsitoTm.OK
     deactivate TM
+```
