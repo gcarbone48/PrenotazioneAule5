@@ -4,7 +4,7 @@ sequenceDiagram
     autonumber
     actor Operatore
     participant TM as taskManager:TaskManager
-    participant GP as gestorePrenotazione:GestorePrenotazione
+    participant GP as gestorePrenotazioni:GestorePrenotazioni
     participant P as p:Prenotazione
     participant Occ as occ:Prenotazione
     participant FM as fileManager:FileManager
@@ -40,15 +40,15 @@ sequenceDiagram
     else ricorrente == false
         TM ->> GP: aggiungiPrenotazione(p)
         activate GP
-        GP -->> TM: PRENOTAZIONE_OK
+        GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
         deactivate GP
     end
 
-    TM ->> FM: salvaPrenotazioni()
+    TM ->> FM: salvaPrenotazioni(gp)
     activate FM
     FM -->> TM: void
     deactivate FM
 
-    TM -->> Operatore: SUCCESS
+    TM -->> Operatore: EsitoTm.OK
     deactivate TM
 ```
