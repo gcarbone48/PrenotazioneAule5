@@ -19,7 +19,7 @@ classDiagram
     Initializable <|.. PrenotazioneDialogController
 
 
-    PrenotazioneDialogController ..> controllerMain : usata da
+    PrenotazioneDialogController <.. controllerMain : usata da
 
     PrenotazioneDialogController --> Prenotazione : gestisce
 
