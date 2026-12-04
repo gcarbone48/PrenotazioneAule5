@@ -26,6 +26,7 @@ classDiagram
         DATI_NON_VALIDI
         
         - String messaggio
+        - EsitoDocente(String messaggio)
         + getMessaggio() String
     }
 
