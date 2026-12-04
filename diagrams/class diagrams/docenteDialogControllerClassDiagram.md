@@ -11,6 +11,7 @@ classDiagram
     class DocenteDialogController {
         +initialize(url: URL, rb: ResourceBundle) void
         +getDocenteInserito() Docente
+        + initData(Docente d) 
         -validaCampi() boolean
     }
 
