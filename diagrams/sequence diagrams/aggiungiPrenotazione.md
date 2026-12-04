@@ -28,17 +28,12 @@ sequenceDiagram
         P -->> TM: dataFine
         deactivate P
 
-        TM ->> GP: aggiungiPrenotazione(p)
-        activate GP
-        GP -->> TM: PRENOTAZIONE_OK
-        deactivate GP
-
         loop per ogni settimana da dataInizio a dataFine
             TM ->> Occ: new Prenotazione(...)
 
             TM ->> GP: aggiungiPrenotazione(occ)
             activate GP
-            GP -->> TM: PRENOTAZIONE_OK
+            GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
             deactivate GP
         end
 
