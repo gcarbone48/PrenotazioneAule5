@@ -39,6 +39,11 @@ sequenceDiagram
             Pi -->> GP: idSerieCorrente
             deactivate Pi
 
+            GP ->> Pi: getDataInizio()
+            activate Pi
+            Pi -->> GP: dataCorrente
+            deactivate Pi
+
             opt idSerieCorrente == idSerieTarget && !dataCorrente.isBefore(dataTarget)
                 GP ->> GP: rimuovi da lista/mappa(pi)
             end
