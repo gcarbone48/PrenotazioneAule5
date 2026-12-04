@@ -28,13 +28,18 @@ sequenceDiagram
         P -->> GP: idSerieTarget
         deactivate P
 
+        GP ->> P: getDataInizio()
+        activate P
+        P -->> GP: dataTarget
+        deactivate P
+
         loop per ogni pi nella collezione interna
             GP ->> Pi: getIdSerie()
             activate Pi
             Pi -->> GP: idSerieCorrente
             deactivate Pi
 
-            opt idSerieCorrente == idSerieTarget
+            opt idSerieCorrente == idSerieTarget && !dataCorrente.isBefore(dataTarget)
                 GP ->> GP: rimuovi da lista/mappa(pi)
             end
         end
