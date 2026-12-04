@@ -31,15 +31,15 @@ classDiagram
         + aggiungiPrenotazione(Prenotazione p) EsitoPrenotazione
 
         %% rimuovi prenotazione
-        + rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenze) Prenotazione
+        + rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenze) List~Prenotazione~
 
         %% rimuovi prenotazione per aula
         %% da utilizzare quando viene rimossa l'aula
-        + rimuoviPrenotazioniAula(Aula a) Prenotazione
+        + rimuoviPrenotazioniAula(Aula a) List~Prenotazione~
 
         %% rimuovi prenotazione per docente
         %% da utilizzare quando viene rimosso un docente
-        + rimuoviPrenotazioniDocente(Docente d) Prenotazione
+        + rimuoviPrenotazioniDocente(Docente d) List~Prenotazione~
 
         %% rimuovi prenotazioni scadute (da chiamare all'avvio PS3)
         + rimuoviPrenotazioniScadute() EsitoPrenotazione
