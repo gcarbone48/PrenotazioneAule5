@@ -11,6 +11,8 @@ classDiagram
 
     namespace it_unisa_diem_se_prenotazioneaule5_managers {
         class TaskManager
+        class EsitoTm
+        class FileManager
     }
 
     namespace it_unisa_diem_se_prenotazioneaule5_entities {

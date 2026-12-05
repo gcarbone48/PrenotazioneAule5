@@ -14,6 +14,8 @@ classDiagram
     }
 
     FileManager --> PersistenzaException
-
-
+    FormatoException <|-- PersistenzaException
+    ScritturaException <|-- PersistenzaException
+    LetturaException <|-- PersistenzaException
+    
 ```

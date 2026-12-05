@@ -115,8 +115,8 @@ public class GestorePrenotazioni implements Serializable{
      * @post Le chiavi della mappa con TreeSet vuoto vengono eliminate
      * @return esito dell'operazione
      */
-    public EsitoPrenotazione rimuoviPrenotazioniScadute(){
-        return EsitoPrenotazione.PRENOTAZIONE_OK;
+    public void rimuoviPrenotazioniScadute(){
+        return;
     }
     
     /**

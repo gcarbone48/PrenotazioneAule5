@@ -46,7 +46,7 @@ public class DocenteDialogController implements Initializable {
     }    
     
     /**
-     * @bried Inizializza i campi del form con i dati di un docente esistente (Modalità modifica)
+     * @brief Inizializza i campi del form con i dati di un docente esistente (Modalità modifica)
      * 
      * @param docente Il docente selezionato dalla tabella da modificare
      */
