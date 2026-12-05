@@ -12,37 +12,40 @@ sequenceDiagram
     Operatore ->> TM: aggiungiPrenotazioneTm(p)
     activate TM
 
-    TM ->> P: isRicorrente()
+    TM ->> GP: aggiungiPrenotazione(p)
+    activate GP
+
+    GP ->> P: isRicorrente()
     activate P
-    P -->> TM: ricorrente: boolean
+    P -->> GP: ricorrente: boolean
     deactivate P
 
     alt ricorrente == true
-        TM ->> P: getDataInizio()
+        GP ->> P: getDataInizio()
         activate P
-        P -->> TM: dataInizio
+        P -->> GP: dataInizio
         deactivate P
 
-        TM ->> P: getDataFine()
+        GP ->> P: getDataFine()
         activate P
-        P -->> TM: dataFine
+        P -->> GP: dataFine
         deactivate P
 
         loop per ogni settimana da dataInizio a dataFine
-            TM ->> Occ: new Prenotazione(...)
-
-            TM ->> GP: aggiungiPrenotazione(occ)
+            GP ->> Occ: new Prenotazione(...)
+            GP ->> GP: aggiungiSingolaPrenotazione(occ)
             activate GP
-            GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
             deactivate GP
         end
 
     else ricorrente == false
-        TM ->> GP: aggiungiPrenotazione(p)
+        GP ->> GP: aggiungiSingolaPrenotazione(p)
         activate GP
-        GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
         deactivate GP
     end
+
+    GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
+    deactivate GP
 
     TM ->> FM: salvaPrenotazioni(gp)
     activate FM
