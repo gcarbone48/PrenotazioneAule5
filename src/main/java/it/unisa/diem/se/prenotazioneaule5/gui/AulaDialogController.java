@@ -48,7 +48,7 @@ public class AulaDialogController implements Initializable {
      */
     
     /**
-     * @bried Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica)
+     * @brief Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica)
      * 
      * @param docente L'aula selezionata dalla tabella da modificare
      */

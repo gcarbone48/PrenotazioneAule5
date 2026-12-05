@@ -15,6 +15,7 @@
         class EsitoAula
         class EsitoPrenotazione
         class EsitoDocente
+        class TipoAttivita
         }
 
     GestoreAule --> Aula
