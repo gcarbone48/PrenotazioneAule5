@@ -6,7 +6,7 @@ sequenceDiagram
     participant GA as gestoreAule:GestoreAule
     participant A as a:Aula
 
-    Operatore->>+TM: filtraAulaParam(param)
+    Operatore->>+TM: filtraAuleParam(param)
 
     alt param valido (non null / maggiore di 0)
         TM->>+GA: filtraParam(param)

@@ -6,19 +6,19 @@
           participant TM as :TaskManager
           participant GD as gestoreDocenti:GestoreDocenti
 
-          Operatore ->> TM: ricercaDocente(param: String)
+          Operatore ->> TM: cercaDocenti(query: String)
           activate TM
 
-           TM ->> GD: ricercaDocente(param)
+           TM ->> GD: ricercaDocente(query)
            activate GD
 
-           alt param == null || param.trim().isEmpty()
+           alt query == null || query.trim().isEmpty()
                GD ->> GD: listaOrdinata()
                activate GD
                GD -->> GD: risultati: List<Docente>
                deactivate GD
-            else param non vuoto
-        Note over GD: Normalizza param (rimuove spazi, lowercase)<br/>e filtra docenti per cognome o e-mail<br/>mantenendo l'ordinamento del TreeSet
+            else query non vuoto
+        Note over GD: Normalizza query e l'oggetto della ricerca(rimuove spazi, lowercase)<br/>e filtra docenti per cognome o e-mail<br/>mantenendo l'ordinamento del TreeSet
     end
 
     GD -->> TM: risultati: List<Docente>

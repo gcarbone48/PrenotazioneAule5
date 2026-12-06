@@ -3,7 +3,7 @@ classDiagram
     direction TB
 
     namespace it_unisa_diem_se_prenotazioneaule5_gui {
-        class controllerMain
+        class ControllerMain
         class PrenotazioneDialogController
         class AulaDialogController
         class DocenteDialogController
@@ -22,15 +22,16 @@ classDiagram
         class TipoAttivita
     }
 
-    controllerMain --> TaskManager
-    controllerMain ..> PrenotazioneDialogController
-    controllerMain ..> AulaDialogController
-    controllerMain ..> DocenteDialogController
+    ControllerMain --> TaskManager
+    ControllerMain --> EsitoTm
+    ControllerMain ..> PrenotazioneDialogController
+    ControllerMain ..> AulaDialogController
+    ControllerMain ..> DocenteDialogController
 
-    controllerMain ..> Prenotazione
-    controllerMain ..> Aula
-    controllerMain ..> Docente
-    controllerMain ..> TipoAttivita
+    ControllerMain ..> Prenotazione
+    ControllerMain ..> Aula
+    ControllerMain ..> Docente
+    ControllerMain ..> TipoAttivita
 
     PrenotazioneDialogController ..> Prenotazione
     PrenotazioneDialogController ..> Aula

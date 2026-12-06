@@ -12,7 +12,7 @@ sequenceDiagram
     TaskManager->>+GestoreEntita: rimuoviEntità(e)
     GestoreEntita-->>-TaskManager: EsitoEntità.OK
 
-    TaskManager->>+GestorePrenotazioni: rimuoviPrenotazioneEntita(e)
+    TaskManager->>+GestorePrenotazioni: rimuoviPrenotazioniEntita(e)
     GestorePrenotazioni-->>-TaskManager: List<Prenotazione>
 
     TaskManager->>+FileManager: salvaEntità(ge: GestoreEntità)

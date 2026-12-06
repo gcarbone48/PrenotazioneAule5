@@ -3,6 +3,7 @@
 classDiagram
     namespace it.unisa.diem.se.prenotazioneaule5.managers {
         class TaskManager
+        class EsitoTm
     }
 
     namespace it.unisa.diem.se.prenotazioneaule5.gestori {

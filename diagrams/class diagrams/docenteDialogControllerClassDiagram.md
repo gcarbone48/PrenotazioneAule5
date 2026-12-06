@@ -19,7 +19,7 @@ classDiagram
     Initializable <|.. DocenteDialogController
 
 
-    DocenteDialogController <.. controllerMain : usata da
+    DocenteDialogController <.. ControllerMain : usata da
 
     DocenteDialogController ..> Docente : crea
 

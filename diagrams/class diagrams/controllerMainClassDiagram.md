@@ -7,7 +7,7 @@ classDiagram
         +initialize(url: URL, rb: ResourceBundle) void
     }
 
-    class controllerMain {
+    class ControllerMain {
         -taskManager: TaskManager
         +initialize(url: URL, rb: ResourceBundle) void
         -onCercaAule(event: ActionEvent) void
@@ -28,10 +28,10 @@ classDiagram
 
     Initializable <|.. controllerMain
 
-    controllerMain ..> PrenotazioneDialogController : apre
-    controllerMain ..> DocenteDialogController : apre
-    controllerMain ..> AulaDialogController : apre
+    ControllerMain ..> PrenotazioneDialogController : apre
+    ControllerMain ..> DocenteDialogController : apre
+    ControllerMain ..> AulaDialogController : apre
 
-    controllerMain --> TaskManager : usa
+    ControllerMain --> TaskManager : usa
 ```
 

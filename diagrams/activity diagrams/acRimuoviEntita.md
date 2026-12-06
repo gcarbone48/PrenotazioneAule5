@@ -9,7 +9,7 @@ flowchart TD
     
     %% Primo errore: fallisce salvataggio entità
     CheckExc1 -- Sì --> Rollback1["TM: Rollback in memoria<br/>(reinserisce 'e' in GE e 'rimosse' in GP)"]
-    Rollback1 --> ErrOut1["TM: Ritorna Errore / EsitoTm.KO"]
+    Rollback1 --> ErrOut1["TM: Ritorna Errore / EsitoTm.ERRORE_*"]
     ErrOut1 --> End((Fine))
     
     %% Primo salvataggio OK, passa al secondo
@@ -17,12 +17,12 @@ flowchart TD
     SalvaPren --> CheckExc2{"ScritturaException?"}
     
     %% Secondo errore: fallisce salvataggio prenotazioni
-    CheckExc2 -- Sì --> Rollback2["TM: Rollback in memoria<br/>(reinserisce 'e' in GE e 'rimosse' in GP)"]
+    CheckExc2 -- Sì --> Rollback2["TM: Rollback in memoria<br/>(reinserisce 'e' in GE e 'rimosse' in GP tramite ripristinaPrenotazioni)"]
     Rollback2 --> RollbackDisk["FM: salvaEntità(ge) per annullare<br/>la scrittura precedente su disco"]
-    RollbackDisk --> ErrOut2["TM: Ritorna Errore / EsitoTm.KO"]
+    RollbackDisk --> ErrOut2["TM: Ritorna Errore / EsitoTm.ERRORE_*"]
     ErrOut2 --> End
     
     %% Tutto OK
-    CheckExc2 -- No --> OkOut["TM: Ritorna EsitoTm.OK"]
+    CheckExc2 -- No --> OkOut["TM: Ritorna EsitoTm.SUCCESS"]
     OkOut --> End
 ```

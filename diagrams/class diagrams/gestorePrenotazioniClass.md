@@ -77,7 +77,7 @@ classDiagram
 
         %%attributo privato immutabile che memorizza il testo descrittivo dell'esito
         - String messaggio
-
+        - EsitoPrenotazione(String messaggio)
         %%metodo pubblico per accedere al testo descrittivo dell'esito
         + getMessaggio() String
     } 

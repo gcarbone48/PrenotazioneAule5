@@ -15,7 +15,7 @@ classDiagram
 
     Initializable <|.. AulaDialogController
 
-    AulaDialogController <.. controllerMain : usata da
+    AulaDialogController <.. ControllerMain : usata da
 
     AulaDialogController ..> Aula : crea
 
