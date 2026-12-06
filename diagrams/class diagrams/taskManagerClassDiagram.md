@@ -64,7 +64,7 @@ classDiagram
     + rimuoviPrenotazioneTm(Prenotazione p, boolean eliminaRicorrenza) EsitoTm
     + getListaPrenotazioniAttive() List~Prenotazione~
     + filtraPrenotazioniTm(Aula a, Docente d) List~Prenotazione~
-    
+    - cercaDocenteEmail(GestoreDocenti gd, String email) Docente
     }
 
     TaskManager "1" --> "1" GestoreAule

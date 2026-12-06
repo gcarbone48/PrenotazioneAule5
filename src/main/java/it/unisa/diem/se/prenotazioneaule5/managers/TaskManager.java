@@ -364,6 +364,28 @@ public class TaskManager{
         return null;
     }
     
+   /**
+    * @brief Cerca un docente tramite la sua e-mail istituzionale, con corrispondenza esatta.
+    *
+    * Metodo di supporto privato, usato da carica() per ricollegare ogni prenotazione
+    * letta da file al docente effettivamente gestito da GestoreDocenti. A differenza di
+    * GestoreDocenti.ricercaDocente, che effettua una corrispondenza parziale e può
+    * restituire più risultati, questo metodo confronta l'intera e-mail ignorando
+    * maiuscole e minuscole (coerentemente con il controllo di unicità di
+    * GestoreDocenti.aggiungiDocente) e restituisce al più un docente.
+    *
+    * @param gd    gestore dei docenti in cui effettuare la ricerca
+    * @param email e-mail istituzionale del docente da cercare
+    *
+    * @return il docente la cui e-mail coincide con quella indicata, oppure null se
+    *         non esiste alcun docente con tale e-mail o se uno dei parametri è null
+    *
+    * @pre  nessuna (i parametri null sono gestiti restituendo null)
+    * @post lo stato di gd non viene modificato
+    */
+   private Docente cercaDocenteEmail(GestoreDocenti gd, String email) {
+       return null;
+   }
     
     
     
