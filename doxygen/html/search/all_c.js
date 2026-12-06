@@ -1,0 +1,13 @@
+var searchData=
+[
+  ['ricercadocente_0',['ricercaDocente',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_docenti.html#a44f0596ccfe3562334d2ccf7581fe946',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestoreDocenti']]],
+  ['ricercaid_1',['ricercaId',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_aule.html#a4aac91a4b353c14e929add0bb29fb047',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestoreAule']]],
+  ['rimuoviaula_2',['rimuoviAula',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_aule.html#aa91725a63ece61540a9a07663784cf77',1,'it.unisa.diem.se.prenotazioneaule5.gestori.GestoreAule.rimuoviAula(String id)'],['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_aule.html#a2fb0cfdc8eba544e63f507b3abcc4c4a',1,'it.unisa.diem.se.prenotazioneaule5.gestori.GestoreAule.rimuoviAula(Aula a)']]],
+  ['rimuovidocente_3',['rimuoviDocente',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_docenti.html#a28fa0fa1dbf09f356198a0a218f70fe2',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestoreDocenti']]],
+  ['rimuoviprenotazione_4',['rimuoviPrenotazione',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_prenotazioni.html#a49d9b36a11ffa78cf52648899891053b',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestorePrenotazioni']]],
+  ['rimuoviprenotazionetm_5',['rimuoviPrenotazioneTm',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1managers_1_1_task_manager.html#a3ac2b53547765bafc47650c79c7187fd',1,'it::unisa::diem::se::prenotazioneaule5::managers::TaskManager']]],
+  ['rimuoviprenotazioniaula_6',['rimuoviPrenotazioniAula',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_prenotazioni.html#abad682195875fad171388f15552a0e65',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestorePrenotazioni']]],
+  ['rimuoviprenotazionidocente_7',['rimuoviPrenotazioniDocente',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_prenotazioni.html#a80b875417acd05e3ff2b2dd46af95006',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestorePrenotazioni']]],
+  ['rimuoviprenotazioniscadute_8',['rimuoviPrenotazioniScadute',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_prenotazioni.html#ae0d98131e83765fdba1619bd56ba6637',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestorePrenotazioni']]],
+  ['ripristinaprenotazioni_9',['ripristinaPrenotazioni',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_gestore_prenotazioni.html#a33ec708807ca98e936121f2673072cf4',1,'it::unisa::diem::se::prenotazioneaule5::gestori::GestorePrenotazioni']]]
+];
