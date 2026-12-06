@@ -4,10 +4,14 @@ classDiagram
     class EsitoTm{
         <<enumeration>>
         SUCCESS
-        ERRORE_IO
         ERRORE_SALVATAGGIO
         ERRORE_CARICAMENTO
         DATI_NON_VALIDI
+        ID_DUPLICATO
+        EMAIL_DUPLICATA
+        NON_TROVATO
+        AULA_OCCUPATA
+        DOCENTE_OCCUPATO
         -String messaggio
         -EsitoTm(String messaggio)
         +getMessaggio() String

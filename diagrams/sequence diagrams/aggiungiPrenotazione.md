@@ -33,13 +33,13 @@ sequenceDiagram
 
         loop per ogni settimana da dataInizio a dataFine
             GP ->> Occ: new Prenotazione(...)
-            GP ->> GP: aggiungiSingolaPrenotazione(occ)
+            GP ->> GP: aggiunta di Occ nella collezione interna
             activate GP
             deactivate GP
         end
 
     else ricorrente == false
-        GP ->> GP: aggiungiSingolaPrenotazione(p)
+        GP ->> GP: aggiunta di p nella collezione interna
         activate GP
         deactivate GP
     end

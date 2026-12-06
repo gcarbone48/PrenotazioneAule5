@@ -18,9 +18,6 @@ public enum EsitoTm {
     /** @brief Operazione completata con successo */
     SUCCESS("Operazione completata con successo."),
     
-    /** @brief Errore: si è verificato un errore di I/O durante l'accesso al file */
-    ERRORE_IO("Errore di I/O durante l'accesso al file."),
-    
     /** @brief Errore: si è verificato un errore durante il salvataggio dei dati */
     ERRORE_SALVATAGGIO("Errore durante il salvataggio dei dati."),
     
@@ -28,7 +25,22 @@ public enum EsitoTm {
     ERRORE_CARICAMENTO("Errore durante il caricamento dei dati."),
     
     /** @brief Errore: i dati forniti non sono validi */
-    DATI_NON_VALIDI("I dati forniti non sono validi.");
+    DATI_NON_VALIDI("I dati forniti non sono validi."),
+    
+    /** @brief Errore: Id dell'aula duplicato */
+    ID_DUPLICATO("Codice dell'aula già presente nel sistema"),
+    
+    /** @brief Errore: Email del docente duplicata */
+    EMAIL_DUPLICATA("Email del docente già presente nel sistema"),
+    
+    /** @brief Errore: entità di riferimento assente nel sistema */
+    NON_TROVATO("Entità non trovata nel sistema"),
+    
+    /** @brief Errore: Aula non disponibile nella fascia oraria richiesta */
+    AULA_OCCUPATA("Aula non disponibile nella fascia oraria richiesta"),
+    
+    /** @brief Errore: Docente non disponibile nella fascia oraria richiesta */
+    DOCENTE_OCCUPATO("Docente non disponibile nella fascia oraria richiesta");
     
     /** @brief Messaggio descrittivo testuale associato all'esito */
     private final String messaggio;
