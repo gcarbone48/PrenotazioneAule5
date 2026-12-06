@@ -15,7 +15,7 @@ flowchart TD
     CheckEsito -- Sì --> CallSalva["fileManager.salvaEntità(gestoreEntità)"]
     CallSalva --> CheckScrittura{"Scrittura riuscita?"}
     
-    CheckScrittura -- Sì --> RetOk["Restituisci EsitoTm.OK"] --> End
+    CheckScrittura -- Sì --> RetOk["Restituisci EsitoTm.SUCCESS"] --> End
     
     %% Logica dettagliata di Rollback
     CheckScrittura -- No (ScritturaException) --> Restore["gestoreEntità.modificaEntità(rif, copia.getCampi()...)"]

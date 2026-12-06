@@ -62,6 +62,6 @@ sequenceDiagram
     FM -->> TM: void
     deactivate FM
 
-    TM -->> Operatore: EsitoTm.OK
+    TM -->> Operatore: EsitoTm.SUCCESS
     deactivate TM
 ```

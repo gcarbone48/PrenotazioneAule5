@@ -14,6 +14,6 @@ sequenceDiagram
     TM->>+FM: salvaEntità(ge: GestoreEntità)
     FM-->>-TM: void
 
-    TM-->>-Operatore: EsitoTm.OK
+    TM-->>-Operatore: EsitoTm.SUCCESS
 
 ```

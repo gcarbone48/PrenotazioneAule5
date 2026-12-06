@@ -21,5 +21,5 @@ sequenceDiagram
     TaskManager->>+FileManager: salvaPrenotazioni(gp: GestorePrenotazioni)
     FileManager-->>-TaskManager: void
 
-    TaskManager-->>-Operatore: EsitoTm.OK
+    TaskManager-->>-Operatore: EsitoTm.SUCCESS
 ```
