@@ -178,6 +178,32 @@ public class GestorePrenotazioni implements Serializable{
     }
     
     /**
+     * @brief Reinserisce nell'archivio un insieme di prenotazioni precedentemente rimosse.
+     *
+     * Metodo di supporto al rollback in memoria: viene invocato dal TaskManager
+     * quando la scrittura su file successiva a una rimozione fallisce, per riportare
+     * l'archivio allo stato precedente. Ogni prenotazione viene inserita nell'insieme
+     * associato alla propria data di inizio; se la chiave non esiste più (perché
+     * eliminata dopo la rimozione) viene ricreata.
+     *
+     * Il metodo non verifica conflitti di aula o docente, poiché le prenotazioni
+     * erano già valide al momento della rimozione, e non espande le serie ricorrenti,
+     * poiché ogni occorrenza è un'istanza autonoma di Prenotazione.
+     *
+     * @param daRipristinare lista delle prenotazioni da reinserire (tipicamente quella
+     *                       restituita da rimuoviPrenotazione, rimuoviPrenotazioniAula
+     *                       o rimuoviPrenotazioniDocente); se null viene ignorata
+     *
+     * @pre  le prenotazioni in daRipristinare non sono presenti nell'archivio
+     * @post ogni elemento non null di daRipristinare è presente nell'archivio,
+     *       nell'insieme associato alla propria data di inizio
+     * @post le altre prenotazioni dell'archivio non vengono modificate
+     */
+    public void ripristinaPrenotazioni(List<Prenotazione> daRipristinare){
+
+    }
+    
+    /**
      * @brief restituisce la lista delle prenotazioni filtrate per aula
      * e/o docente. 
      * I criteri nulli vengono ignorati: se a == null il filtro sull'aula non

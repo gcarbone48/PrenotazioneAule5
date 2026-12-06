@@ -49,7 +49,7 @@ classDiagram
         + isDocenteDisponibile(Docente d, LocalDate data, LocalTime inizio, LocalTime fine) boolean
         %% visualizzazione prenotazioni di default (ordinamento per data e ora)
         + visualizzaPrenotazioniDefault() List~Prenotazione~
-        
+        + ripristinaPrenotazioni(List~Prenotazione~ daRipristinare) void
         %% visualizzazione prenotazioni filtrate
         %% aula == null / docente != null --> filtra docente
         %% aula != null / docente == null --> filtra aula
