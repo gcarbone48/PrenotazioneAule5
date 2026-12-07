@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane fx:id="dialogPane" prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.AulaDialogController">
+<DialogPane fx:id="dialogPane" prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.AulaDialogController">
    <buttonTypes>
       <ButtonType fx:constant="CANCEL" />
       <ButtonType fx:constant="OK" />
@@ -63,7 +63,7 @@
                   <TextField fx:id="tfNAcapienza" promptText="Es. 120" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                </children>
             </GridPane>
-            <Label fx:id="erroreLbl" text="Label" textFill="#b3261e" visible="false" wrapText="true" />
+            <Label fx:id="erroreLbl" textFill="#b3261e" wrapText="true" />
          </children>
       </VBox>
    </content>
