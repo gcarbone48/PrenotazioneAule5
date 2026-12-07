@@ -7,6 +7,7 @@ package it.unisa.diem.se.prenotazioneaule5.gestori;
 
 import it.unisa.diem.se.prenotazioneaule5.entities.Docente;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -53,7 +54,16 @@ public class GestoreDocenti implements Serializable{
      */
     
     public EsitoDocente aggiungiDocente(Docente d){
-        return EsitoDocente.DOCENTE_OK;
+        
+        if(d == null) return null;
+        boolean check = docenti.contains(d.getEmail());
+            if(check == true){
+                return EsitoDocente.EMAIL_DUPLICATA;
+            } 
+            else{
+                docenti.add(d);
+                return EsitoDocente.DOCENTE_OK;
+            }
     }
     
     /**
@@ -68,7 +78,16 @@ public class GestoreDocenti implements Serializable{
      */
     
     public Docente rimuoviDocente(Docente d){
-        return null;
+        
+        if(d == null) return null;
+        boolean check = docenti.contains(d);
+        if(check == false){
+            return null;
+        }else{
+            docenti.remove(d);
+        }
+     
+        return d;  
     }
     
     /**
@@ -84,13 +103,32 @@ public class GestoreDocenti implements Serializable{
      * @param nome nuovo nome del docente
      * @param cognome nuovo cognome del docente
      * @param email nuova email istituzionale del docente
-     * @return DOCENTE_OK se la modifica ha successo, DOCENTE_INESISTENTE o EMAIL_DUPLICATA in caso di errore
+     * @return DOCENTE_OK se la modifica ha successo, DOCENTE_INESISTENTE o EMAIL_DUPLICATA o DOCENTE_NULL in caso di errore 
      * 
      */
     
     
     public EsitoDocente modificaDocente(Docente d, String nome, String cognome, 
             String email){
+        if(d == null || !docenti.contains(d)) return EsitoDocente.DOCENTE_INESISTENTE; 
+        
+            boolean changed_email;
+            changed_email = !d.getEmail().equalsIgnoreCase(email);
+            if(changed_email){
+                for(Docente esistente : docenti){
+                    if(esistente.getEmail().equalsIgnoreCase(email)){
+                        return EsitoDocente.EMAIL_DUPLICATA;
+                    }
+                    
+                }
+            }
+            
+            docenti.remove(d);
+            d.setNome(nome.trim());
+            d.setCognome(cognome.trim());
+            d.setEmail(email.trim());
+            docenti.add(d);
+        
         return EsitoDocente.DOCENTE_OK;
     }
     
@@ -103,7 +141,7 @@ public class GestoreDocenti implements Serializable{
      */
     
     public List<Docente> listaOrdinata(){
-        return null;
+        return new ArrayList<>(docenti);
     }
     
     /**
