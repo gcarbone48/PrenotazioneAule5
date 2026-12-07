@@ -11,6 +11,8 @@ import it.unisa.diem.se.prenotazioneaule5.entities.Prenotazione;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -87,7 +89,29 @@ public class GestorePrenotazioni implements Serializable{
      * @return prenotazioni rimosse, null se la prenotazione non esiste.
      */
     public List<Prenotazione> rimuoviPrenotazioniAula(Aula a){
-        return null;
+        List<Prenotazione> rimosse = new LinkedList<>();
+        
+        Iterator<Map.Entry<LocalDate, TreeSet<Prenotazione>>> mit = 
+                prenotazioni.entrySet().iterator();
+        
+        while(mit.hasNext()){
+            Map.Entry<LocalDate, TreeSet<Prenotazione>> entry = mit.next();
+            TreeSet<Prenotazione> set = entry.getValue();
+            
+            Iterator<Prenotazione> pit = set.iterator();
+            while(pit.hasNext()){
+                Prenotazione p = pit.next();
+                if(p.getAula().equals(a)){
+                    rimosse.add(p);
+                    pit.remove();
+                }
+            }
+            
+            if(set.isEmpty())
+                mit.remove();
+        }
+        
+        return rimosse;
     }
     
     /**
@@ -101,7 +125,31 @@ public class GestorePrenotazioni implements Serializable{
      * @return prenotazioni rimosse, null se la prenotazione non esiste.
      */
     public List<Prenotazione> rimuoviPrenotazioniDocente(Docente d){
-        return null;
+        List<Prenotazione> rimosse = new LinkedList<>();
+        if(d == null)
+            return rimosse;
+        
+        Iterator<Map.Entry<LocalDate, TreeSet<Prenotazione>>> mit = 
+                prenotazioni.entrySet().iterator();
+        
+        while(mit.hasNext()){
+            Map.Entry<LocalDate, TreeSet<Prenotazione>> entry = mit.next();
+            TreeSet<Prenotazione> set = entry.getValue();
+            
+            Iterator<Prenotazione> pit = set.iterator();
+            while(pit.hasNext()){
+                Prenotazione p = pit.next();
+                if(p.getDocente().equals(d)){
+                    rimosse.add(p);
+                    pit.remove();
+                }
+            }
+            
+            if(set.isEmpty())
+                mit.remove();
+        }
+        
+        return rimosse;
     }
     
     /**
@@ -113,10 +161,47 @@ public class GestorePrenotazioni implements Serializable{
      * invocato isScaduta() su di essa
      * @post Le prenotazioni non scadute restano invariate
      * @post Le chiavi della mappa con TreeSet vuoto vengono eliminate
-     * @return esito dell'operazione
      */
     public void rimuoviPrenotazioniScadute(){
-        return;
+        LocalDate oggi = LocalDate.now();
+        Iterator<Map.Entry<LocalDate, TreeSet<Prenotazione>>> mit = 
+                prenotazioni.entrySet().iterator();
+
+        while (mit.hasNext()) {
+            Map.Entry<LocalDate, TreeSet<Prenotazione>> entry = mit.next();
+            LocalDate data = entry.getKey();
+
+            if (data.isBefore(oggi)) {
+                // Tutti gli eventi di giorni passati sono sicuramente scaduti:
+                // rimuovo l'intera voce senza scorrere il TreeSet
+                mit.remove();
+
+            } else if (data.equals(oggi)) {
+                // Solo per la data odierna controllo l'orario delle singole prenotazioni
+                TreeSet<Prenotazione> setOggi = entry.getValue();
+                Iterator<Prenotazione> pit = setOggi.iterator();
+
+                while (pit.hasNext()) {
+                    Prenotazione p = pit.next();
+                    if (p.isScaduta()) {
+                        pit.remove();
+                    } else {
+                        // Poiché il TreeSet è ordinato anche per oraInizio,
+                        // appena trovo una prenotazione futura posso fermarmi
+                        break;
+                    }
+                }
+
+                if (setOggi.isEmpty()) {
+                    mit.remove();
+                }
+
+            } else {
+                // data.isAfter(oggi): tutte le chiavi successive nella TreeMap sono future,
+                // quindi posso terminare completamente il metodo
+                break;
+            }
+        }
     }
     
     /**
@@ -138,7 +223,29 @@ public class GestorePrenotazioni implements Serializable{
      */
     public boolean isAulaDisponibile(Aula a, LocalDate data, LocalTime inizio,
                 LocalTime fine){
-        return false;
+        TreeSet<Prenotazione> prenotazioniGiorno = prenotazioni.get(data);
+    
+        // Se non ci sono prenotazioni per quella data, l'aula è sicuramente libera
+        if (prenotazioniGiorno == null) {
+            return true;
+        }
+
+        // Controllo sovrapposizione per le prenotazioni della stessa aula
+        for (Prenotazione p : prenotazioniGiorno) {
+            if (p.getAula().equals(a)) {
+
+                //prenotazione sovrapposta se inizia prima che un'altra finisca
+                //e finisce dopo che l'altra è iniziata
+                boolean sovrapposta = inizio.isBefore(p.getOraFine()) && 
+                        fine.isAfter(p.getOraInizio());
+
+                if (sovrapposta) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
     
     /**
@@ -159,7 +266,29 @@ public class GestorePrenotazioni implements Serializable{
      */
     public boolean isDocenteDisponibile(Docente d, LocalDate data, LocalTime inizio,
                 LocalTime fine){
-        return false;
+        
+        TreeSet<Prenotazione> prenotazioniGiorno = prenotazioni.get(data);
+        // Se non ci sono prenotazioni per quella data, il docente è sicuramente libero
+        if (prenotazioniGiorno == null) {
+            return true;
+        }
+
+        // Controllo sovrapposizione per le prenotazioni dello stesso docente
+        for (Prenotazione p : prenotazioniGiorno) {
+            if (p.getDocente().equals(d)) {
+
+                //prenotazione sovrapposta se inizia prima che un'altra finisca
+                //e finisce dopo che l'altra è iniziata
+                boolean sovrapposta = inizio.isBefore(p.getOraFine()) && 
+                        fine.isAfter(p.getOraInizio());
+
+                if (sovrapposta) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
     
     /**
@@ -174,7 +303,26 @@ public class GestorePrenotazioni implements Serializable{
      * @return Lista ordinata delle prenotazioni
      */
     public List<Prenotazione> visualizzaPrenotazioniDefault(){
-        return null;
+        List<Prenotazione> attive = new LinkedList<>();
+        LocalDate oggi = LocalDate.now();
+        
+        for (Map.Entry<LocalDate, TreeSet<Prenotazione>> entry : prenotazioni.entrySet()) {
+            LocalDate data = entry.getKey();
+
+            if (data.isBefore(oggi)) {
+                continue; // Salta i giorni passati
+            }
+            if (data.equals(oggi)){
+                for(Prenotazione p : entry.getValue()){
+                    if(!p.isScaduta())
+                        attive.add(p);
+                }
+            }
+            else{
+                attive.addAll(entry.getValue());
+            }
+        }
+        return attive;
     }
     
     /**
@@ -235,7 +383,6 @@ public class GestorePrenotazioni implements Serializable{
      * 
      * @return stringa formattata con i dettagli del gestore
      */
-    
     @Override
     public String toString() {
         return "GestorePrenotazioni{" + "prenotazioni=" + prenotazioni + '}';

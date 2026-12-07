@@ -171,6 +171,9 @@ public class Docente implements Serializable, Comparable<Docente> {
         if(altro == null){
             return -1;
         }
+        if(this.email.equalsIgnoreCase(altro.email))
+            return 0;
+        
         int cmp = this.cognome.compareToIgnoreCase(altro.cognome);   
         if(cmp != 0){
             return cmp;

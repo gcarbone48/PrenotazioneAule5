@@ -50,15 +50,28 @@ public class AulaDialogController implements Initializable {
     /**
      * @brief Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica)
      * 
-     * @param docente L'aula selezionata dalla tabella da modificare
+     * @param aula L'aula selezionata dalla tabella da modificare
      */
     public void initData(Aula aula){
-        return;
+        if (aula != null) {
+            tfNAcodice.setText(aula.getId());
+            tfNAnome.setText(aula.getNome());
+            tfNAedificio.setText(aula.getEdificio());
+            tfNApiano.setText(aula.getPiano());
+            tfNAcapienza.setText(String.valueOf(aula.getCapienza()));
+            
+            if (titoloLabel != null) {
+                titoloLabel.setText("Modifica Aula");
+            }
+        }
     }
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        // Pulisce l'etichetta degli errori all'avvio
+        if (erroreLbl != null) {
+            erroreLbl.setText("");
+        }
     }    
     
     /**
@@ -67,7 +80,21 @@ public class AulaDialogController implements Initializable {
      * @return Un'istanza di Aula creata con i dati inseriti nei campi.
      */
     public Aula getAulaInserita() {
-        return null;
+        String id = tfNAcodice.getText() != null ? tfNAcodice.getText().trim() : "";
+        String nome = tfNAnome.getText() != null ? tfNAnome.getText().trim() : "";
+        String edificio = tfNAedificio.getText() != null ? tfNAedificio.getText().trim() : "";
+        String piano = tfNApiano.getText() != null ? tfNApiano.getText().trim() : "";
+        
+        int capienza = 0;
+        try {
+            if (tfNAcapienza.getText() != null && !tfNAcapienza.getText().isEmpty()) {
+                capienza = Integer.parseInt(tfNAcapienza.getText().trim());
+            }
+        } catch (NumberFormatException e) {
+            capienza = 0;
+        }
+        
+        return new Aula(id, nome, edificio, piano, capienza);
     }
     
    /**
@@ -79,6 +106,61 @@ public class AulaDialogController implements Initializable {
      * @post Se restituisce false, lblErrore mostra la descrizione dell'errore
      */
     private boolean validaCampi() {
-        return false;
+        if (erroreLbl != null) {
+            erroreLbl.setText("");
+        }
+        
+        if (tfNAcodice.getText() == null || tfNAcodice.getText().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("Il codice dell'aula non può essere vuoto.");
+            }
+            return false;
+        }
+        
+        if (tfNAnome.getText() == null || tfNAnome.getText().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("Il nome dell'aula non può essere vuoto.");
+            }
+            return false;
+        }
+        
+        if (tfNAedificio.getText() == null || tfNAedificio.getText().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("L'edificio non può essere vuoto.");
+            }
+            return false;
+        }
+        
+        if (tfNApiano.getText() == null || tfNApiano.getText().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("Il piano non può essere vuoto.");
+            }
+            return false;
+        }
+        
+        String capienzaStr = tfNAcapienza.getText();
+        if (capienzaStr == null || capienzaStr.isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("La capienza non può essere vuota.");
+            }
+            return false;
+        }
+        
+        try {
+            int capienza = Integer.parseInt(capienzaStr.trim());
+            if (capienza <= 0) {
+                if (erroreLbl != null) {
+                    erroreLbl.setText("La capienza deve essere maggiore di zero.");
+                }
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("La capienza deve essere un numero intero valido.");
+            }
+            return false;
+        }
+        
+        return true;
     }
 }
