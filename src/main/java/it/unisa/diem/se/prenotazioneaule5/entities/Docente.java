@@ -125,7 +125,9 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     @Override
     public int hashCode() {
-        return 0;
+        int hash = 17;
+        hash = hash*31 + Objects.hash(email);
+        return hash;
     }
     
     /**
@@ -140,6 +142,14 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     @Override
     public boolean equals(Object o) {
+        if(o == this) return true;
+        if(o == null){
+            throw new NullPointerException("l'oggetto passato come parametro non può essere null");
+        }
+        if(o instanceof Docente){
+            Docente d = (Docente) o;
+            return d.email.equals(this.email);
+        }
         return false;
     }
 
@@ -158,7 +168,18 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     @Override
     public int compareTo(Docente altro) {
-        return 0;
+        if(altro == null){
+            throw new NullPointerException("il docente da confrontare non può essere null");
+        }
+        int cmp = this.cognome.compareTo(altro.cognome);   
+        if(cmp != 0){
+            return cmp;
+        }
+        cmp = this.nome.compareTo(altro.nome);   
+        if(cmp != 0){
+            return cmp;
+        }
+        return this.email.compareTo(altro.email); 
     }
 
     /**
