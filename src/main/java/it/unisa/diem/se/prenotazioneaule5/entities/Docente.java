@@ -17,6 +17,9 @@ import java.util.Objects;
  * 
  */
 public class Docente implements Serializable, Comparable<Docente> {
+    
+    /** numero di versione per evitare InvalidClassException */
+    private final static long serialVersionUID = 1L;
     /** email associata al docente, univoca (es. mrossi@unisa.it) */
     private String email;
     /** nome del docente (es. Mario) */
@@ -125,9 +128,8 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     @Override
     public int hashCode() {
-        int hash = 17;
-        hash = hash*31 + Objects.hash(email);
-        return hash;
+       return Objects.hashCode(email == null ? null : email.toLowerCase());
+       
     }
     
     /**
@@ -148,7 +150,7 @@ public class Docente implements Serializable, Comparable<Docente> {
         }
         if(o instanceof Docente){
             Docente d = (Docente) o;
-            return d.email.equals(this.email);
+            return this.email.equalsIgnoreCase(d.email);
         }
         return false;
     }
@@ -171,15 +173,15 @@ public class Docente implements Serializable, Comparable<Docente> {
         if(altro == null){
             throw new NullPointerException("il docente da confrontare non può essere null");
         }
-        int cmp = this.cognome.compareTo(altro.cognome);   
+        int cmp = this.cognome.compareToIgnoreCase(altro.cognome);   
         if(cmp != 0){
             return cmp;
         }
-        cmp = this.nome.compareTo(altro.nome);   
+        cmp = this.nome.compareToIgnoreCase(altro.nome);   
         if(cmp != 0){
             return cmp;
         }
-        return this.email.compareTo(altro.email); 
+        return this.email.compareToIgnoreCase(altro.email); 
     }
 
     /**
@@ -193,6 +195,5 @@ public class Docente implements Serializable, Comparable<Docente> {
     public String toString() {
         return "Docente{" + "email=" + email + ", nome=" + nome + ", cognome=" + cognome + '}';
     }
-    
     
 }
