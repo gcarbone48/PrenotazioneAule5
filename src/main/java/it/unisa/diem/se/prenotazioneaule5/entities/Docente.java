@@ -18,8 +18,6 @@ import java.util.Objects;
  */
 public class Docente implements Serializable, Comparable<Docente> {
     
-    /** numero di versione per evitare InvalidClassException */
-    private final static long serialVersionUID = 1L;
     /** email associata al docente, univoca (es. mrossi@unisa.it) */
     private String email;
     /** nome del docente (es. Mario) */
