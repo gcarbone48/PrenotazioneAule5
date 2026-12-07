@@ -56,14 +56,13 @@ public class GestoreDocenti implements Serializable{
     public EsitoDocente aggiungiDocente(Docente d){
         
         if(d == null) return null;
-        boolean check = docenti.contains(d.getEmail());
-            if(check == true){
-                return EsitoDocente.EMAIL_DUPLICATA;
-            } 
-            else{
-                docenti.add(d);
-                return EsitoDocente.DOCENTE_OK;
-            }
+        for(Docente esistente : docenti){
+                    if(esistente.getEmail().equalsIgnoreCase(d.getEmail().trim())){
+                        return EsitoDocente.EMAIL_DUPLICATA;
+                    }
+                }
+        docenti.add(d);
+        return EsitoDocente.DOCENTE_OK;
     }
     
     /**
@@ -110,23 +109,24 @@ public class GestoreDocenti implements Serializable{
     
     public EsitoDocente modificaDocente(Docente d, String nome, String cognome, 
             String email){
-        if(d == null || !docenti.contains(d)) return EsitoDocente.DOCENTE_INESISTENTE; 
+        if(d == null) return EsitoDocente.DOCENTE_NULL;  
+        if(!docenti.contains(d)) return EsitoDocente.DOCENTE_INESISTENTE;
         
-            boolean changed_email;
-            changed_email = !d.getEmail().equalsIgnoreCase(email);
-            if(changed_email){
-                for(Docente esistente : docenti){
-                    if(esistente.getEmail().equalsIgnoreCase(email)){
-                        return EsitoDocente.EMAIL_DUPLICATA;
-                    }
-                    
+            
+        String newEmail = email.trim();
+        if(!d.getEmail().equalsIgnoreCase(newEmail)){
+            for(Docente esistente : docenti){
+                if(esistente.getEmail().equalsIgnoreCase(newEmail)){
+                    return EsitoDocente.EMAIL_DUPLICATA;
                 }
+            }
+                
             }
             
             docenti.remove(d);
             d.setNome(nome.trim());
             d.setCognome(cognome.trim());
-            d.setEmail(email.trim());
+            d.setEmail(newEmail);
             docenti.add(d);
         
         return EsitoDocente.DOCENTE_OK;
