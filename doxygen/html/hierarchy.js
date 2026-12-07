@@ -18,6 +18,7 @@ var hierarchy =
     [ "it.unisa.diem.se.prenotazioneaule5.managers.FileManager", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1managers_1_1_file_manager.html", null ],
     [ "Initializable", null, [
       [ "it.unisa.diem.se.prenotazioneaule5.gui.AulaDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_aula_dialog_controller.html", null ],
+      [ "it.unisa.diem.se.prenotazioneaule5.gui.ControllerMain", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_controller_main.html", null ],
       [ "it.unisa.diem.se.prenotazioneaule5.gui.DocenteDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_docente_dialog_controller.html", null ],
       [ "it.unisa.diem.se.prenotazioneaule5.gui.PrenotazioneDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_prenotazione_dialog_controller.html", null ]
     ] ],

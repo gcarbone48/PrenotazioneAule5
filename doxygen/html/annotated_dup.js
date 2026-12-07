@@ -21,6 +21,7 @@ var annotated_dup =
               ] ],
               [ "gui", null, [
                 [ "AulaDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_aula_dialog_controller.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_aula_dialog_controller" ],
+                [ "ControllerMain", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_controller_main.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_controller_main" ],
                 [ "DocenteDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_docente_dialog_controller.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_docente_dialog_controller" ],
                 [ "PrenotazioneDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_prenotazione_dialog_controller.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_prenotazione_dialog_controller" ]
               ] ],
