@@ -3,11 +3,14 @@ package it.unisa.diem.se.prenotazioneaule5.managers;
 import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
 import it.unisa.diem.se.prenotazioneaule5.entities.Docente;
 import it.unisa.diem.se.prenotazioneaule5.entities.Prenotazione;
+import it.unisa.diem.se.prenotazioneaule5.gestori.EsitoAula;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreAule;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreDocenti;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestorePrenotazioni;
+import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.ScritturaException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -91,6 +94,27 @@ public class TaskManager{
      * le prenotazioni ad esso associate
      */
     public EsitoTm hardCancelDocente (Docente d){
+        if(d == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        Docente docenteRimosso = gestoreDocenti.rimuoviDocente(d);
+        if(docenteRimosso == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazioniDocente(docenteRimosso);
+        
+        try{
+            fileManager.salvaDocenti(gestoreDocenti);
+            fileManager.salvaPrenotazioni(gestorePrenotazioni);
+        }catch(ScritturaException e){
+            
+            gestoreDocenti.aggiungiDocente(docenteRimosso);
+            for(Prenotazione p : prenotazioniRimosse)
+                gestorePrenotazioni.aggiungiPrenotazione(p);
+            
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -108,6 +132,29 @@ public class TaskManager{
      * le prenotazioni ad essa associate
      */
     public EsitoTm hardCancelAula (Aula a){
+        if(a == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        // QUESTA è LA SOLUZIONE CORRETTA... VA CAMBIATO IL METODO DI RIMOZIONE AULE
+        Aula aulaRimossa = gestoreAule.rimuoviAula(a);
+        if(aulaRimossa == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazioniAula(aulaRimossa);
+
+        
+        
+        try{
+            fileManager.salvaAule(gestoreAule);
+            fileManager.salvaDocenti(gestoreDocenti);
+        }catch(ScritturaException e){
+            gestoreAule.aggiungiAula(aulaRimossa);
+            for(Prenotazione p : prenotazioniRimosse)
+                gestorePrenotazioni.aggiungiPrenotazione(p);
+            
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -123,6 +170,19 @@ public class TaskManager{
      * @return Esito dell'operazione.
      */    
     public EsitoTm aggiungiAulaTm (Aula a){
+        if(a == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        if(gestoreAule.aggiungiAula(a) != EsitoAula.AULA_OK)
+            return EsitoTm.DATI_NON_VALIDI;     // va restituito questo????
+        
+        try{
+            fileManager.salvaAule(gestoreAule);
+        }catch(ScritturaException e){
+            gestoreAule.rimuoviAula(a);
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
