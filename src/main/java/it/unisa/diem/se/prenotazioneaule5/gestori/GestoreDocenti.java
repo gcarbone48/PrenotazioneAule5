@@ -152,7 +152,19 @@ public class GestoreDocenti implements Serializable{
      * @return docente che combacia con i parametri di ricerca
      */
     public List<Docente> ricercaDocente(String query){
-        return null;
+        List<Docente> result = new ArrayList<>();
+            if(query == null || query.trim().isEmpty()){
+                return result;
+            }
+        String filter = query.trim().toLowerCase();
+            for(Docente d : docenti){
+                boolean matchCognome = d.getCognome().toLowerCase().contains(filter);
+                boolean matchEmail = d.getEmail().toLowerCase().contains(filter);
+                    if(matchCognome || matchEmail){
+                        result.add(d);
+                    }     
+            }
+        return result;
     }
 
     /**
@@ -166,6 +178,4 @@ public class GestoreDocenti implements Serializable{
     public String toString() {
         return "GestoreDocenti{" + "docenti=" + docenti + '}';
     }
-    
-    
 }
