@@ -16,6 +16,7 @@ import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
 import it.unisa.diem.se.prenotazioneaule5.entities.Docente;
 import it.unisa.diem.se.prenotazioneaule5.entities.Prenotazione;
 import it.unisa.diem.se.prenotazioneaule5.entities.TipoAttivita;
+import it.unisa.diem.se.prenotazioneaule5.managers.TaskManager;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -32,8 +33,6 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 
 
 
@@ -148,6 +147,10 @@ public class ControllerMain implements Initializable {
     private Button rimuoviPrenotazioneButton;
     @FXML
     private Label lblResultPrenotazione;
+    
+    
+    /** Controller centrale della logica applicativa e della persistenza usato dalla GUI */
+    private TaskManager taskManager;
 
     /**
      * @brief Inizializza il controller della classe.
