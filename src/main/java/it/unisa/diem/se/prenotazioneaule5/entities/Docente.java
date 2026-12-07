@@ -144,7 +144,7 @@ public class Docente implements Serializable, Comparable<Docente> {
     public boolean equals(Object o) {
         if(o == this) return true;
         if(o == null){
-            throw new NullPointerException("l'oggetto passato come parametro non può essere null");
+            return false;
         }
         if(o instanceof Docente){
             Docente d = (Docente) o;
@@ -169,7 +169,7 @@ public class Docente implements Serializable, Comparable<Docente> {
     @Override
     public int compareTo(Docente altro) {
         if(altro == null){
-            throw new NullPointerException("il docente da confrontare non può essere null");
+            return -1;
         }
         int cmp = this.cognome.compareToIgnoreCase(altro.cognome);   
         if(cmp != 0){
