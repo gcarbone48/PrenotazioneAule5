@@ -199,7 +199,16 @@ public class Aula implements Serializable {
      */
     @Override
     public boolean equals(Object o){
+        if (o == null)
         return false;
+    else if (o == this)
+        return true;
+    else if (!(o instanceof Aula))
+        return false;
+    else {
+        Aula other = (Aula) o;
+        return other.id.equals(this.id); 
+         }
     }
     
     /**
@@ -210,9 +219,13 @@ public class Aula implements Serializable {
      * @post lo stato corrente rimane invariato
      */
     @Override
-    public int hashCode(){
-        return 0;
+    public int hashCode() {
+        int hash = 17;
+        hash = 31 * hash + (this.id != null ? this.id.hashCode() : 0);
+        return hash;
     }
+
+    
     
     /**
      * @brief Restituisce una rappresentazione testuale dell'aula.
@@ -222,7 +235,7 @@ public class Aula implements Serializable {
      * @post lo stato corrente rimane invariato
      */
     @Override
-    public String toString(){
-        return "";
+    public String toString() {
+        return "Aula{" + "id=" + id + ", nome=" + nome + ", edificio=" + edificio + ", piano=" + piano + ", capienza=" + capienza + '}';
     }
 }

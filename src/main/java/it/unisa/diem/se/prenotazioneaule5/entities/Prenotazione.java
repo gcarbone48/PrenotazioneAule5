@@ -7,6 +7,7 @@ package it.unisa.diem.se.prenotazioneaule5.entities;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.UUID;
 
@@ -233,7 +234,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      * @return booleano che attesta se la prenotazione è scaduta
      */
     public boolean isScaduta(){
-        return false;
+        LocalDateTime scadenza = LocalDateTime.of(dataInizio, oraFine);
+        return scadenza.isBefore(LocalDateTime.now());
     }
 
     /**
@@ -247,7 +249,11 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      */
     @Override
     public int hashCode() {
-        return 0;
+        int hash = 17;
+        hash = 31 * hash + (dataInizio != null ? dataInizio.hashCode() : 0);
+        hash = 31 * hash + (oraInizio != null ? oraInizio.hashCode() : 0);
+        hash = 31 * hash + (idSerie != null ? idSerie.hashCode() : 0);
+        return hash;
     }
 
     /**
@@ -261,7 +267,19 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      */
     @Override
     public boolean equals(Object obj) {
-        return false;
+        if(obj == null)
+            return false;
+        
+        if(this == obj)
+            return true;
+        
+        if(obj.getClass() != this.getClass())
+            return false;
+        
+        Prenotazione p = (Prenotazione) obj;
+        
+        return this.dataInizio.equals(p.dataInizio) && this.oraInizio.equals(p.oraInizio)
+                && this.idSerie.equals(p.idSerie);
     }
     
     /**
@@ -278,7 +296,18 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      */
     @Override
     public int compareTo(Prenotazione o) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    int cmp = this.dataInizio.compareTo(o.dataInizio);
+    if (cmp != 0) {
+        return cmp;
+    }
+
+    cmp = this.oraInizio.compareTo(o.oraInizio);
+    if (cmp != 0) {
+        return cmp;
+    }
+
+    return this.idSerie.compareTo(o.idSerie);
+    
     }
 
         
@@ -289,7 +318,11 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      */
     @Override
     public String toString() {
-        return "Prenotazione{" + "aula=" + aula + ", docente=" + docente + ", attivita=" + attivita + ", nomeAttivita=" + nomeAttivita + ", dataInizio=" + dataInizio + ", dataFine=" + dataFine + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", idSerie=" + idSerie + '}';
+        return "Prenotazione{" + "aula=" + aula + ", docente=" + docente + 
+                ", attivita=" + attivita + ", nomeAttivita=" + nomeAttivita + 
+                ", dataInizio=" + dataInizio + ", dataFine=" + dataFine + 
+                ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + 
+                ", ricorrente=" + ricorrente + ", idSerie=" + idSerie + '}';
     }
 
 
