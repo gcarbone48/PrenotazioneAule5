@@ -2,6 +2,7 @@ package it.unisa.diem.se.prenotazioneaule5.gestori;
 
 import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,7 @@ public class GestoreAule implements Serializable {
      */
     public GestoreAule(){
         aule = new HashMap<>();
+        
     }
  
     /**
@@ -41,9 +43,18 @@ public class GestoreAule implements Serializable {
      * @return esito dell'operazione, con relativo messaggio testuale
      * 
      */
-    public EsitoAula aggiungiAula(Aula aula){
-        return EsitoAula.AULA_OK;
+    public EsitoAula aggiungiAula(Aula aula) {
+    
+    if (aula == null) {
+        return EsitoAula.AULA_NULL;
     }
+    if (this.aule.containsKey(aula.getId())) {
+        return EsitoAula.ID_DUPLICATO; 
+    }
+    this.aule.put(aula.getId(), aula);
+    
+    return EsitoAula.AULA_OK;
+}
 
     /**
      * @brief Modifica i dati di un'aula già presente nel sistema.
@@ -71,7 +82,26 @@ public class GestoreAule implements Serializable {
      */
     public EsitoAula modificaAula(String vecchioId, String nuovoId, String nome, 
             String edificio, String piano, int capienza){
+       
+        if (!this.aule.containsKey(vecchioId)) {
+             return EsitoAula.AULA_INESISTENTE;
+        }
+    
+        if (nuovoId == null) {
+             return EsitoAula.AULA_NULL;
+         }
+    
+        if (!nuovoId.equals(vecchioId) && this.aule.containsKey(nuovoId)) {
+             return EsitoAula.ID_DUPLICATO;
+        }
+
+    
+        this.aule.remove(vecchioId);
+        Aula newAula = new Aula(nuovoId, nome, edificio, piano, capienza);
+        this.aule.put(nuovoId, newAula);
+    
         return EsitoAula.AULA_OK;
+    
     }
     
     /**
@@ -87,8 +117,19 @@ public class GestoreAule implements Serializable {
      * 
      */
     public EsitoAula rimuoviAula(String id){
-        return EsitoAula.AULA_OK;
-    }
+    
+    if (id == null)
+        return EsitoAula.AULA_NULL;
+    
+    
+    if (!this.aule.containsKey(id))
+        return EsitoAula.AULA_INESISTENTE;
+    
+   
+    this.aule.remove(id);
+    
+    return EsitoAula.AULA_OK;
+}
     
     /**
      * @brief Rimuove dal sistema l'aula specificata
@@ -103,6 +144,18 @@ public class GestoreAule implements Serializable {
      * @return esito dell'operazione, con relativo messaggio testuale
      */    
     public EsitoAula rimuoviAula(Aula a){
+        if (a == null) {
+             return EsitoAula.AULA_NULL;
+         }
+    
+   
+        if (!this.aule.containsKey(a.getId())) {
+               return EsitoAula.AULA_INESISTENTE;
+         }
+    
+    
+        this.aule.remove(a.getId());
+    
         return EsitoAula.AULA_OK;
     }
     
@@ -121,7 +174,13 @@ public class GestoreAule implements Serializable {
      *         null nel caso in cui id sia null oppure se non corrisponda a nessuna aula nel sistema.
      */
     public Aula ricercaId(String id){
-        return null;
+        
+        if (id == null) {
+              return null;
+         }
+    
+    
+         return this.aule.get(id);
     }
  
     /**
@@ -133,7 +192,7 @@ public class GestoreAule implements Serializable {
      * @return lista delle aule
      */    
     public List<Aula> getAule(){
-        return null;
+        return new ArrayList<>(this.aule.values());
     }
     
     /**
@@ -149,7 +208,22 @@ public class GestoreAule implements Serializable {
      * @return lista delle aule
      */
     public List<Aula> filtraNome(String nome){
-        return null;
+        List<Aula> risultato = new ArrayList<>();
+    
+        if (nome == null) {
+            return risultato;
+         }
+    
+        String filtro = nome.toLowerCase();
+    
+        for (Aula aula : this.aule.values()) {
+       
+             if (aula.getNome() != null && aula.getNome().toLowerCase().contains(filtro)) {
+                 risultato.add(aula);
+                }
+        }
+    
+        return risultato;
     }
 
     /**
@@ -165,7 +239,22 @@ public class GestoreAule implements Serializable {
      * @return lista delle aule
      */
     public List<Aula> filtraCodice(String codice){
-        return null;
+        List<Aula> risultato = new ArrayList<>();
+   
+         if (codice == null) {
+               return risultato;
+          }
+    
+         String filtro = codice.toLowerCase();
+    
+         for (Aula aula : this.aule.values()) {
+     
+              if (aula.getId() != null && aula.getId().toLowerCase().contains(filtro)) {
+                     risultato.add(aula);
+                }
+        }
+    
+        return risultato;
     }
     
     /**
@@ -181,8 +270,18 @@ public class GestoreAule implements Serializable {
      * @return lista delle aule che soddisfano il criterio
      */
     public List<Aula> filtraCapienza(int capienza){
-        return null;
+        List<Aula> risultato = new java.util.ArrayList<>();
+    
+        for (Aula aula : this.aule.values()) {
+             if (aula.getCapienza() >= capienza) {
+                  risultato.add(aula);
+            }
+        }
+    
+        return risultato;
     }
+
+    
 
     /**
      * @brief Restituisce una rappresentazione testuale del gestore e delle aule contenute
@@ -192,6 +291,7 @@ public class GestoreAule implements Serializable {
      * 
      * @return stringa formattata con i dettagli del gestore
      */
+    
     @Override
     public String toString() {
         return "GestoreAule{" + "aule=" + aule + '}';
