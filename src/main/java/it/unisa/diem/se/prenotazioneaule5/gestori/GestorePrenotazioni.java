@@ -56,6 +56,42 @@ public class GestorePrenotazioni implements Serializable{
      * con un messaggio testuale
      */
     public EsitoPrenotazione aggiungiPrenotazione(Prenotazione p){
+        /*
+        Metodo in 3 fasi:
+        1) creo la lista delle prenotazioni da aggiungere
+        2) verifico che le prenotazioni siano tutte valide
+        3) aggiungo alla collezione interna
+        */
+        
+        List<Prenotazione> nuovePrenotazioni = new LinkedList<>();
+        nuovePrenotazioni.add(p);
+        //verifico l'aggiunta di nuove prenotazioni alla lista
+        if(p.isRicorrente()){
+            LocalDate dataInizio = p.getDataInizio();
+            LocalDate dataFine = p.getDataFine();
+            
+            while(!dataInizio.plusWeeks(1).isAfter(dataFine)){
+                dataInizio = dataInizio.plusWeeks(1);
+                Prenotazione occ = new Prenotazione(p.getAula(), p.getDocente(),
+                p.getAttivita(), p.getNomeAttivita(), dataInizio, dataFine, 
+                p.getOraInizio(), p.getOraFine(), p.getIdSerie());
+                
+                nuovePrenotazioni.add(occ);
+            }
+        }
+        
+        //verifico che tutte le prenotazioni siano valide
+        for(Prenotazione pi : nuovePrenotazioni){
+            if(!isAulaDisponibile(pi.getAula(),pi.getDataInizio(), pi.getOraInizio(), pi.getOraFine()))
+                return EsitoPrenotazione.AULA_OCCUPATA;
+            if(!isDocenteDisponibile(pi.getDocente(),pi.getDataInizio(), pi.getOraInizio(), pi.getOraFine()))
+                return EsitoPrenotazione.DOCENTE_OCCUPATO;
+        }
+        
+        for (Prenotazione pi : nuovePrenotazioni){
+            prenotazioni.computeIfAbsent(pi.getDataInizio(), k -> new TreeSet<>()).add(pi);
+        }
+        
         return EsitoPrenotazione.PRENOTAZIONE_OK;
     }
     
@@ -75,7 +111,42 @@ public class GestorePrenotazioni implements Serializable{
      * @return prenotazioni rimosse, null se la prenotazione non esiste.
      */
     public List<Prenotazione> rimuoviPrenotazione(Prenotazione p, boolean eliminaRicorrenze){
-        return null;
+        List<Prenotazione> rimosse = new LinkedList<>();
+        LocalDate dataCorrente = p.getDataInizio();
+        TreeSet<Prenotazione> ts = prenotazioni.get(dataCorrente);
+        
+        if(ts == null || !ts.remove(p))
+            return rimosse;
+        
+        if(ts.isEmpty())
+            prenotazioni.remove(dataCorrente);
+        
+        rimosse.add(p);
+        
+        if(eliminaRicorrenze && p.isRicorrente()){
+            LocalDate dataFine = p.getDataFine();
+            
+            while(!dataCorrente.plusWeeks(1).isAfter(dataFine)){
+                dataCorrente = dataCorrente.plusWeeks(1);
+                TreeSet<Prenotazione> sNext = prenotazioni.get(dataCorrente);
+                
+                if(sNext != null){
+                    Prenotazione dummy = new Prenotazione(p.getAula(), p.getDocente(),
+                    p.getAttivita(), p.getNomeAttivita(), dataCorrente, dataFine,
+                    p.getOraInizio(), p.getOraFine(), p.getIdSerie());
+                    
+                    if(!sNext.remove(dummy)){
+                        rimosse.add(dummy);
+                        if(sNext.isEmpty())
+                            prenotazioni.remove(dataCorrente);
+                    }
+                }
+            }
+            
+        }
+        
+        
+        return rimosse;
     }
     
     /**
@@ -348,7 +419,13 @@ public class GestorePrenotazioni implements Serializable{
      * @post le altre prenotazioni dell'archivio non vengono modificate
      */
     public void ripristinaPrenotazioni(List<Prenotazione> daRipristinare){
-
+        if(daRipristinare.isEmpty() || daRipristinare == null)
+            return;
+        
+        for(Prenotazione p : daRipristinare){
+            if(p != null)
+                prenotazioni.computeIfAbsent(p.getDataInizio(), k -> new TreeSet<>()).add(p);
+        }
     }
     
     /**
@@ -372,9 +449,28 @@ public class GestorePrenotazioni implements Serializable{
      * @return Lista ordinata delle prenotazioni filtrate
      */
     public List<Prenotazione> filtraPrenotazioni(Aula a, Docente d){
-        return null;
+        if(a == null && d == null)
+            return visualizzaPrenotazioniDefault();
+        
+        List<Prenotazione> filtered = new LinkedList<>();
+        Iterator<Map.Entry<LocalDate, TreeSet<Prenotazione>>> mit = 
+        prenotazioni.entrySet().iterator();
+        
+        while(mit.hasNext()){
+            Map.Entry<LocalDate, TreeSet<Prenotazione>> entry = mit.next();
+            TreeSet<Prenotazione> set = entry.getValue();
+            
+            Iterator<Prenotazione> pit = set.iterator();
+            while(pit.hasNext()){
+                Prenotazione p = pit.next();
+                if((p.getDocente().equals(d) && d != null) &&
+                   (p.getAula().equals(a) && a != null))
+                    filtered.add(p);
+            }
+        }
+        
+        return filtered;
     }
-
     /**
      * @brief Restituisce una rappresentazione testuale del gestore e delle
      * prenotazioni contenute
