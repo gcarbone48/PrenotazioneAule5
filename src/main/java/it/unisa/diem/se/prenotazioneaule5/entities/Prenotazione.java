@@ -60,7 +60,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione>{
      * @pre nomeAttivita != null && !nomeAttivita.isBlank()
      * @pre dataInizio != null && oraInizio != null && oraFine != null
      * @pre oraFine.isAfter(oraInizio)
-     * @pre !ricorrente || (dataFine != null && dataFine.isAfter(dataInizio))
+     * @pre @pre !ricorrente || (dataFine != null && !dataFine.isBefore(dataInizio))
      *
      * @post isRicorrente() == ricorrente
      * @post !isRicorrente() => getDataFine().equals(getDataInizio())
