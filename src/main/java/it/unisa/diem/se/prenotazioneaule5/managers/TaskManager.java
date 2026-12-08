@@ -4,9 +4,11 @@ import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
 import it.unisa.diem.se.prenotazioneaule5.entities.Docente;
 import it.unisa.diem.se.prenotazioneaule5.entities.Prenotazione;
 import it.unisa.diem.se.prenotazioneaule5.gestori.EsitoAula;
+import it.unisa.diem.se.prenotazioneaule5.gestori.EsitoDocente;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreAule;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreDocenti;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestorePrenotazioni;
+import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.LetturaException;
 import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.ScritturaException;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -65,6 +67,43 @@ public class TaskManager{
      * @post I gestori sono aggiornati con i dati letti dal file
      */
     public EsitoTm carica() {
+    
+        try {
+            GestoreAule gaTemp = fileManager.caricaAule();
+            GestoreDocenti gdTemp = fileManager.caricaDocenti();
+            GestorePrenotazioni gpTemp = fileManager.caricaPrenotazioni();
+
+            GestorePrenotazioni gpRicollegato = new GestorePrenotazioni();
+
+            List<Prenotazione> ricollegate = new ArrayList<>();
+            for (Prenotazione p : gpTemp.visualizzaPrenotazioniDefault()) {
+                Docente d = cercaDocenteEmail(gdTemp, p.getDocente().getEmail());
+                Aula a = gaTemp.ricercaId(p.getAula().getId());
+                
+                /*
+                 Allora la situazione è questa, se non viene trovato il docente o l'aula andiamo avanti, altrimenti fallirebbe tutto il caricamento.
+                 Non so però quando può accadere una cosa del genere, spero mai!!! FNS
+                */
+                if (a != null && d != null) {
+                    Prenotazione pCollegata = p.isRicorrente()
+                    ? new Prenotazione(a, d, p.getAttivita(), p.getNomeAttivita(), p.getDataInizio(), p.getDataFine(), p.getOraInizio(), p.getOraFine(), p.getIdSerie())
+                    : new Prenotazione(a, d, p.getAttivita(), p.getNomeAttivita(), p.getDataInizio(), p.getDataFine(), p.getOraInizio(), p.getOraFine(), false);
+
+                    ricollegate.add(pCollegata);
+                }
+            }
+            gpRicollegato.ripristinaPrenotazioni(ricollegate);
+
+            gpRicollegato.rimuoviPrenotazioniScadute();
+
+            this.gestoreAule = gaTemp;
+            this.gestoreDocenti = gdTemp;
+            this.gestorePrenotazioni = gpRicollegato;
+
+        } catch (LetturaException e) {
+            return EsitoTm.ERRORE_CARICAMENTO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -77,6 +116,12 @@ public class TaskManager{
      * @post I file vengono aggiornati con i dati dei Gestori
      */    
     public EsitoTm salva() {
+        try{
+            fileManager.salvaTutto(gestoreAule, gestoreDocenti, gestorePrenotazioni);
+        }catch(ScritturaException e){
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -107,10 +152,8 @@ public class TaskManager{
             fileManager.salvaDocenti(gestoreDocenti);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
-            
             gestoreDocenti.aggiungiDocente(docenteRimosso);
-            for(Prenotazione p : prenotazioniRimosse)
-                gestorePrenotazioni.aggiungiPrenotazione(p);
+            gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
             
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
@@ -135,7 +178,6 @@ public class TaskManager{
         if(a == null)
             return EsitoTm.DATI_NON_VALIDI;
         
-        // QUESTA è LA SOLUZIONE CORRETTA... VA CAMBIATO IL METODO DI RIMOZIONE AULE
         Aula aulaRimossa = gestoreAule.rimuoviAula(a);
         if(aulaRimossa == null)
             return EsitoTm.DATI_NON_VALIDI;
@@ -146,11 +188,10 @@ public class TaskManager{
         
         try{
             fileManager.salvaAule(gestoreAule);
-            fileManager.salvaDocenti(gestoreDocenti);
+            fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
             gestoreAule.aggiungiAula(aulaRimossa);
-            for(Prenotazione p : prenotazioniRimosse)
-                gestorePrenotazioni.aggiungiPrenotazione(p);
+            gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
             
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
@@ -174,11 +215,12 @@ public class TaskManager{
             return EsitoTm.DATI_NON_VALIDI;
         
         if(gestoreAule.aggiungiAula(a) != EsitoAula.AULA_OK)
-            return EsitoTm.DATI_NON_VALIDI;     // va restituito questo????
+            return EsitoTm.ID_DUPLICATO;     
         
         try{
             fileManager.salvaAule(gestoreAule);
         }catch(ScritturaException e){
+            // non fallisce mai perché è stata appena aggiunta
             gestoreAule.rimuoviAula(a);
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
@@ -200,6 +242,32 @@ public class TaskManager{
      * @return Esito dell'operazione.
      */
     public EsitoTm modificaAulaTm(String vecchioId, Aula a) {
+        if(vecchioId == null || a == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        Aula vecchia = gestoreAule.ricercaId(vecchioId);
+        switch(gestoreAule.modificaAula(vecchioId, a.getId(), a.getNome(), a.getEdificio(), a.getPiano(), a.getCapienza())){
+            case AULA_INESISTENTE:
+                return EsitoTm.NON_TROVATO;
+            
+            case AULA_NULL:
+                return EsitoTm.DATI_NON_VALIDI;
+                
+            case ID_DUPLICATO:
+                return EsitoTm.ID_DUPLICATO;
+               
+            default:
+                break;
+        }
+            
+        try{
+            fileManager.salvaAule(gestoreAule);
+        }catch(ScritturaException e){
+            // questa modificaAula restituisce SEMPRE AULA_OK, quindi no problem tt ok sn contento
+            gestoreAule.modificaAula(a.getId(), vecchia.getId(), vecchia.getNome(), vecchia.getEdificio(), vecchia.getPiano(), vecchia.getCapienza());
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     } 
 
@@ -219,7 +287,20 @@ public class TaskManager{
      * @return Lista delle aule disponibili nell'intervallo richiesto.
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine) {
-        return null;
+        if(data == null || inizio == null || fine == null)
+            return null;
+        
+        if(!inizio.isBefore(fine))
+            return null;
+        
+        List<Aula> disponibili = new ArrayList<>();
+        
+        for(Aula a : gestoreAule.getAule())
+            if(gestorePrenotazioni.isAulaDisponibile(a, data, inizio, fine))
+                disponibili.add(a);
+        
+        
+        return disponibili;
     }
     
     /**
@@ -230,7 +311,7 @@ public class TaskManager{
      * @post Lo stato corrente rimane invariato.
     */
     public List<Aula> getListaAule() {
-        return null;
+        return gestoreAule.getAule();
     }
     
     /**
@@ -268,7 +349,10 @@ public class TaskManager{
      * @return lista di aule filtrate
      */
     public List<Aula> filtraAuleNome(String nome){
-        return null;
+        if(nome == null)
+            return null;
+        
+        return gestoreAule.filtraNome(nome);
     }
     
     /**
@@ -284,7 +368,10 @@ public class TaskManager{
      * @return lista di aule filtrate
      */
     public List<Aula> filtraAuleCodice(String codice){
-        return null;
+        if(codice == null)
+            return null;
+        
+        return gestoreAule.filtraCodice(codice);
     }
     
     /**
@@ -300,7 +387,10 @@ public class TaskManager{
      * @return lista di aule filtrate
      */
     public List<Aula> filtraAuleCapienza(int n){
-        return null;
+        if(n <= 0)
+            return null;
+        
+        return gestoreAule.filtraCapienza(n);
     }
     
     /**
@@ -315,6 +405,20 @@ public class TaskManager{
      * @return Esito dell'operazione.
      */
     public EsitoTm aggiungiDocenteTm(Docente d) {
+        if(d == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        if(gestoreDocenti.aggiungiDocente(d) != EsitoDocente.DOCENTE_OK)
+            return EsitoTm.EMAIL_DUPLICATA;
+        
+        try{
+            fileManager.salvaDocenti(gestoreDocenti);
+        }catch(ScritturaException e){
+            // non fallisce mai perché è stato appena aggiunto!
+            gestoreDocenti.rimuoviDocente(d);
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -332,6 +436,28 @@ public class TaskManager{
      * @return Esito dell'operazione.
      */
     public EsitoTm modificaDocenteTm(Docente d, Docente dNuovo) {
+        if(d == null || dNuovo == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        switch(gestoreDocenti.modificaDocente(d, dNuovo.getNome(), dNuovo.getCognome(), dNuovo.getEmail())){
+            case DOCENTE_INESISTENTE:
+                return EsitoTm.NON_TROVATO;
+                
+            case EMAIL_DUPLICATA:
+                return EsitoTm.EMAIL_DUPLICATA;
+                
+            default:
+                break;
+        
+        }
+        
+        try{
+            fileManager.salvaDocenti(gestoreDocenti);
+        }catch(ScritturaException e){
+            gestoreDocenti.modificaDocente(dNuovo, d.getNome(), d.getCognome(), d.getEmail());
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -343,7 +469,7 @@ public class TaskManager{
      * @post Lo stato corrente rimane invariato.
      */
     public List<Docente> getListaDocenti() {
-        return null;
+        return gestoreDocenti.listaOrdinata();
     }
     
     /**
@@ -359,7 +485,7 @@ public class TaskManager{
      * @post Lo stato corrente rimane invariato.
     */
     public List<Docente> cercaDocenti(String query) {
-        return null;
+        return gestoreDocenti.ricercaDocente(query);
     }
     
     /**
@@ -374,6 +500,27 @@ public class TaskManager{
      * @return Esito dell'operazione.
      */
     public EsitoTm aggiungiPrenotazioneTm(Prenotazione p) {
+        if(p == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        switch(gestorePrenotazioni.aggiungiPrenotazione(p)) {
+            case AULA_OCCUPATA:
+                return EsitoTm.AULA_OCCUPATA;
+                
+            case DOCENTE_OCCUPATO:
+                return EsitoTm.DOCENTE_OCCUPATO;
+            
+            default:
+                break;
+        }  
+        
+        try{
+            fileManager.salvaPrenotazioni(gestorePrenotazioni);
+        }catch(ScritturaException e){
+            gestorePrenotazioni.rimuoviPrenotazione(p, true);
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -391,6 +538,22 @@ public class TaskManager{
      * @return Esito dell'operazione.
      */
     public EsitoTm rimuoviPrenotazioneTm(Prenotazione p, boolean eliminaRicorrenza) {
+        if(p == null)
+            return EsitoTm.DATI_NON_VALIDI;
+        
+        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazione(p, eliminaRicorrenza);
+        if(prenotazioniRimosse == null)
+            return EsitoTm.NON_TROVATO;
+        
+        try{
+            fileManager.salvaPrenotazioni(gestorePrenotazioni);
+        }catch(ScritturaException e){
+            for(Prenotazione pr : prenotazioniRimosse)
+                gestorePrenotazioni.aggiungiPrenotazione(pr);
+            
+            return EsitoTm.ERRORE_SALVATAGGIO;
+        }
+        
         return EsitoTm.SUCCESS;
     }
     
@@ -402,7 +565,7 @@ public class TaskManager{
      * @post Lo stato corrente rimane invariato.
      */
     public List<Prenotazione> getListaPrenotazioniAttive(){
-        return null;
+        return gestorePrenotazioni.visualizzaPrenotazioniDefault();
     }
     
     /**
@@ -421,7 +584,7 @@ public class TaskManager{
      * @post Lo stato corrente rimane invariato.
      */
     public List<Prenotazione> filtraPrenotazioniTm(Aula a, Docente d) {
-        return null;
+        return gestorePrenotazioni.filtraPrenotazioni(a, d);
     }
     
    /**
@@ -444,7 +607,14 @@ public class TaskManager{
     * @post lo stato di gd non viene modificato
     */
    private Docente cercaDocenteEmail(GestoreDocenti gd, String email) {
-       return null;
+        if(gd == null || email == null)
+            return null;
+        
+        for(Docente d : gd.listaOrdinata())
+            if(d.getEmail().equalsIgnoreCase(email))
+                return d;
+                
+        return null;
    }
     
     
