@@ -83,7 +83,7 @@ public class GestoreAule implements Serializable {
     public EsitoAula modificaAula(String vecchioId, String nuovoId, String nome, 
             String edificio, String piano, int capienza){
        
-        if (!this.aule.containsKey(vecchioId)) {
+        if (vecchioId == null || !this.aule.containsKey(vecchioId)) {
              return EsitoAula.AULA_INESISTENTE;
         }
     
@@ -96,9 +96,13 @@ public class GestoreAule implements Serializable {
         }
 
     
-        this.aule.remove(vecchioId);
-        Aula newAula = new Aula(nuovoId, nome, edificio, piano, capienza);
-        this.aule.put(nuovoId, newAula);
+        Aula aula = this.aule.remove(vecchioId);
+        aula.setId(nuovoId);
+        aula.setNome(nome);
+        aula.setEdificio(edificio);
+        aula.setPiano(piano);
+        aula.setCapienza(capienza);
+        this.aule.put(nuovoId, aula);
     
         return EsitoAula.AULA_OK;
     
