@@ -186,7 +186,7 @@ public class GestoreAule implements Serializable {
     
     /**
      * @brief restituisce la lista delle aule filtrate per nome, con corrispondenza
-     * parziale e case insensitive
+     * parziale e case insensitive, eliminando gli spazi
      * @pre Nessuna
      * @post per ogni aula a presente nella lista, a.getNome().toLowerCase() 
      * contiene nome.toLowerCase()
@@ -198,26 +198,26 @@ public class GestoreAule implements Serializable {
      */
     public List<Aula> filtraNome(String nome){
         List<Aula> risultato = new ArrayList<>();
-    
+
         if (nome == null) {
             return risultato;
-         }
-    
-        String filtro = nome.toLowerCase();
-    
-        for (Aula aula : this.aule.values()) {
-       
-             if (aula.getNome() != null && aula.getNome().toLowerCase().contains(filtro)) {
-                 risultato.add(aula);
-                }
         }
-    
+
+        String filtro = nome.toLowerCase().replaceAll("\\s+", "");
+
+        for (Aula aula : this.aule.values()) {
+            if (aula.getNome() != null
+                    && aula.getNome().toLowerCase().replaceAll("\\s+", "").contains(filtro)) {
+                risultato.add(aula);
+            }
+        }
+
         return risultato;
     }
 
     /**
      * @brief restituisce la lista delle aule filtrate per codice, con corrispondenza
-     * parziale e case insensitive
+     * parziale e case insensitive, eliminando gli spazi
      * @pre Nessuna
      * @post per ogni aula a presente nella lista, a.getId().toLowerCase() 
      * contiene codice.toLowerCase()
@@ -234,11 +234,12 @@ public class GestoreAule implements Serializable {
                return risultato;
           }
     
-         String filtro = codice.toLowerCase();
+         String filtro = codice.toLowerCase().replaceAll("\\s+", "");
     
          for (Aula aula : this.aule.values()) {
      
-              if (aula.getId() != null && aula.getId().toLowerCase().contains(filtro)) {
+              if (aula.getId() != null && 
+                      aula.getId().toLowerCase().replaceAll("\\s+", "").contains(filtro)) {
                      risultato.add(aula);
                 }
         }

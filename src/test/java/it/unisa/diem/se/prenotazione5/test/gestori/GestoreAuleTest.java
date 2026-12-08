@@ -189,20 +189,28 @@ public class GestoreAuleTest {
          assertTrue(lista.contains(a2));
      } 
     
-     @Test
-     public void filtraNomeCaseInsensitiveEParzialeTest(){
-         ga.aggiungiAula(a1);
-         ga.aggiungiAula(a2);
-         ga.aggiungiAula(a3);
-         
-         List <Aula> risultati = ga.filtraNome("aUlA");
-         
-         assertEquals(3, risultati.size());
-         
-         List <Aula> parziale = ga.filtraNome("p 3");
-         assertEquals(1, parziale.size());
-         assertTrue(parziale.contains(a3));
-     }
+    @Test
+    public void filtraNomeCaseInsensitive() {
+        ga.aggiungiAula(a1);
+        ga.aggiungiAula(a2);
+        ga.aggiungiAula(a3);
+
+        List<Aula> risultati = ga.filtraNome("aUlA");
+
+        assertEquals(3, risultati.size());
+    }
+
+    @Test
+    public void filtraNomeCorrispondenzaParziale() {
+        ga.aggiungiAula(a1);
+        ga.aggiungiAula(a2);
+        ga.aggiungiAula(a3);
+
+        List<Aula> risultati = ga.filtraNome("p 3");  
+
+        assertEquals(1, risultati.size());
+        assertTrue(risultati.contains(a3));
+    }
      
      @Test
      public void filtraNomeNullENessunRisultatoTest(){
@@ -229,7 +237,7 @@ public class GestoreAuleTest {
          assertEquals(3, risultati.size());
          
          List <Aula> parziale = ga.filtraCodice("a 3");
-         assertEquals(3, parziale.size());
+         assertEquals(1, parziale.size());
          assertTrue(parziale.contains(a3));
          
          
