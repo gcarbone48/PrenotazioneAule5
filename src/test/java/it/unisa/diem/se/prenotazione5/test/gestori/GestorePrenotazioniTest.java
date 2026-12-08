@@ -69,15 +69,17 @@ public class GestorePrenotazioniTest {
         assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
     }
     
+    @Test
     public void aggiungiFasceAdiacenti(){
         Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "SE", base, base, LocalTime.of(12, 30, 0), LocalTime.of(14, 30, 0), false);
         gp.aggiungiPrenotazione(p);
         Prenotazione p2 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "SE", base, base, LocalTime.of(14, 30, 0), LocalTime.of(16, 30, 0), false);
 
         assertEquals(EsitoPrenotazione.PRENOTAZIONE_OK, gp.aggiungiPrenotazione(p2));
-        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+        assertEquals(2, gp.visualizzaPrenotazioniDefault().size());
     }
     
+    @Test
     public void aggiungiOrarioUgualeDocentiDiversi(){
         Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "SE", base, base, LocalTime.of(12, 30, 0), LocalTime.of(14, 30, 0), false);
         gp.aggiungiPrenotazione(p);
@@ -320,6 +322,7 @@ public class GestorePrenotazioniTest {
         assertEquals(2, gp.visualizzaPrenotazioniDefault().size());
     }
     
+    @Test
     public void rimuoviPrenotazioneBreve(){
 
         Assumptions.assumeTrue(LocalTime.now().isAfter(LocalTime.of(0, 30))
