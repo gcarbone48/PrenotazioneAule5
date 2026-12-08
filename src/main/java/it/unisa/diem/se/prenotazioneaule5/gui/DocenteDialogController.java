@@ -42,7 +42,9 @@ public class DocenteDialogController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        if (erroreLbl != null) {
+            erroreLbl.setText("");
+        }
     }    
     
     /**
@@ -51,7 +53,15 @@ public class DocenteDialogController implements Initializable {
      * @param docente Il docente selezionato dalla tabella da modificare
      */
     public void initData(Docente docente){
-        return;
+        if (docente != null) {
+            tfNDNomeDocente.setText(docente.getNome());
+            tfNDCognomeDocente.setText(docente.getCognome());
+            tfNDEmailDocente.setText(docente.getEmail());
+
+            if (lblDocenteDialog != null) {
+                lblDocenteDialog.setText("Modifica Docente");
+            }
+        }
     }
             
            
@@ -61,7 +71,15 @@ public class DocenteDialogController implements Initializable {
      */
     
     public Docente getDocenteInserito() {
-        return null;
+        if (!validaCampi()) {
+            return null;
+        }
+
+        String nome = tfNDNomeDocente.getText().trim();
+        String cognome = tfNDCognomeDocente.getText().trim();
+        String email = tfNDEmailDocente.getText().trim();
+
+        return new Docente(email, nome, cognome);
     }
     
     /**
@@ -73,7 +91,41 @@ public class DocenteDialogController implements Initializable {
      * @post Se restituisce false, lblErrore mostra la descrizione dell'errore
      */
     private boolean validaCampi() {
-        return false;
+        if (erroreLbl != null) {
+            erroreLbl.setText("");
+        }
+
+        if (tfNDNomeDocente.getText() == null || tfNDNomeDocente.getText().trim().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("Il nome del docente non può essere vuoto.");
+            }
+            return false;
+        }
+
+        if (tfNDCognomeDocente.getText() == null || tfNDCognomeDocente.getText().trim().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("Il cognome del docente non può essere vuoto.");
+            }
+            return false;
+        }
+
+        String email = tfNDEmailDocente.getText();
+        if (email == null || email.trim().isEmpty()) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("L'email istituzionale non può essere vuota.");
+            }
+            return false;
+        }
+
+        if (!email.trim().matches("^[^\\s@]+@unisa\\.it$")) {
+            if (erroreLbl != null) {
+                erroreLbl.setText("L'email deve essere un indirizzo istituzionale valido (@unisa.it).");
+            }
+            return false;
+        }
+
+        return true;
     }
+ 
     
 }

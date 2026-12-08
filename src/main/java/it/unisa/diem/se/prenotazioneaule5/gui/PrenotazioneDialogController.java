@@ -23,9 +23,7 @@ import javafx.scene.control.TextField;
  */
 public class PrenotazioneDialogController implements Initializable {
 
-    /* ---------------------------------------------------------
-    ---------------------- ATTRIBUTI FXML ----------------------
-    --------------------------------------------------------- */ 
+    /*  ATTRIBUTI FXML */ 
     
     @FXML
     private DialogPane dialogPane;
@@ -52,9 +50,7 @@ public class PrenotazioneDialogController implements Initializable {
     @FXML
     private Label lblErrore;
     
-     /* ---------------------------------------------------------
-    ------------------- ATTRIBUTI DI ISTANZA --------------------
-    --------------------------------------------------------- */ 
+     /*  ATTRIBUTI DI ISTANZA */ 
     
     /** null in creazione, valorizzata in modifica */
     private Prenotazione prenotazioneDaModificare;
