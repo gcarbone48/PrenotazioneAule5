@@ -106,57 +106,42 @@ public class GestoreAule implements Serializable {
     
     /**
      * @brief Rimuove dal sistema l'aula associata all'ID 
-     * @pre Nessuna
-     * @post Se l'esito è AULA_OK: aule non contiene più la chiave id e la 
+     * @pre id != null
+     * @post Se l'aula è presente: aule non contiene più la chiave id e la 
      * dimensione diminuisce di 1
      * @post Altrimenti la collezione resta invariata
      * 
      * @param id il codice identificativo associato all'aula da rimuovere
      * 
-     * @return esito dell'operazione, con relativo messaggio testuale
+     * @return aula rimossa, null in caso di aula inesistente
      * 
      */
-    public EsitoAula rimuoviAula(String id){
+    public Aula rimuoviAula(String id){
+        if(id == null)
+            return null;
+        
+        Aula aulaRimossa = aule.remove(id);
     
-    if (id == null)
-        return EsitoAula.AULA_NULL;
-    
-    
-    if (!this.aule.containsKey(id))
-        return EsitoAula.AULA_INESISTENTE;
-    
-   
-    this.aule.remove(id);
-    
-    return EsitoAula.AULA_OK;
-}
+        return aulaRimossa;
+    }
     
     /**
      * @brief Rimuove dal sistema l'aula specificata
      * 
-     * @pre Nessuna: il caso di a == null è gestito con un valore di ritorno
-     * @post Se l'esito è AULA_OK la coppia (a.getId(), aula) viene rimossa 
+     * @pre a != null
+     * @post Se l'aula esiste, questa viene rimossa 
      * dalla collezione; la dimensione di aule decrementa di 1
      * @post Altrimenti la collezione resta invariata
      * 
      * @param a l'istanza di Aula da rimuovere
      * 
-     * @return esito dell'operazione, con relativo messaggio testuale
+     * @return aula rimossa, null in caso di insucesso
      */    
-    public EsitoAula rimuoviAula(Aula a){
-        if (a == null) {
-             return EsitoAula.AULA_NULL;
-         }
-    
-   
-        if (!this.aule.containsKey(a.getId())) {
-               return EsitoAula.AULA_INESISTENTE;
-         }
-    
-    
-        this.aule.remove(a.getId());
-    
-        return EsitoAula.AULA_OK;
+    public Aula rimuoviAula(Aula a){
+        if(a == null)
+            return null;
+        
+        return rimuoviAula(a.getId());
     }
     
     /**
