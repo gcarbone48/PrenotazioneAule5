@@ -135,7 +135,7 @@ public class GestorePrenotazioni implements Serializable{
                     p.getAttivita(), p.getNomeAttivita(), dataCorrente, dataFine,
                     p.getOraInizio(), p.getOraFine(), p.getIdSerie());
                     
-                    if(!sNext.remove(dummy)){
+                    if(sNext.remove(dummy)){
                         rimosse.add(dummy);
                         if(sNext.isEmpty())
                             prenotazioni.remove(dataCorrente);
@@ -256,10 +256,6 @@ public class GestorePrenotazioni implements Serializable{
                     Prenotazione p = pit.next();
                     if (p.isScaduta()) {
                         pit.remove();
-                    } else {
-                        // Poiché il TreeSet è ordinato anche per oraInizio,
-                        // appena trovo una prenotazione futura posso fermarmi
-                        break;
                     }
                 }
 
@@ -419,7 +415,7 @@ public class GestorePrenotazioni implements Serializable{
      * @post le altre prenotazioni dell'archivio non vengono modificate
      */
     public void ripristinaPrenotazioni(List<Prenotazione> daRipristinare){
-        if(daRipristinare.isEmpty() || daRipristinare == null)
+        if( daRipristinare == null || daRipristinare.isEmpty())
             return;
         
         for(Prenotazione p : daRipristinare){
@@ -453,18 +449,12 @@ public class GestorePrenotazioni implements Serializable{
             return visualizzaPrenotazioniDefault();
         
         List<Prenotazione> filtered = new LinkedList<>();
-        Iterator<Map.Entry<LocalDate, TreeSet<Prenotazione>>> mit = 
-        prenotazioni.entrySet().iterator();
-        
-        while(mit.hasNext()){
-            Map.Entry<LocalDate, TreeSet<Prenotazione>> entry = mit.next();
-            TreeSet<Prenotazione> set = entry.getValue();
-            
-            Iterator<Prenotazione> pit = set.iterator();
-            while(pit.hasNext()){
-                Prenotazione p = pit.next();
-                if((p.getDocente().equals(d) && d != null) &&
-                   (p.getAula().equals(a) && a != null))
+
+        for(TreeSet<Prenotazione> set : prenotazioni.values()){
+            for(Prenotazione p : set){
+                boolean okAula = (a == null) || p.getAula().equals(a);
+                boolean okDocente = (d == null) || p.getDocente().equals(d);
+                if(okAula && okDocente)
                     filtered.add(p);
             }
         }

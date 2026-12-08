@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -227,4 +228,116 @@ public class GestorePrenotazioniTest {
         assertEquals(4, rimosse.size());
         assertEquals(4, gp.visualizzaPrenotazioniDefault().size());
     }
+    
+    @Test
+    public void rimuoviPrenotazioniAulaTest(){
+        Prenotazione a = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione b = new Prenotazione(aula1, doc2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione altra = new Prenotazione(aula2, doc1, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(2), base.plusDays(2), LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(a);
+        gp.aggiungiPrenotazione(b);
+        gp.aggiungiPrenotazione(altra);
+
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazioniAula(aula1);
+
+        assertEquals(2, rimosse.size()); //a e b
+        List<Prenotazione> rimaste = gp.visualizzaPrenotazioniDefault();
+        assertEquals(1, rimaste.size()); //altra
+        assertTrue(rimaste.contains(altra));
+    }
+    
+    @Test
+    public void rimuoviPrenotazioniAulaNessuna(){
+        Prenotazione a = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(a);
+        
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazioniAula(aula2);
+        assertTrue(rimosse.isEmpty());
+        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneDocenteTest(){
+        Prenotazione a = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione b = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione altra = new Prenotazione(aula1, doc2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(2), base.plusDays(2), LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(a);
+        gp.aggiungiPrenotazione(b);
+        gp.aggiungiPrenotazione(altra);
+        
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazioniDocente(doc1);
+        assertEquals(2, rimosse.size());
+        List<Prenotazione> rimaste = gp.visualizzaPrenotazioniDefault();
+        assertEquals(1, rimaste.size());
+        assertTrue(rimaste.contains(altra));    
+    }
+    
+    @Test
+    public void rimuoviDocenteNull(){
+        Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(p);
+
+        assertTrue(gp.rimuoviPrenotazioniDocente(null).isEmpty());
+        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    @Test
+    public void rimuoviPrenotazioniScaduteTest(){
+        LocalDate ieri = LocalDate.now().minusDays(2);
+        Prenotazione passata = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                ieri, ieri, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione futura = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(passata);
+        gp.aggiungiPrenotazione(futura);
+
+        gp.rimuoviPrenotazioniScadute();
+
+        List<Prenotazione> rimaste = gp.filtraPrenotazioni(aula1, null);
+        assertEquals(1, rimaste.size());
+        assertTrue(rimaste.contains(futura));
+    }
+    
+    @Test
+    public void rimuoviNessunaScaduta(){
+        Prenotazione p1 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione p2 = new Prenotazione(aula2, doc2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(3), base.plusDays(3), LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(p1);
+        gp.aggiungiPrenotazione(p2);
+
+        gp.rimuoviPrenotazioniScadute();
+
+        assertEquals(2, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    public void rimuoviPrenotazioneBreve(){
+
+        Assumptions.assumeTrue(LocalTime.now().isAfter(LocalTime.of(0, 30))
+                && LocalTime.now().isBefore(LocalTime.of(23, 58)));
+
+        LocalDate oggi = LocalDate.now();
+        Prenotazione lunga = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                oggi, oggi, LocalTime.of(0, 0), LocalTime.of(23, 59), false);
+        Prenotazione breve = new Prenotazione(aula2, doc2, TipoAttivita.LEZIONE, "Corso",
+                oggi, oggi, LocalTime.of(0, 10), LocalTime.of(0, 20), false);
+        gp.aggiungiPrenotazione(lunga);
+        gp.aggiungiPrenotazione(breve);
+
+        gp.rimuoviPrenotazioniScadute();
+
+        assertEquals(1, gp.filtraPrenotazioni(aula1, null).size());
+        assertTrue(gp.filtraPrenotazioni(aula2, null).isEmpty());
+    }
+
 }
+
