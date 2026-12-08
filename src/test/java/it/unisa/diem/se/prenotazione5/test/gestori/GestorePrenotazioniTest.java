@@ -338,6 +338,70 @@ public class GestorePrenotazioniTest {
         assertEquals(1, gp.filtraPrenotazioni(aula1, null).size());
         assertTrue(gp.filtraPrenotazioni(aula2, null).isEmpty());
     }
+    
+    @Test
+    public void isAulaDisponibileTest(){
+        assertTrue(gp.isAulaDisponibile(aula1, base, LocalTime.of(9,0), LocalTime.of(11, 0)));
+    }
+    
+    @Test
+    public void isAulaDisponibileSovrapposizione() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
 
+        assertFalse(gp.isAulaDisponibile(aula1, base, LocalTime.of(10, 0), LocalTime.of(12, 0)));
+        assertFalse(gp.isAulaDisponibile(aula1, base, LocalTime.of(8, 0), LocalTime.of(10, 0)));
+    }
+    
+    @Test
+    public void isAulaDisponibileAdiacenti() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        assertTrue(gp.isAulaDisponibile(aula1, base, LocalTime.of(11, 0), LocalTime.of(13, 0)));
+        assertTrue(gp.isAulaDisponibile(aula1, base, LocalTime.of(7, 0), LocalTime.of(9, 0)));
+    }
+    
+    @Test
+    public void isAulaDisponibileAltra() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        assertTrue(gp.isAulaDisponibile(aula2, base, LocalTime.of(9, 0), LocalTime.of(11, 0)));
+        assertTrue(gp.isAulaDisponibile(aula1, base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0)));
+    }
+    
+    @Test
+    public void isDocenteDisponibileTest(){
+        assertTrue(gp.isDocenteDisponibile(doc1, base, LocalTime.of(9,0), LocalTime.of(11, 0)));
+    }
+    
+    @Test
+    public void isDocenteDisponibileSovrapposizione() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        assertFalse(gp.isDocenteDisponibile(doc1, base, LocalTime.of(10, 0), LocalTime.of(12, 0)));
+        assertFalse(gp.isDocenteDisponibile(doc1, base, LocalTime.of(8, 0), LocalTime.of(10, 0)));
+        assertFalse(gp.isDocenteDisponibile(doc1, base, LocalTime.of(9, 0), LocalTime.of(11, 0)));
+    }
+
+    @Test
+    public void isDocenteDisponibileAdiacenti() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        assertTrue(gp.isDocenteDisponibile(doc1, base, LocalTime.of(11, 0), LocalTime.of(13, 0)));
+        assertTrue(gp.isDocenteDisponibile(doc1, base, LocalTime.of(7, 0), LocalTime.of(9, 0)));
+    }
+
+    @Test
+    public void isDocenteDisponibileAltro() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        assertTrue(gp.isDocenteDisponibile(doc2, base, LocalTime.of(9, 0), LocalTime.of(11, 0)));
+        assertTrue(gp.isDocenteDisponibile(doc1, base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0)));
+    }
 }
 
