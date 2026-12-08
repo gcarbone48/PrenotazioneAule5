@@ -403,5 +403,15 @@ public class GestorePrenotazioniTest {
         assertTrue(gp.isDocenteDisponibile(doc2, base, LocalTime.of(9, 0), LocalTime.of(11, 0)));
         assertTrue(gp.isDocenteDisponibile(doc1, base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0)));
     }
+    
+    @Test
+    public void ripristinaPrenotazioniTest() {
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    
 }
 
