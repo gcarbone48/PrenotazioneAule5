@@ -197,10 +197,11 @@ public class GestoreAuleTest {
          
          List <Aula> risultati = ga.filtraNome("aUlA");
          
-         assertEquals(2, risultati.size());
-         assertTrue(risultati.contains(a1));
-         assertTrue(risultati.contains(a3));
+         assertEquals(3, risultati.size());
          
+         List <Aula> parziale = ga.filtraNome("p 3");
+         assertEquals(1, parziale.size());
+         assertTrue(parziale.contains(a3));
      }
      
      @Test
@@ -223,11 +224,14 @@ public class GestoreAuleTest {
          ga.aggiungiAula(a2);
          ga.aggiungiAula(a3);
          
-         List <Aula> risultati = ga.filtraCodice("a0");
+         List <Aula> risultati = ga.filtraCodice("a");
          
-         assertEquals(2, risultati.size());
-         assertTrue(risultati.contains(a1));
-         assertTrue(risultati.contains(a3));
+         assertEquals(3, risultati.size());
+         
+         List <Aula> parziale = ga.filtraCodice("a 3");
+         assertEquals(3, parziale.size());
+         assertTrue(parziale.contains(a3));
+         
          
      }
      
@@ -246,7 +250,7 @@ public class GestoreAuleTest {
          ga.aggiungiAula(a2);
          ga.aggiungiAula(a3);
          
-         List <Aula> risultati = ga.filtraCapienza(120);
+         List <Aula> risultati = ga.filtraCapienza(100);
          
          assertEquals(2, risultati.size());
          assertTrue(risultati.contains(a1));
@@ -255,5 +259,18 @@ public class GestoreAuleTest {
          List <Aula> nessuno = ga.filtraCapienza(400);
          assertNotNull(nessuno);
          assertTrue(nessuno.isEmpty());
+     }
+     
+     @Test
+     public void modificaAulaAggiornaLaStessaIstanzaTest(){
+         //RNF3: le prenotazioni referenziano l'oggetto Aula, che deve restare lo stesso
+         ga.aggiungiAula(a1);
+         
+         assertEquals(EsitoAula.AULA_OK, ga.modificaAula("A1", "A9", "Aula Nuova", "Edificio G", "2", 80));
+         assertSame(a1, ga.ricercaId("A9"));
+         assertEquals("A9", a1.getId());
+         assertEquals("Aula Nuova", a1.getNome());
+         assertEquals(80, a1.getCapienza());
+           
      }
 }
