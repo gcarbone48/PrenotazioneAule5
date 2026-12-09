@@ -246,6 +246,15 @@ public class TaskManager{
             return EsitoTm.DATI_NON_VALIDI;
         
         Aula vecchia = gestoreAule.ricercaId(vecchioId);
+        if (vecchia == null) {
+            return EsitoTm.NON_TROVATO;
+        }
+        String oldId = vecchia.getId();
+        String oldNome = vecchia.getNome();
+        String oldEdificio = vecchia.getEdificio();
+        String oldPiano = vecchia.getPiano();
+        int oldCapienza = vecchia.getCapienza();
+        
         switch(gestoreAule.modificaAula(vecchioId, a.getId(), a.getNome(), a.getEdificio(), a.getPiano(), a.getCapienza())){
             case AULA_INESISTENTE:
                 return EsitoTm.NON_TROVATO;
@@ -259,12 +268,13 @@ public class TaskManager{
             default:
                 break;
         }
-            
+        
         try{
             fileManager.salvaAule(gestoreAule);
+            fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
             // questa modificaAula restituisce SEMPRE AULA_OK, quindi no problem tt ok sn contento
-            gestoreAule.modificaAula(a.getId(), vecchia.getId(), vecchia.getNome(), vecchia.getEdificio(), vecchia.getPiano(), vecchia.getCapienza());
+            gestoreAule.modificaAula(a.getId(), oldId, oldNome, oldEdificio, oldPiano, oldCapienza);
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
@@ -451,10 +461,15 @@ public class TaskManager{
         
         }
         
+        String oldNome = d.getNome();
+        String oldCognome = d.getCognome();
+        String oldEmail = d.getEmail();
+        
         try{
             fileManager.salvaDocenti(gestoreDocenti);
+            fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
-            gestoreDocenti.modificaDocente(dNuovo, d.getNome(), d.getCognome(), d.getEmail());
+            gestoreDocenti.modificaDocente(dNuovo, oldNome, oldCognome, oldEmail);
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
@@ -517,7 +532,7 @@ public class TaskManager{
         try{
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
-            gestorePrenotazioni.rimuoviPrenotazione(p, true);
+            gestorePrenotazioni.rimuoviPrenotazione(p, p.isRicorrente());
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
