@@ -18,6 +18,18 @@ import org.junit.jupiter.api.Test;
  *
  * @author antonio.cupo
  */
+
+/**
+ * @brief Test di unità per la classe Aula
+ * 
+* Verifica del contratto dei metodi equals e hashcode: due aule sono uguali se hanno lo 
+* stesso codice identificativo.
+* GestoreAule usa il codice come chiave di una HashMap, quindi questo contratto è fondamentale
+* per il corretto funzionamento del sistema.
+* 
+*/ 
+
+
 public class AuleTest {
     
     private Aula aula;
