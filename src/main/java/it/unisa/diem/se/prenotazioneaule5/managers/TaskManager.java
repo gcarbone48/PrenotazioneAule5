@@ -557,14 +557,13 @@ public class TaskManager{
             return EsitoTm.DATI_NON_VALIDI;
         
         List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazione(p, eliminaRicorrenza);
-        if(prenotazioniRimosse == null)
+        if(prenotazioniRimosse == null || prenotazioniRimosse.isEmpty())
             return EsitoTm.NON_TROVATO;
         
         try{
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
-            for(Prenotazione pr : prenotazioniRimosse)
-                gestorePrenotazioni.aggiungiPrenotazione(pr);
+            gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
             
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
