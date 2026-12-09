@@ -17,6 +17,17 @@ import org.junit.jupiter.api.Test;
  *
  * @author antonio.cupo
  */
+
+
+/**
+ * @brief Test di unità per la classe Docente
+ * 
+* Verifica del contratto dei metodi equals e hashcode: identità basata su email, case insensitive.
+* 
+* GestoreDocenti usa un ordinamento naturale basato su cognome, nome ed email per mostrare l'elenco
+* in ordine alfabetico. 
+*/ 
+
 public class DocenteTest {
     
     private Docente rossi;
