@@ -13,6 +13,7 @@ import it.unisa.diem.se.prenotazioneaule5.gestori.EsitoPrenotazione;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestorePrenotazioni;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.LinkedList;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Assumptions;
@@ -40,6 +41,7 @@ public class GestorePrenotazioniTest {
         base = LocalDate.now().plusDays(30);
     }
     
+    //AGGIUNTA
     @Test
     public void aggiungiSingola(){
         Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "SE", base, base, LocalTime.of(12, 30, 0), LocalTime.of(14, 30, 0), false);
@@ -127,6 +129,7 @@ public class GestorePrenotazioniTest {
         assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
     }
     
+    //RIMOZIONE
     @Test
     public void rimuoviPrenotazioneTest() {
         Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
@@ -291,6 +294,7 @@ public class GestorePrenotazioniTest {
         assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
     }
     
+    //RIMOZIONE SCADUTE
     @Test
     public void rimuoviPrenotazioniScaduteTest(){
         LocalDate ieri = LocalDate.now().minusDays(2);
@@ -342,6 +346,7 @@ public class GestorePrenotazioniTest {
         assertTrue(gp.filtraPrenotazioni(aula2, null).isEmpty());
     }
     
+    //AULA DISPONIBILE
     @Test
     public void isAulaDisponibileTest(){
         assertTrue(gp.isAulaDisponibile(aula1, base, LocalTime.of(9,0), LocalTime.of(11, 0)));
@@ -374,6 +379,7 @@ public class GestorePrenotazioniTest {
         assertTrue(gp.isAulaDisponibile(aula1, base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0)));
     }
     
+    //DOCENTE DISPONIBILE
     @Test
     public void isDocenteDisponibileTest(){
         assertTrue(gp.isDocenteDisponibile(doc1, base, LocalTime.of(9,0), LocalTime.of(11, 0)));
@@ -407,6 +413,7 @@ public class GestorePrenotazioniTest {
         assertTrue(gp.isDocenteDisponibile(doc1, base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0)));
     }
     
+    //RIPRISTINA PRENOTAZIONI
     @Test
     public void ripristinaPrenotazioniTest() {
         gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
@@ -415,6 +422,220 @@ public class GestorePrenotazioniTest {
         assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
     }
     
+    @Test
+    public void ripristinaDopoRimozione() {
+        Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(p);
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazione(p, false);
+        assertTrue(gp.visualizzaPrenotazioniDefault().isEmpty());
+
+        gp.ripristinaPrenotazioni(rimosse);
+
+        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+        assertTrue(gp.visualizzaPrenotazioniDefault().contains(p));
+    }
+    
+    @Test
+    public void ripristinaRimozioneSerie() {
+        Prenotazione serie = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(14), LocalTime.of(9, 0), LocalTime.of(11, 0), true);
+        gp.aggiungiPrenotazione(serie);
+        List<Prenotazione> prima = new LinkedList<>(gp.visualizzaPrenotazioniDefault());
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazione(serie, true);
+
+        gp.ripristinaPrenotazioni(rimosse);
+
+        assertEquals(prima, gp.visualizzaPrenotazioniDefault());
+    }
+    
+    @Test
+    public void ripristinaRimozioneAula(){
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+        List<Prenotazione> iniziale = gp.visualizzaPrenotazioniDefault();
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazioniAula(aula1);
+
+        gp.ripristinaPrenotazioni(rimosse);
+
+        assertEquals(iniziale, gp.visualizzaPrenotazioniDefault());
+        assertEquals(2, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    @Test
+    public void ripristinaRimozioneDocenti(){
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+        List<Prenotazione> iniziale = gp.visualizzaPrenotazioniDefault();
+        List<Prenotazione> rimosse = gp.rimuoviPrenotazioniDocente(doc1);
+
+        gp.ripristinaPrenotazioni(rimosse);
+
+        assertEquals(iniziale, gp.visualizzaPrenotazioniDefault());
+        assertEquals(2, gp.visualizzaPrenotazioniDefault().size()); 
+    }
+    
+    @Test
+    public void ripristinaNull(){
+        Prenotazione p = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        List<Prenotazione> lista = new LinkedList<>();
+        lista.add(null);
+        lista.add(p);
+
+        gp.ripristinaPrenotazioni(lista);
+
+        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    //VISUALIZZA PRENOTAZIONI
+    @Test
+    public void visualizzaPrenotazioniOrdinate(){
+        Prenotazione p1 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(8, 0), LocalTime.of(9, 0), false);
+        Prenotazione p2 = new Prenotazione(aula2, doc2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(14, 0), LocalTime.of(15, 0), false);
+        Prenotazione p3 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(10, 0), false);
+        
+        gp.aggiungiPrenotazione(p3);
+        gp.aggiungiPrenotazione(p2);
+        gp.aggiungiPrenotazione(p1);
+
+        List<Prenotazione> list = new LinkedList<>();
+        list.add(p1);
+        list.add(p2);
+        list.add(p3);
+        
+        assertEquals(list, gp.visualizzaPrenotazioniDefault());
+    }
+    
+    @Test
+    public void visualizzaNoGiorniPassati() {
+        LocalDate ieri = LocalDate.now().minusDays(1);
+        Prenotazione passata = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                ieri, ieri, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        Prenotazione futura = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        gp.aggiungiPrenotazione(passata);
+        gp.aggiungiPrenotazione(futura);
+
+        List<Prenotazione> lista = gp.visualizzaPrenotazioniDefault();
+        assertEquals(1, lista.size());
+        assertTrue(lista.contains(futura));
+    }
+    
+    @Test
+    public void visualizzaModificaLista(){
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+
+        gp.visualizzaPrenotazioniDefault().clear();
+
+        assertEquals(1, gp.visualizzaPrenotazioniDefault().size());
+    }
+    
+    //FILTRA
+    @Test
+    public void filtraNullTest(){
+        
+        gp.aggiungiPrenotazione(new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+        
+        gp.aggiungiPrenotazione(new Prenotazione(aula2, doc2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false));
+        
+        List<Prenotazione> filtered = gp.filtraPrenotazioni(null, null);
+        
+        assertEquals(2, filtered.size());
+        assertEquals(gp.visualizzaPrenotazioniDefault(), filtered);
+    }
+    
+    @Test
+    public void filtraAula(){
+        
+        Prenotazione p1 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        
+        Prenotazione p2 = new Prenotazione(aula2, doc2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        
+        gp.aggiungiPrenotazione(p1);
+        
+        gp.aggiungiPrenotazione(p2);
+        
+        List<Prenotazione> filtered = gp.filtraPrenotazioni(null, doc1);
+        
+        assertEquals(1, filtered.size());
+        assertEquals(filtered.get(0), p1);
+    }
+    
+    @Test
+    public void filtraAulaDocente(){
+        Prenotazione p1 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        
+        Prenotazione p2 = new Prenotazione(aula2, doc2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        
+        Prenotazione p3 = new Prenotazione(aula1, doc2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        
+        gp.aggiungiPrenotazione(p1);
+        
+        gp.aggiungiPrenotazione(p2);
+        
+        gp.aggiungiPrenotazione(p3);
+        
+        List<Prenotazione> filtered = gp.filtraPrenotazioni(aula1, doc1);
+        
+        assertEquals(1, filtered.size());
+        assertEquals(p1, filtered.get(0));
+    }
+    
+    @Test
+    public void filtraNoRisultati(){
+        Prenotazione p1 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11, 0), false);
+        
+        gp.aggiungiPrenotazione(p1);
+        
+        assertTrue(gp.filtraPrenotazioni(aula2, null).isEmpty());
+        assertTrue(gp.filtraPrenotazioni(null, doc2).isEmpty());
+        assertTrue(gp.filtraPrenotazioni(aula2, doc2).isEmpty());
+    }
+    
+    @Test
+    public void filtraOrdinamento(){
+        
+        Prenotazione p1 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(8, 0), LocalTime.of(9, 0), false);
+        Prenotazione p2 = new Prenotazione(aula1, doc2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(14, 0), LocalTime.of(15, 0), false);
+        Prenotazione p3 = new Prenotazione(aula1, doc1, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(2), base.plusDays(2), LocalTime.of(9, 0), LocalTime.of(10, 0), false);
+        gp.aggiungiPrenotazione(p3);
+        gp.aggiungiPrenotazione(p2);
+        gp.aggiungiPrenotazione(p1);
+
+        List<Prenotazione> list = new LinkedList<>();
+        
+        list.add(p1);
+        list.add(p2);
+        list.add(p3);
+        
+        assertEquals(list, gp.filtraPrenotazioni(aula1, null));
+    }
+    
+    //toString
+    @Test
+    public void toStringTest(){
+        assertNotNull(gp.toString());
+    }
     
 }
 

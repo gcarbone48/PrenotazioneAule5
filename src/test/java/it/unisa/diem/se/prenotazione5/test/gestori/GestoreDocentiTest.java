@@ -219,4 +219,9 @@ public class GestoreDocentiTest {
         assertNotNull(risultati);
         assertTrue(risultati.isEmpty());
     }
+    
+    @Test
+    public void toStringTest(){
+        assertNotNull(gd.toString());
+    }
 }

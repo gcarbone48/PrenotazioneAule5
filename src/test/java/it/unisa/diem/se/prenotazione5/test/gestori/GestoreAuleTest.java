@@ -281,4 +281,9 @@ public class GestoreAuleTest {
          assertEquals(80, a1.getCapienza());
            
      }
+     
+     @Test
+     public void toStringTest(){
+         assertNotNull(ga.toString());
+     }
 }
