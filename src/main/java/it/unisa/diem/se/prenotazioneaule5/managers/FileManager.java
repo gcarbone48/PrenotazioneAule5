@@ -234,6 +234,8 @@ public class FileManager{
             
             if(gp == null)
                 throw new LetturaException("Il file " + pathPrenotazioni + " è vuoto.");
+            
+            gp.rimuoviPrenotazioniScadute();
             return gp;
         }catch(IOException | ClassNotFoundException e){
             throw new LetturaException("Errore in fase di lettura delle Prenotazioni: " + e.getMessage());
