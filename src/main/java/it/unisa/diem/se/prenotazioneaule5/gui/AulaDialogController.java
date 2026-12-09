@@ -109,11 +109,11 @@ public class AulaDialogController implements Initializable {
             erroreLbl.setText("");
         }
 
-        if (tfNAcodice.getText() == null || tfNAcodice.getText().trim().isEmpty()) {
-            if (erroreLbl != null) {
-                erroreLbl.setText("Il codice dell'aula non può essere vuoto.");
-            }
-            return false;
+        String codice = tfNAcodice.getText().trim();
+
+        if (!codice.matches("^[A-Z]{2}[0-9]{4}$")) {
+                  erroreLbl.setText( "Il codice deve contenere due lettere maiuscole seguite da quattro cifre (es. AA0000).");
+                return false;
         }
 
         if (tfNAnome.getText() == null || tfNAnome.getText().trim().isEmpty()) {

@@ -244,6 +244,12 @@ public class ControllerMain implements Initializable {
         prenotazioniTable.getItems().setAll(taskManager.getListaPrenotazioniAttive());
         aulaPickerPrenotazioni.getItems().setAll(taskManager.getListaAule());
         docentePickerPrenotazione.getItems().setAll(taskManager.getListaDocenti());
+        
+        PrenotazioniTab.selectedProperty().addListener((osservabile, prima, selezionata) -> {
+        if (selezionata) {
+            prenotazioniTable.refresh();
+        }
+    });
     }
       
 
@@ -356,6 +362,7 @@ public class ControllerMain implements Initializable {
             aulaPickerPrenotazioni.getItems().setAll(aule);
             if (!aule.contains(aulaPickerPrenotazioni.getValue())) aulaPickerPrenotazioni.setValue(null);
             prenotazioniTable.getItems().setAll(taskManager.getListaPrenotazioniAttive());
+            lblResultAule.setText("Aula rimossa e prenotazioni associate eliminate."); // REQUISITO NICE TO HAVE
         } else mostraErrore("Rimozione aula", esito.getMessaggio());
     }
 
@@ -397,6 +404,17 @@ public class ControllerMain implements Initializable {
         } catch (IOException e) {
             mostraErrore("Modifica aula", "Impossibile aprire il dialogo.");
         }
+    }
+    @FXML
+    private void onAzzeraAule(ActionEvent event) {
+        ricercaAuletf.clear();
+        filterRicercaAule.getSelectionModel().selectFirst();
+        datePickerAule.setValue(null);
+        oraInizioAulaFilter.setValue(null);
+        oraFineAulaFilter.setValue(null);
+
+        auleTable.getItems().setAll(taskManager.getListaAule());
+        lblResultAule.setText("");
     }
 
     /**
@@ -483,6 +501,7 @@ public class ControllerMain implements Initializable {
             docentePickerPrenotazione.getItems().setAll(docenti);
             if (!docenti.contains(docentePickerPrenotazione.getValue())) docentePickerPrenotazione.setValue(null);
             prenotazioniTable.getItems().setAll(taskManager.getListaPrenotazioniAttive());
+            lblResultDocenti.setText("Docente rimosso e prenotazioni associate eliminate."); //REQUISITO NICE TO HAVE
         } else mostraErrore("Rimozione docente", esito.getMessaggio());
     }
     
@@ -645,5 +664,7 @@ public class ControllerMain implements Initializable {
         alert.setContentText(messaggio);
         alert.showAndWait();
     }
+       
+    
     
 }

@@ -52,32 +52,49 @@
                         <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                      </padding>
                      <children>
-                        <HBox fx:id="auleToolbar" alignment="CENTER_LEFT" spacing="10.0">
-                           <children>
-                              <Label text="Cerca per" />
-                              <ChoiceBox fx:id="filterRicercaAule" prefWidth="150.0" />
-                              <TextField fx:id="ricercaAuletf" promptText="Valore da cercare" />
-                              <Button fx:id="cercaAuleButton" mnemonicParsing="false" onAction="#onCercaAule" text="Cerca" />
-                           </children>
-                        </HBox>
-                        <HBox fx:id="disponibilitaToolbar" prefHeight="27.0" prefWidth="1092.0">
-                           <children>
-                              <Label prefHeight="33.0" prefWidth="60.0" text="Libere il " />
-                              <DatePicker fx:id="datePickerAule" editable="false" promptText="Data " />
-                              <Label prefHeight="51.0" prefWidth="25.0" text="dalle">
-                                 <HBox.margin>
-                                    <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                 </HBox.margin>
-                              </Label>
-                              <ChoiceBox fx:id="oraInizioAulaFilter" prefHeight="25.0" prefWidth="70.0" />
-                              <Label prefHeight="65.0" prefWidth="19.0" text="alle">
-                                 <HBox.margin>
-                                    <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                 </HBox.margin>
-                              </Label>
-                              <ChoiceBox fx:id="oraFineAulaFilter" prefHeight="25.0" prefWidth="70.0" />
-                           </children>
-                        </HBox>
+                        <HBox fx:id="disponibilitaToolbar" alignment="CENTER_LEFT" spacing="18.0">
+   <children>
+                                <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                                   <children>
+                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                         <children>
+                                            <Label text="Cerca per" />
+                                            <ChoiceBox fx:id="filterRicercaAule" prefWidth="150.0" />
+                                            <TextField fx:id="ricercaAuletf"
+                                                       promptText="Valore da cercare"
+                                                       HBox.hgrow="ALWAYS" />
+                                         </children>
+                                      </HBox>
+
+                                      <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                         <children>
+                                            <Label text="Libere il" />
+                                            <DatePicker fx:id="datePickerAule"
+                                                        editable="false"
+                                                        promptText="Data" />
+                                            <Label text="dalle" />
+                                            <ChoiceBox fx:id="oraInizioAulaFilter" prefWidth="70.0" />
+                                            <Label text="alle" />
+                                            <ChoiceBox fx:id="oraFineAulaFilter" prefWidth="70.0" />
+                                         </children>
+                                      </HBox>
+                                   </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" spacing="8.0">
+                                   <children>
+                                      <Button fx:id="cercaAuleButton"
+                                              mnemonicParsing="false"
+                                              onAction="#onCercaAule"
+                                              text="Cerca" />
+                                      <Button fx:id="azzeraFiltriAule"
+                                              mnemonicParsing="false"
+                                              onAction="#onAzzeraAule"
+                                              text="Azzera" />
+                                   </children>
+                                </VBox>
+                             </children>
+                          </HBox>
                         <TableView fx:id="auleTable" VBox.vgrow="ALWAYS">
                            <placeholder>
                               <Label fx:id="aulaPlaceholder" />

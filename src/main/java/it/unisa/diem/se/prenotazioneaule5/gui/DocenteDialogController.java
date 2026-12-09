@@ -93,11 +93,13 @@ public class DocenteDialogController implements Initializable {
     private boolean validaCampi() {
         if (erroreLbl != null) {
             erroreLbl.setText("");
+            erroreLbl.setVisible(false);
         }
 
         if (tfNDNomeDocente.getText() == null || tfNDNomeDocente.getText().trim().isEmpty()) {
             if (erroreLbl != null) {
                 erroreLbl.setText("Il nome del docente non può essere vuoto.");
+                erroreLbl.setVisible(true);
             }
             return false;
         }
@@ -105,6 +107,7 @@ public class DocenteDialogController implements Initializable {
         if (tfNDCognomeDocente.getText() == null || tfNDCognomeDocente.getText().trim().isEmpty()) {
             if (erroreLbl != null) {
                 erroreLbl.setText("Il cognome del docente non può essere vuoto.");
+                erroreLbl.setVisible(true);
             }
             return false;
         }
@@ -113,6 +116,7 @@ public class DocenteDialogController implements Initializable {
         if (email == null || email.trim().isEmpty()) {
             if (erroreLbl != null) {
                 erroreLbl.setText("L'email istituzionale non può essere vuota.");
+                erroreLbl.setVisible(true);
             }
             return false;
         }
@@ -120,6 +124,7 @@ public class DocenteDialogController implements Initializable {
         if (!email.trim().matches("^[^\\s@]+@unisa\\.it$")) {
             if (erroreLbl != null) {
                 erroreLbl.setText("L'email deve essere un indirizzo istituzionale valido (@unisa.it).");
+                erroreLbl.setVisible(true);
             }
             return false;
         }

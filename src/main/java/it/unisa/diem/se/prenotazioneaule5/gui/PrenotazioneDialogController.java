@@ -158,6 +158,8 @@ public class PrenotazioneDialogController implements Initializable {
         lblErrore.setText("");
         lblErrore.setVisible(false);
         lblErrore.setManaged(false);
+        
+        
     }
     
     /**
