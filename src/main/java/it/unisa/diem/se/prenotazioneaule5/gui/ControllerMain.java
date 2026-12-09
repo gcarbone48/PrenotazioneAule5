@@ -243,7 +243,33 @@ public class ControllerMain implements Initializable {
         docentiTable.getItems().setAll(taskManager.getListaDocenti());
         prenotazioniTable.getItems().setAll(taskManager.getListaPrenotazioniAttive());
         aulaPickerPrenotazioni.getItems().setAll(taskManager.getListaAule());
+        aulaPickerPrenotazioni.setConverter(new StringConverter<Aula>() {
+        @Override
+        public String toString(Aula aula) {
+            if (aula == null) return "";
+            return aula.getNome() + " (" + aula.getId() + ")"
+                    + " — " + aula.getEdificio() + ", piano " + aula.getPiano();
+        }
+
+        @Override
+        public Aula fromString(String testo) {
+            return null;
+        }
+        });
         docentePickerPrenotazione.getItems().setAll(taskManager.getListaDocenti());
+        docentePickerPrenotazione.setConverter(new StringConverter<Docente>() {
+        @Override
+        public String toString(Docente docente) {
+            if (docente == null) return "";
+            return docente.getNome() + " " + docente.getCognome()
+                    + " (" + docente.getEmail() + ")";
+        }
+
+        @Override
+        public Docente fromString(String testo) {
+            return null;
+        }
+        });
         
         PrenotazioniTab.selectedProperty().addListener((osservabile, prima, selezionata) -> {
         if (selezionata) {
@@ -406,7 +432,7 @@ public class ControllerMain implements Initializable {
         }
     }
     @FXML
-    private void onAzzeraAule(ActionEvent event) {
+    private void onAzzeraAula(ActionEvent event) {
         ricercaAuletf.clear();
         filterRicercaAule.getSelectionModel().selectFirst();
         datePickerAule.setValue(null);
@@ -662,6 +688,10 @@ public class ControllerMain implements Initializable {
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
+
+        alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unisa/diem/se/prenotazioneaule5/unidesk.css").toExternalForm());
+        alert.getDialogPane().getStyleClass().add("unidesk-alert");
+
         alert.showAndWait();
     }
        

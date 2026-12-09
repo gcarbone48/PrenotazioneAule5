@@ -89,7 +89,7 @@
                                               text="Cerca" />
                                       <Button fx:id="azzeraFiltriAule"
                                               mnemonicParsing="false"
-                                              onAction="#onAzzeraAule"
+                                              onAction="#onAzzeraAula"
                                               text="Azzera" />
                                    </children>
                                 </VBox>
@@ -116,7 +116,7 @@
                         </HBox>
                         <HBox prefHeight="14.0" prefWidth="871.0">
                            <children>
-                              <Label fx:id="lblResultAule" text="ResultAule" />
+                              <Label fx:id="lblResultAule" id="lblResultAule" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;"  text="ResultAule" />
                            </children>
                         </HBox>
                      </children>
@@ -159,7 +159,7 @@
                         </HBox>
                         <HBox prefHeight="13.0" prefWidth="871.0">
                            <children>
-                              <Label fx:id="lblResultDocenti" text="ResultDocenti" />
+                              <Label fx:id="lblResultDocenti" id="lblResultDocenti" text="ResultDocenti" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;"  />
                            </children>
                         </HBox>
                      </children>
@@ -182,7 +182,7 @@
                               <Label text="Docente" />
                               <ChoiceBox fx:id="docentePickerPrenotazione" prefWidth="150.0" />
                               <Button fx:id="filterPrenotazioniButton" mnemonicParsing="false" onAction="#onFiltraPrenotazioni" text="Filtra" />
-                              <Button fx:id="azzeraPrenotazioniButton" mnemonicParsing="false" onAction="#onAzzeraPrenotazioni" text="Azzera Filtri" />
+                              <Button fx:id="azzeraPrenotazioniButton" mnemonicParsing="false" onAction="#onAzzeraPrenotazioni" text="Azzera" />
                            </children>
                         </HBox>
                         <TableView fx:id="prenotazioniTable" VBox.vgrow="ALWAYS">
@@ -208,7 +208,7 @@
                         </HBox>
                         <HBox prefHeight="0.0" prefWidth="871.0">
                            <children>
-                              <Label fx:id="lblResultPrenotazione" text="ResultPrenotazione" />
+                              <Label fx:id="lblResultPrenotazione" id="lblResultPrenotazione" text="ResultPrenotazione" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;"  />
                            </children>
                         </HBox>
                      </children>

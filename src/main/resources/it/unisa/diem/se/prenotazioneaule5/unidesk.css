@@ -1,4 +1,4 @@
-/* UniDesk — blu profondo, cobalto e un accento turchese. */
+
 
 .root {
     -fx-font-family: "Segoe UI", Arial, sans-serif;
@@ -10,7 +10,7 @@
     -fx-text-fill: #243650;
 }
 
-/* Testata scura: dà subito un'identità alla finestra. */
+
 #appHeader {
     -fx-background-color: linear-gradient(to right, #142644 0%, #203f70 100%);
     -fx-padding: 3px 0 0 0;
@@ -86,7 +86,9 @@
     -fx-padding: 10px 12px;
 }
 
-#disponibilitaToolbar {
+#disponibilitaToolbar,
+#docentiToolbar,
+#prenotazioniToolbar{
     -fx-background-color: #eaf5f4;
     -fx-border-color: #d1e9e6;
 }
@@ -308,4 +310,19 @@
 .dialog-pane #erroreLbl,
 .dialog-pane #lblErrore {
     -fx-text-fill: #a3414c;
+}
+
+.unidesk-alert {
+    -fx-background-color: #f3f6fb;
+}
+
+.unidesk-alert .content.label {
+    -fx-text-fill: #243650;
+    -fx-font-size: 14px;
+}
+
+.unidesk-alert .button-bar .button {
+    -fx-background-color: #2469a8;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
 }

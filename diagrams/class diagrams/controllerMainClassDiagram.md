@@ -14,6 +14,7 @@ classDiagram
         -onAggiungiAula(event: ActionEvent) void
         -onRimuoviAula(event: ActionEvent) void
         -onModificaAula(event: ActionEvent) void
+        -onAzzeraAula (event: ActionEvent) void
         -onCercaDocenti(event: ActionEvent) void
         -onAzzeraDocenti(event: ActionEvent) void
         -onAggiungiDocente(event: ActionEvent) void
