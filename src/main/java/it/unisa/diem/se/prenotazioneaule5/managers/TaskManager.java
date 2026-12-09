@@ -449,6 +449,10 @@ public class TaskManager{
         if(d == null || dNuovo == null)
             return EsitoTm.DATI_NON_VALIDI;
         
+        String oldNome = d.getNome();
+        String oldCognome = d.getCognome();
+        String oldEmail = d.getEmail();
+        
         switch(gestoreDocenti.modificaDocente(d, dNuovo.getNome(), dNuovo.getCognome(), dNuovo.getEmail())){
             case DOCENTE_INESISTENTE:
                 return EsitoTm.NON_TROVATO;
@@ -460,10 +464,6 @@ public class TaskManager{
                 break;
         
         }
-        
-        String oldNome = d.getNome();
-        String oldCognome = d.getCognome();
-        String oldEmail = d.getEmail();
         
         try{
             fileManager.salvaDocenti(gestoreDocenti);
