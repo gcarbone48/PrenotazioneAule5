@@ -5,6 +5,14 @@ import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreDocenti;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestorePrenotazioni;
 import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.LetturaException;
 import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.ScritturaException;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 /**
  * @brief Gestisce la persistenza dei dati del sistema.
@@ -31,14 +39,18 @@ public class FileManager{
      * 
      * @pre path != null
      * 
-     * @post this.pathAule = path + "_aule.formato";
-     * @post this.pathDocenti = path + "_docenti.formato";
-     * @post this.pathPrenotazioni = path + "_prenotazioni.formato";
+     * @post this.pathAule = path + "_aule.ser";
+     * @post this.pathDocenti = path + "_docenti.ser";
+     * @post this.pathPrenotazioni = path + "_prenotazioni.ser";
      */
     public FileManager(String path) {
-        this.pathAule = path + "_aule.formato"; //Da verificare
-        this.pathDocenti = path + "_docenti.formato"; //Da verificare
-        this.pathPrenotazioni = path + "_prenotazioni.formato"; //Da verificare
+        
+        if (path == null) {
+            throw new IllegalArgumentException("Il percorso base non può essere null!");
+        }
+        this.pathAule = path + "_aule.ser"; 
+        this.pathDocenti = path + "_docenti.ser"; 
+        this.pathPrenotazioni = path + "_prenotazioni.ser"; 
     }
     
     /**
@@ -55,8 +67,21 @@ public class FileManager{
      * @throws ScritturaException lanciata in caso di errore di scrittura
      */
     public void salvaAule(GestoreAule ga) throws ScritturaException {
-        // DA IMPLEMENTARE
-        return;
+        if(ga == null)
+            throw new IllegalArgumentException("GestoreAule non può essere null!");
+        
+        // qui gestisce il file, se non esiste la directory la crea let's go!!
+        File file = new File(pathAule);
+        File parentDir = file.getParentFile();
+        if(parentDir != null && !parentDir.exists())
+            parentDir.mkdirs();
+        
+        try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))){
+            oos.writeObject(ga);
+        }catch(IOException e){
+            throw new ScritturaException("Errore durante il salvataggio delle aule: " + e.getMessage());
+        }
+        
     }
     
     /**
@@ -73,8 +98,20 @@ public class FileManager{
      * @throws ScritturaException lanciata in caso di errore di scrittura
      */    
     public void salvaDocenti(GestoreDocenti gd) throws ScritturaException {
-        // DA IMPLEMENTARE
-        return;
+        if(gd == null)
+            throw new IllegalArgumentException("GestoreDocenti non può essere null!");
+        
+        File file = new File(pathDocenti);
+        File parentDir = file.getParentFile();
+        if(parentDir != null && !parentDir.exists())
+            parentDir.mkdirs();
+        
+        try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))){
+            oos.writeObject(gd);
+        }catch(IOException e){
+            throw new ScritturaException("Errore durante il salvataggio dei docenti: " + e.getMessage());
+        }
+        
     }
        
     /**
@@ -91,8 +128,19 @@ public class FileManager{
      * @throws ScritturaException lanciata in caso di errore di scrittura
      */    
     public void salvaPrenotazioni(GestorePrenotazioni gp) throws ScritturaException {
-        // DA IMPLEMENTARE
-        return;
+        if(gp == null)
+            throw new IllegalArgumentException("GestorePrenotazioni non può essere null!");
+        
+        File file = new File(pathPrenotazioni);
+        File parentDir = file.getParentFile();
+        if(parentDir != null && !parentDir.exists())
+            parentDir.mkdirs();
+        
+        try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))){
+            oos.writeObject(gp);
+        }catch(IOException e){
+            throw new ScritturaException("Errore durante il salvataggio delle prenotazioni: " + e.getMessage());
+        }
     }
     
     /**
@@ -112,7 +160,9 @@ public class FileManager{
      * @throws ScritturaException lanciata in caso di errore di scrittura
      */
     public void salvaTutto(GestoreAule ga, GestoreDocenti gd, GestorePrenotazioni gp) throws ScritturaException {
-        // DA IMPLEMENTARE
+        salvaAule(ga);
+        salvaDocenti(gd);
+        salvaPrenotazioni(gp);
         return;
     }
     
@@ -125,8 +175,20 @@ public class FileManager{
      * @throws LetturaException lanciata in caso di errore di lettura
      */
     public GestoreAule caricaAule() throws LetturaException {
-        // DA IMPLEMENTARE
-        return null;
+        File file = new File(pathAule);
+        if(!file.exists())
+            return new GestoreAule();
+        
+        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+            GestoreAule ga = (GestoreAule) ois.readObject();
+            
+            if(ga == null)
+                throw new LetturaException("Il file " + pathAule + " è vuoto.");
+            return ga;
+        }catch(IOException | ClassNotFoundException e){
+            throw new LetturaException("Errore in fase di lettura delle Aule: " + e.getMessage());
+        } 
+        
     }
 
     /**
@@ -138,8 +200,20 @@ public class FileManager{
      * @throws LetturaException lanciata in caso di errore di lettura
      */    
     public GestoreDocenti caricaDocenti() throws LetturaException {
-        // DA IMPLEMENTARE
-        return null;
+        File file = new File(pathDocenti);
+        if(!file.exists())
+            return new GestoreDocenti();
+        
+        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+            GestoreDocenti gd = (GestoreDocenti) ois.readObject();
+            
+            if(gd == null)
+                throw new LetturaException("Il file " + pathDocenti + " è vuoto.");
+            return gd;
+        }catch(IOException | ClassNotFoundException e){
+            throw new LetturaException("Errore in fase di lettura dei Docenti: " + e.getMessage());
+        } 
+        
     }
     
     /**
@@ -151,8 +225,20 @@ public class FileManager{
      * @throws LetturaException lanciata in caso di errore di lettura
      */
     public GestorePrenotazioni caricaPrenotazioni() throws LetturaException {
-        // DA IMPLEMENTARE
-        return null;
+        File file = new File(pathPrenotazioni);
+        if(!file.exists())
+            return new GestorePrenotazioni();
+        
+        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+            GestorePrenotazioni gp = (GestorePrenotazioni) ois.readObject();
+            
+            if(gp == null)
+                throw new LetturaException("Il file " + pathPrenotazioni + " è vuoto.");
+            return gp;
+        }catch(IOException | ClassNotFoundException e){
+            throw new LetturaException("Errore in fase di lettura delle Prenotazioni: " + e.getMessage());
+        } 
+        
     }
     
     
