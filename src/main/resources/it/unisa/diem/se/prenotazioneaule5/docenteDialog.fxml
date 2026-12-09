@@ -12,9 +12,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane fx:id="dialogPaneDocente" minHeight="-Infinity" minWidth="-Infinity" prefWidth="520.0" style="-fx-background-color: #f4f4f4;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.DocenteDialogController">
+<DialogPane fx:id="dialogPaneDocente" minHeight="-Infinity" minWidth="-Infinity" prefWidth="520.0" stylesheets="@unidesk.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.DocenteDialogController">
    <header>
-      <HBox alignment="CENTER_LEFT" prefHeight="57.0" prefWidth="480.0" style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0;">
+      <HBox alignment="CENTER_LEFT" prefHeight="57.0" prefWidth="480.0" >
          <children>
             <Label fx:id="lblDocenteDialog" text="Nuovo Docente">
                <font>

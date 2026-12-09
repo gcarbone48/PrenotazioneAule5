@@ -1,0 +1,310 @@
+/* UniDesk — blu profondo, cobalto e un accento turchese. */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f3f6fb;
+}
+
+.label {
+    -fx-text-fill: #243650;
+}
+
+/* Testata scura: dà subito un'identità alla finestra. */
+#appHeader {
+    -fx-background-color: linear-gradient(to right, #142644 0%, #203f70 100%);
+    -fx-padding: 3px 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(20, 38, 68, 0.18), 9, 0, 0, 3);
+}
+
+#appTitle {
+    -fx-text-fill: white;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+#appHeader .separator .line {
+    -fx-border-color: #27c2b0;
+    -fx-border-width: 2px;
+}
+
+/* Schede: selezione chiara con bordo turchese. */
+.tab-pane {
+    -fx-background-color: #f3f6fb;
+    -fx-tab-min-height: 40px;
+    -fx-tab-max-height: 40px;
+}
+
+.tab-pane .tab-header-area,
+.tab-pane .tab-header-background {
+    -fx-background-color: #e7edf5;
+}
+
+.tab-pane .tab-header-area {
+    -fx-padding: 8px 14px 0 14px;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7px 7px 0 0;
+    -fx-padding: 0 18px;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #dce6f1;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #27a99a transparent;
+    -fx-border-width: 0 0 3px 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #60728a;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #142644;
+    -fx-font-weight: bold;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: #f3f6fb;
+}
+
+/* Barre dei filtri: superfici bianche e leggere, senza appesantire la pagina. */
+#auleToolbar,
+#disponibilitaToolbar,
+#docentiToolbar,
+#prenotazioniToolbar {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e0e7f0;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 12px;
+}
+
+#disponibilitaToolbar {
+    -fx-background-color: #eaf5f4;
+    -fx-border-color: #d1e9e6;
+}
+
+/* Campi d'inserimento uniformi e ben visibili quando selezionati. */
+.text-field,
+.choice-box,
+.combo-box,
+.date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cbd6e3;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px 8px;
+}
+
+.text-field:hover,
+.choice-box:hover,
+.combo-box:hover,
+.date-picker:hover {
+    -fx-border-color: #8ca4bf;
+}
+
+.text-field:focused,
+.choice-box:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #3478bd;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(52, 120, 189, 0.17), 5, 0, 0, 1);
+}
+
+.text-field .prompt-text {
+    -fx-fill: #8797aa;
+}
+
+/* Pulsanti normali, principali e di rimozione hanno ruoli distinguibili. */
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: #29415e;
+    -fx-border-color: #cbd6e3;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #eef4fa;
+    -fx-border-color: #9eb2c8;
+}
+
+.button:pressed {
+    -fx-background-color: #dfe9f3;
+}
+
+#cercaAuleButton,
+#cercaDocentiButton,
+#filterPrenotazioniButton,
+#aggiungiAulaButton,
+#aggiungiDocenteButton,
+#nuovaPrenotazioneButton {
+    -fx-background-color: #2469a8;
+    -fx-text-fill: white;
+    -fx-border-color: #2469a8;
+}
+
+#cercaAuleButton:hover,
+#cercaDocentiButton:hover,
+#filterPrenotazioniButton:hover,
+#aggiungiAulaButton:hover,
+#aggiungiDocenteButton:hover,
+#nuovaPrenotazioneButton:hover {
+    -fx-background-color: #1c568b;
+    -fx-border-color: #1c568b;
+}
+
+#rimuoviAulaButton,
+#rimuoviDocenteButton,
+#rimuoviPrenotazioneButton {
+    -fx-text-fill: #a3414c;
+    -fx-border-color: #e5c4c8;
+}
+
+#rimuoviAulaButton:hover,
+#rimuoviDocenteButton:hover,
+#rimuoviPrenotazioneButton:hover {
+    -fx-background-color: #fff1f1;
+    -fx-border-color: #d99ba2;
+}
+
+#azzeraDocentiButton,
+#azzeraPrenotazioniButton {
+    -fx-text-fill: #52657d;
+}
+
+/* Tabella bianca, intestazione blu chiaro e righe alternate. */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #d7e0eb;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-fixed-cell-size: 37px;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #e6edf6;
+}
+
+.table-view .column-header {
+    -fx-size: 40px;
+    -fx-border-color: transparent #d4deea #d4deea transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #243d5c;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #edf1f6 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9fbfd;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #eff6fb;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #dcecf7;
+}
+
+.table-row-cell:filled:selected .text {
+    -fx-fill: #173a5e;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #8291a4;
+    -fx-font-size: 14px;
+}
+
+/* Messaggi di esito. */
+#lblResultAule,
+#lblResultDocenti,
+#lblResultPrenotazione {
+    -fx-text-fill: #16877d;
+    -fx-font-weight: bold;
+}
+
+/* Dialog di inserimento e modifica */
+.dialog-pane {
+    -fx-background-color: #f5f8fc;
+    -fx-background-radius: 10px;
+    -fx-border-color: #d7e1ed;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 38, 68, 0.18), 16, 0, 0, 5);
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #142644 0%, #203f70 100%);
+    -fx-padding: 16px 18px;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .content {
+    -fx-background-color: #f5f8fc;
+    -fx-padding: 20px 18px;
+}
+
+.dialog-pane .content .label {
+    -fx-text-fill: #243650;
+}
+
+.dialog-pane .text-field {
+    -fx-pref-height: 38px;
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cbd6e3;
+    -fx-border-radius: 6px;
+    -fx-padding: 7px 10px;
+}
+
+.dialog-pane .text-field:focused {
+    -fx-border-color: #16877d;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(22, 135, 125, 0.16), 5, 0, 0, 1);
+}
+
+.dialog-pane .button-bar {
+    -fx-padding: 8px 14px 12px;
+}
+
+.dialog-pane .button:default {
+    -fx-background-color: #2469a8;
+    -fx-text-fill: white;
+    -fx-border-color: #2469a8;
+}
+
+.dialog-pane .button:default:hover {
+    -fx-background-color: #1c568b;
+}
+
+.dialog-pane #erroreLbl,
+.dialog-pane #lblErrore {
+    -fx-text-fill: #a3414c;
+}

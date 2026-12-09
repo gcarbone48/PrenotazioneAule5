@@ -15,13 +15,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane fx:id="dialogPane" prefWidth="520.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0 0 12 0;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.PrenotazioneDialogController">
+<DialogPane fx:id="dialogPane" prefWidth="520.0" stylesheets="@unidesk.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.PrenotazioneDialogController">
    <buttonTypes>
       <ButtonType fx:constant="CANCEL" />
       <ButtonType fx:constant="OK" />
    </buttonTypes>
    <header>
-      <HBox alignment="CENTER_LEFT" prefHeight="52.0" style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0;">
+      <HBox alignment="CENTER_LEFT" prefHeight="52.0" >
          <children>
             <Label fx:id="lblPrenotazioneDialog" text="Nuova prenotazione">
                <font>

@@ -5,33 +5,41 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.ControllerMain">
+<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@unidesk.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.ControllerMain">
    <top>
-      <VBox>
-         <children>
-            <Label text="UniDesk">
-               <font>
-                  <Font name="System Bold" size="24.0" />
-               </font>
-               <padding>
-                  <Insets bottom="2.0" left="16.0" right="16.0" top="12.0" />
-               </padding>
-            </Label>
-            <Separator prefHeight="0.0" prefWidth="1120.0" />
-         </children>
-      </VBox>
-   </top>
+      <HBox fx:id="appHeader" alignment="CENTER_LEFT" spacing="12.0">
+   <padding>
+      <Insets bottom="8.0" left="16.0" right="16.0" top="12.0" />
+   </padding>
+   <children>
+      <ImageView fitHeight="74.0" fitWidth="84.0" preserveRatio="true">
+         <image>
+            <Image url="@logo-unisa.png" />
+         </image>
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+      </ImageView>
+      <Label id="appTitle" text="UniDesk">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      </children>
+        </HBox>
+    </top>
    <center>
       <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
          <tabs>
@@ -44,7 +52,7 @@
                         <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                      </padding>
                      <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <HBox fx:id="auleToolbar" alignment="CENTER_LEFT" spacing="10.0">
                            <children>
                               <Label text="Cerca per" />
                               <ChoiceBox fx:id="filterRicercaAule" prefWidth="150.0" />
@@ -52,9 +60,9 @@
                               <Button fx:id="cercaAuleButton" mnemonicParsing="false" onAction="#onCercaAule" text="Cerca" />
                            </children>
                         </HBox>
-                        <HBox prefHeight="27.0" prefWidth="1092.0">
+                        <HBox fx:id="disponibilitaToolbar" prefHeight="27.0" prefWidth="1092.0">
                            <children>
-                              <Label prefHeight="33.0" prefWidth="45.0" text="Libere il " />
+                              <Label prefHeight="33.0" prefWidth="60.0" text="Libere il " />
                               <DatePicker fx:id="datePickerAule" editable="false" promptText="Data " />
                               <Label prefHeight="51.0" prefWidth="25.0" text="dalle">
                                  <HBox.margin>
@@ -107,7 +115,7 @@
                         <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                      </padding>
                      <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <HBox fx:id="docentiToolbar" alignment="CENTER_LEFT" spacing="10.0">
                            <children>
                               <Label text="Cerca per cognome o e-mail" />
                               <TextField fx:id="ricercaDocenteField" promptText="Cognome o e-mail" />
@@ -150,7 +158,7 @@
                         <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                      </padding>
                      <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <HBox fx:id="prenotazioniToolbar" alignment="CENTER_LEFT" spacing="10.0">
                            <children>
                               <Label text="Aula" />
                               <ChoiceBox fx:id="aulaPickerPrenotazioni" prefWidth="150.0" />
