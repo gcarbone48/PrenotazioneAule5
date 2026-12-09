@@ -1,7 +1,7 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+- To change this license header, choose License Headers in Project Properties.
+- To change this template file, choose Tools | Templates
+- and open the template in the editor.
  */
 package it.unisa.diem.se.prenotazione5.test.gestori;
 
@@ -20,10 +20,8 @@ import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- *
- * @author Giovanni
- */
+
+
 public class GestorePrenotazioniTest {
     private GestorePrenotazioni gp;
     private Aula aula1, aula2;
@@ -34,8 +32,8 @@ public class GestorePrenotazioniTest {
     @BeforeEach
     public void setup(){
         gp = new GestorePrenotazioni();
-        aula1 = new Aula("A01", "Aula P1", "Edificio F", "Piano Terra", 120);
-        aula2 = new Aula("A02", "Laboratorio Informatica 1", "Edificio F3", "Primo Piano", 60);
+        aula1 = new Aula("AA0001", "Aula P1", "Edificio F", "Piano Terra", 120);
+        aula2 = new Aula("AA0002", "Laboratorio Informatica 1", "Edificio F3", "Primo Piano", 60);
         doc1 = new Docente("mario.rossi@unisa.it", "Mario", "Rossi");
         doc2 = new Docente("luca.bianchi@unisa.it", "Luca", "Bianchi");
         base = LocalDate.now().plusDays(30);
@@ -638,4 +636,3 @@ public class GestorePrenotazioniTest {
     }
     
 }
-
