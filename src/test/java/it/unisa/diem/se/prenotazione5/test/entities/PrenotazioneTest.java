@@ -15,6 +15,17 @@ import org.junit.jupiter.api.Test;
  * @author antonio.cupo
  */
 
+/**
+ * @brief Test di unità per la classe Prenotazione.
+ * 
+* Verifica del contratto dei metodi equals e hashcode (data, ora di inizio e id serie).
+* 
+* La gestione dell'identificativo di serie, l'ordinamento naturale per data e ora usato da
+* GestorePrenotazioni e il calcolo della scadenza. 
+* 
+* Le date sono sempre relative ad oggi (LocalDate.now()) e mai fisse, così i test restano
+* validi in qualsiasi giorno vengano eseguiti.
+*/ 
 
 public class PrenotazioneTest {
     
@@ -110,6 +121,29 @@ public class PrenotazioneTest {
        
        assertSame(mattina, giorno.first());
        assertSame(pomeriggio, giorno.last());
+       
+    }
+    
+    @Test 
+    public void prenotazioneDiIeriScadutaTest(){
+       LocalDate ieri = LocalDate.now().minusDays(1);
+       Prenotazione p = new Prenotazione(aula, docente, TipoAttivita.LEZIONE, "A", ieri, ieri, dieci, dodici, false);
+       
+       assertTrue(p.isScaduta());
+    }
+    
+    @Test 
+    public void prenotazioneDiDomaniNonScadutaTest(){
+       
+       assertFalse(singola(dieci, dodici).isScaduta());
+    }
+    
+     @Test 
+    public void occorrenzaPassataDiUnaSerieScadutaTest(){
+       LocalDate ieri = LocalDate.now().minusDays(1);
+       Prenotazione occorrenzaPassata = new Prenotazione(aula, docente, TipoAttivita.LEZIONE, "Corso", ieri, domani.plusWeeks(2), dieci, dodici, "test");
+       
+       assertTrue(occorrenzaPassata.isScaduta());
     }
     
     
