@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @brief Test di unità per la classe Aula
  * 
+ *Verifica costruttore, getter e setter.
 * Verifica del contratto dei metodi equals e hashcode: due aule sono uguali se hanno lo 
 * stesso codice identificativo.
 * GestoreAule usa il codice come chiave di una HashMap, quindi questo contratto è fondamentale
@@ -38,6 +39,58 @@ public class AuleTest {
     public void setup(){
         aula = new Aula("AB1234", "Aula Magna", "E2", "1", 100);
     }
+    
+    
+    @Test 
+    public void CostruttoreInizializzaTuttiGliAttributiTest(){
+        assertEquals("AB1234", aula.getId());
+        assertEquals("Aula Magna", aula.getNome());
+        assertEquals("E2", aula.getEdificio());
+        assertEquals("1", aula.getPiano());
+        assertEquals(100, aula.getCapienza());
+    }
+    
+    @Test
+    public void setIdTest(){
+        aula.setId("CD5678");
+        assertEquals("CD5678", aula.getId());
+    }
+    
+    @Test
+    public void setNomeTest(){
+        aula.setNome("Aula P1");
+        assertEquals("Aula P1", aula.getNome());
+    }
+    
+    @Test
+    public void setEdificioTest(){
+        aula.setNome("F");
+        assertEquals("F", aula.getEdificio());
+    }
+    
+    @Test
+    public void setPianoTest(){
+        aula.setNome("Terra");
+        assertEquals("Terra", aula.getPiano());
+    }
+    
+    @Test
+    public void setCapienzaTest(){
+        aula.setCapienza(200);
+        assertEquals("200", aula.getCapienza());
+    }
+    
+    @Test
+    public void ogniSetterModificaSoloIlProprioAttributoTest(){
+        aula.setNome("Aula P1");
+        assertEquals("AB1234", aula.getId());
+        assertEquals("Aula P1", aula.getNome());
+        assertEquals("E2", aula.getEdificio());
+        assertEquals("1", aula.getPiano());
+        assertEquals(100, aula.getCapienza());
+        
+    }
+    
     
     @Test 
     public void equalStessoCodiceAltriAttributiDiversiTest(){
@@ -103,4 +156,13 @@ public class AuleTest {
         assertSame(aula, mappa.get("AB1234"));
     }
   
+    @Test 
+    public void toStringContieneDatiTest(){
+        String s = aula.toString();
+        assertTrue(s.contains("AB1234"));
+        assertTrue(s.contains("Aula Magna"));
+        assertTrue(s.contains("E2"));
+        assertTrue(s.contains("1"));
+        assertTrue(s.contains("100"));
+    }
 }
