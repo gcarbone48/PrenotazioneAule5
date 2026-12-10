@@ -570,4 +570,236 @@ public class TaskManagerTest {
 
         assertEquals(3, tm.getListaPrenotazioniAttive().size());
     }
+    
+    @Test
+    public void getListaPrenotazioniAttiveTest() {
+        Prenotazione p3 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1),LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione p2 = new Prenotazione(a2, d2, TipoAttivita.LEZIONE, "Corso",
+                base, base,LocalTime.of(14,0), LocalTime.of(16,0), false);
+        Prenotazione p1 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(10,0), false);
+        tm.aggiungiPrenotazioneTm(p3);
+        tm.aggiungiPrenotazioneTm(p2);
+        tm.aggiungiPrenotazioneTm(p1);
+
+        List<Prenotazione> list = new LinkedList<>();
+        list.add(p1);
+        list.add(p2);
+        list.add(p3);
+        
+        assertEquals(list, tm.getListaPrenotazioniAttive());
+    }
+    
+    @Test
+    public void filtraPrenotazioni_perAulaPerDocenteEntrambiENessuno() {
+        Prenotazione p1 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione p2 = new Prenotazione(a2, d2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione p3 = new Prenotazione(a1, d2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1), LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(p1);
+        tm.aggiungiPrenotazioneTm(p2);
+        tm.aggiungiPrenotazioneTm(p3);
+
+        List<Prenotazione> l1 = new LinkedList<>();
+        
+        l1.add(p1);
+        l1.add(p3);
+        
+        List<Prenotazione> l2 = new LinkedList<>();
+        
+        l2.add(p2);
+        l2.add(p3);
+        
+        List<Prenotazione> l3 = new LinkedList<>();
+        
+        l3.add(p1);
+        
+        assertEquals(l1, tm.filtraPrenotazioniTm(a1, null));
+        assertEquals(l2, tm.filtraPrenotazioniTm(null, d2));
+        assertEquals(l3, tm.filtraPrenotazioniTm(a1, d1));
+        assertEquals(3, tm.filtraPrenotazioniTm(null, null).size());
+    }
+    
+    //ricerca aule
+
+    
+    @Test
+    public void cercaAuleDisponibiliTest() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiAulaTm(a3);
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiPrenotazioneTm(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false));
+
+        List<Aula> disponibili = tm.cercaAuleDisponibili(base, LocalTime.of(10,0), 
+                LocalTime.of(12,0));
+
+        assertEquals(2, disponibili.size());
+        assertFalse(disponibili.contains(a1));
+        assertTrue(disponibili.contains(a2));
+        assertTrue(disponibili.contains(a3));
+    }
+    
+    @Test
+    public void cercaAuleDisponibiliFasciaAdiacente() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiPrenotazioneTm(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false));
+
+        //libere a1 e a2
+        assertEquals(2, tm.cercaAuleDisponibili(base, LocalTime.of(11,0), 
+                LocalTime.of(13,0)).size());
+    }
+    
+    @Test
+    public void cercaAuleDisponibiliTutte() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+
+        assertEquals(2, tm.cercaAuleDisponibili(base,LocalTime.of(9,0), LocalTime.of(11,0)).size());
+    }
+    
+    @Test
+    public void cercaAuleDisponibileInvalidParam(){
+        
+        assertNull(tm.cercaAuleDisponibili(null, LocalTime.of(9,0), LocalTime.of(11,0)));
+        assertNull(tm.cercaAuleDisponibili(base, null, LocalTime.of(11,0)));
+        assertNull(tm.cercaAuleDisponibili(base, LocalTime.of(9,0), null));
+        assertNull(tm.cercaAuleDisponibili(base, LocalTime.of(11,0), LocalTime.of(9,0))); 
+        assertNull(tm.cercaAuleDisponibili(base, LocalTime.of(9,0), LocalTime.of(9,0)));  
+    }
+    
+    //filtra aule 
+
+    @Test
+    public void filtraAuleNome() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiAulaTm(a3);
+
+        assertEquals(3, tm.filtraAuleNome("aUlA").size());
+        List<Aula> trovate = tm.filtraAuleNome("p3");
+        assertEquals(1, trovate.size());
+        assertTrue(trovate.contains(a3));
+        assertTrue(tm.filtraAuleNome("xyz").isEmpty());
+    }
+    
+    @Test
+    public void filtraAuleNomeNull() {
+        assertNull(tm.filtraAuleNome(null));
+    }
+    
+    @Test
+    public void filtraAuleCodice() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiAulaTm(a3);
+
+        List<Aula> trovate = tm.filtraAuleCodice("aa0002");
+        assertEquals(1, trovate.size());
+        assertTrue(trovate.contains(a2));
+        assertTrue(tm.filtraAuleCodice("Z9").isEmpty());
+    }
+    
+    @Test
+    public void filtraAuleCodiceNull() {
+        assertNull(tm.filtraAuleCodice(null));
+    }
+    
+    @Test
+    public void filtraAuleCapienza() {
+        tm.aggiungiAulaTm(a1); // 120
+        tm.aggiungiAulaTm(a2); // 70
+        tm.aggiungiAulaTm(a3); // 100
+
+        List<Aula> trovate = tm.filtraAuleCapienza(100);
+        assertEquals(2, trovate.size());
+        assertTrue(trovate.contains(a1));
+        assertTrue(trovate.contains(a3));
+        assertTrue(tm.filtraAuleCapienza(500).isEmpty());
+    }
+
+    @Test
+    public void filtraAuleCapienzaNonPositiva() {
+        assertNull(tm.filtraAuleCapienza(0));
+        assertNull(tm.filtraAuleCapienza(-5));
+    }
+    
+    @Test
+    public void salvaTest() {
+        tm.aggiungiAulaTm(a1);
+        assertEquals(EsitoTm.SUCCESS, tm.salva());
+    }
+
+    @Test
+    public void salvaErrore() throws IOException {
+        TaskManager rotto = taskManagerNonScrive();
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, rotto.salva());
+    }
+
+    @Test
+    public void salvaECarica_ripristinaAuleDocentiEPrenotazioni() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiDocenteTm(d2);
+        Prenotazione singola = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione serie = new Prenotazione(a2, d2, TipoAttivita.LEZIONE, "Seminario",
+                base, base.plusDays(14), LocalTime.of(14,0), LocalTime.of(16,0), true); // 3 occorrenze
+        tm.aggiungiPrenotazioneTm(singola);
+        tm.aggiungiPrenotazioneTm(serie);
+        assertEquals(EsitoTm.SUCCESS, tm.salva());
+
+        TaskManager caricato = new TaskManager(percorso);
+        assertEquals(EsitoTm.SUCCESS, caricato.carica());
+
+        assertEquals(2, caricato.getListaAule().size());
+        assertEquals(2, caricato.getListaDocenti().size());
+        assertEquals(4, caricato.getListaPrenotazioniAttive().size());
+        assertEquals(1, caricato.filtraPrenotazioniTm(a1, null).size());
+        assertEquals(3, caricato.filtraPrenotazioniTm(a2, d2).size());
+    }
+
+    @Test
+    public void carica_prenotazioniRicollegateAiDocentiEAule() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiPrenotazioneTm(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false));
+
+        TaskManager caricato = new TaskManager(percorso);
+        caricato.carica();
+
+        // se il ricollegamento funziona, il filtro per aula/docente (basato su equals)
+        // trova la prenotazione, e non e' possibile prenotare la stessa aula nella stessa fascia
+        assertEquals(1, caricato.filtraPrenotazioniTm(a1, d1).size());
+        Prenotazione conflitto = new Prenotazione(a1, d2, TipoAttivita.LEZIONE, "Altro",
+                base, base, LocalTime.of(10,0), LocalTime.of(12,0), false);
+        assertEquals(EsitoTm.AULA_OCCUPATA, caricato.aggiungiPrenotazioneTm(conflitto));
+    }
+
+    @Test
+    public void carica_nonScartaPrenotazioniScaduteMaLeRimuove() {
+        // una prenotazione di ieri non deve comparire dopo il caricamento
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiDocenteTm(d1);
+        LocalDate ieri = LocalDate.now().minusDays(1);
+        tm.aggiungiPrenotazioneTm(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Passata",
+                ieri, ieri, LocalTime.of(9,0), LocalTime.of(11,0), false));
+        Prenotazione futura = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Futura",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(futura);
+
+        TaskManager caricato = new TaskManager(percorso);
+        assertEquals(EsitoTm.SUCCESS, caricato.carica());
+
+        assertEquals(1, caricato.filtraPrenotazioniTm(a1, null).size());
+    }
 }
