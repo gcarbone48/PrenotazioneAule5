@@ -75,6 +75,34 @@ public class PrenotazioneDialogController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         cbNPtipoAttivita.getItems().setAll(TipoAttivita.values());
+        
+        cbNPdocente.setConverter(new StringConverter<Docente>() {
+            @Override
+            public String toString(Docente docente) {
+                if (docente == null) return "";
+                return docente.getNome() + " " + docente.getCognome()
+                        + " (" + docente.getEmail() + ")";
+            }
+
+            @Override
+            public Docente fromString(String testo) {
+                return null;
+            }
+        });
+
+        cbNPaula.setConverter(new StringConverter<Aula>() {
+            @Override
+            public String toString(Aula aula) {
+                if (aula == null) return "";
+                return aula.getNome() + " (" + aula.getId() + ")"
+                        + " — " + aula.getEdificio() + ", piano " + aula.getPiano();
+            }
+
+            @Override
+            public Aula fromString(String testo) {
+                return null;
+            }
+        });
 
         List<LocalTime> orari = new ArrayList<>();
         for (LocalTime ora = ORA_INIZIO_GIORNATA;
