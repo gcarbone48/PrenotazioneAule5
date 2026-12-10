@@ -19,7 +19,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.nio.file.Path;
 import java.time.LocalTime;
+import java.util.Arrays;
 import java.util.Comparator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.io.TempDir;
@@ -307,6 +309,19 @@ public class TaskManagerTest {
         assertEquals(1, tm.cercaDocenti("luca.bianchi@unisa.it").size());
     }
     
+    @Test
+    public void modificaDocenteErroreScrittura() throws IOException {
+        tm.aggiungiDocenteTm(d1);
+        rompiSalvataggio();
+        Docente nuovo = new Docente("mario.verdi@unisa.it", "Mario", "Verdi");
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, tm.modificaDocenteTm(d1, nuovo));
+
+        assertTrue(tm.cercaDocenti("verdi").isEmpty());
+        assertEquals(1, tm.cercaDocenti("rossi").size());
+        assertEquals("mario.rossi@unisa.it", tm.cercaDocenti("rossi").get(0).getEmail());
+    }
+    
     //hardCancel docenti
     @Test
     public void hardCancelDocentiTest(){
@@ -327,5 +342,232 @@ public class TaskManagerTest {
         assertTrue(tm.getListaDocenti().contains(d2));
         assertEquals(1, tm.getListaPrenotazioniAttive().size());
         assertTrue(tm.getListaPrenotazioniAttive().contains(pd2));
+    }
+    
+    @Test
+    public void hardCancelDocenteNull() {
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.hardCancelDocente(null));
+    }
+    
+    @Test
+    public void hardCancelDocenteInesistente() {
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.hardCancelDocente(d1));
+    }
+    
+    @Test
+    public void hardCancelDocenteErroreScrittura() throws IOException {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiDocenteTm(d1);
+        Prenotazione p = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(9,0), false);
+        tm.aggiungiPrenotazioneTm(p);
+        rompiSalvataggio();
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, tm.hardCancelDocente(d1));
+
+        assertEquals(1, tm.getListaDocenti().size());
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+        assertTrue(tm.getListaPrenotazioniAttive().contains(p));
+    }
+    
+    @Test
+    public void getListaDocentiOrdinata() {
+        tm.aggiungiDocenteTm(d1); // Rossi Mario
+        tm.aggiungiDocenteTm(d2); // Bianchi Luca
+        tm.aggiungiDocenteTm(d3); // Bianchi Anna
+
+        List<Docente> docenti = new LinkedList<>();
+        
+        docenti.add(d3);
+        docenti.add(d2);
+        docenti.add(d1);
+        
+        assertEquals(docenti, tm.getListaDocenti());
+    }
+    
+    //cerca docenti
+    
+    @Test
+    public void cercaDocentiNull() {
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiDocenteTm(d2);
+
+        assertTrue(tm.cercaDocenti(null).isEmpty());
+    }
+    
+    @Test
+    public void cercaDocentiCognome() {
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiDocenteTm(d2);
+        tm.aggiungiDocenteTm(d3);
+
+        assertEquals(2, tm.cercaDocenti("bianchi").size());
+        assertEquals(1, tm.cercaDocenti("rossi").size());
+        assertTrue(tm.cercaDocenti("zzz").isEmpty());
+    }
+    
+    //prenotazioni
+    
+    //aggiungi prenotazione
+
+    @Test
+    public void aggiungiPrenotazioneTest() {
+        Prenotazione p = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9, 0), LocalTime.of(11,0), false);
+
+        assertEquals(EsitoTm.SUCCESS, tm.aggiungiPrenotazioneTm(p));
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+        assertTrue(tm.getListaPrenotazioniAttive().contains(p));
+    }
+    
+    @Test
+    public void aggiungiPrenotazioneNull() {
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.aggiungiPrenotazioneTm(null));
+    }
+    
+    @Test
+    public void aggiungiPrenotazioneAulaOccupata() {
+        Prenotazione p1 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione p2 = new Prenotazione(a1, d2, TipoAttivita.LEZIONE, "Altro",
+                base, base, LocalTime.of(10,0), LocalTime.of(12,0), false);
+        tm.aggiungiPrenotazioneTm(p1);
+
+        assertEquals(EsitoTm.AULA_OCCUPATA, tm.aggiungiPrenotazioneTm(p2));
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+    }
+    
+    @Test
+    public void aggiungiPrenotazioneDocenteOccupato() {
+        Prenotazione p1 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione p2 = new Prenotazione(a2, d1, TipoAttivita.LEZIONE, "Altro",
+                base, base, LocalTime.of(10, 0), LocalTime.of(12,0), false);
+        tm.aggiungiPrenotazioneTm(p1);
+
+        assertEquals(EsitoTm.DOCENTE_OCCUPATO, tm.aggiungiPrenotazioneTm(p2));
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+    }
+    
+    @Test
+    public void aggiungiPrenotazioneRicorrente() {
+        Prenotazione serie = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(14), LocalTime.of(9,0), LocalTime.of(11,0), true);
+
+        assertEquals(EsitoTm.SUCCESS, tm.aggiungiPrenotazioneTm(serie));
+        assertEquals(3, tm.getListaPrenotazioniAttive().size());
+    }
+    
+    @Test
+    public void aggiungiPrenotazioneSingolaRollback() throws IOException {
+        TaskManager rotto = taskManagerNonScrive();
+        Prenotazione p = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, rotto.aggiungiPrenotazioneTm(p));
+        assertTrue(rotto.getListaPrenotazioniAttive().isEmpty());
+    }
+
+    @Test
+    public void aggiungiPrenotazioneRicorrenteRollback() throws IOException {
+        TaskManager rotto = taskManagerNonScrive();
+        Prenotazione serie = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(14), LocalTime.of(9,0), LocalTime.of(11,0), true);
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, rotto.aggiungiPrenotazioneTm(serie));
+        assertTrue(rotto.getListaPrenotazioniAttive().isEmpty());
+    }
+    
+    //rimuovi prenotazione
+
+    @Test
+    public void rimuoviPrenotazione_singolaOk() {
+        Prenotazione p = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(p);
+
+        assertEquals(EsitoTm.SUCCESS, tm.rimuoviPrenotazioneTm(p, false));
+        assertTrue(tm.getListaPrenotazioniAttive().isEmpty());
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneNull() {
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.rimuoviPrenotazioneTm(null, false));
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneInesistente() {
+        Prenotazione presente = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione nonPresente = new Prenotazione(a2, d2, TipoAttivita.LEZIONE, "Altro",
+                base.plusDays(1), base.plusDays(1),  LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(presente);
+
+        assertEquals(EsitoTm.NON_TROVATO, tm.rimuoviPrenotazioneTm(nonPresente, false));
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneSingolaOccorrenza() {
+        Prenotazione serie = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(14), LocalTime.of(9,0), LocalTime.of(11,0), true);
+        tm.aggiungiPrenotazioneTm(serie);
+        Prenotazione seconda = tm.getListaPrenotazioniAttive().get(1);
+
+        assertEquals(EsitoTm.SUCCESS, tm.rimuoviPrenotazioneTm(seconda, false));
+        assertEquals(2, tm.getListaPrenotazioniAttive().size());
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneOccorrenzeSuccessive() {
+        Prenotazione serie = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(21), LocalTime.of(9,0), LocalTime.of(11,0), true);
+        tm.aggiungiPrenotazioneTm(serie);
+        Prenotazione seconda = tm.getListaPrenotazioniAttive().get(1);
+
+        assertEquals(EsitoTm.SUCCESS, tm.rimuoviPrenotazioneTm(seconda, true));
+
+        List<Prenotazione> rimaste = tm.getListaPrenotazioniAttive();
+        assertEquals(1, rimaste.size());
+        assertEquals(base, rimaste.get(0).getDataInizio());
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneSingolaErroreScrittura() throws IOException {
+        Prenotazione p = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(p);
+        rompiSalvataggio();
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, tm.rimuoviPrenotazioneTm(p, false));
+
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+        assertTrue(tm.getListaPrenotazioniAttive().contains(p));
+    }
+    
+    @Test
+    public void rimuoviPrenotazioneSingolaSerieErroreScrittura() throws IOException {
+        Prenotazione serie = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(14), LocalTime.of(9,0), LocalTime.of(11,0), true);
+        tm.aggiungiPrenotazioneTm(serie);
+        Prenotazione seconda = tm.getListaPrenotazioniAttive().get(1);
+        rompiSalvataggio();
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, tm.rimuoviPrenotazioneTm(seconda, false));
+
+        assertEquals(3, tm.getListaPrenotazioniAttive().size());
+    }
+
+    @Test
+    public void rimuoviPrenotazioneSerieErroreScrittura() throws IOException {
+        Prenotazione serie = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base.plusDays(14), LocalTime.of(9,0), LocalTime.of(11,0), true);
+        tm.aggiungiPrenotazioneTm(serie);
+        Prenotazione prima = tm.getListaPrenotazioniAttive().get(0);
+        rompiSalvataggio();
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, tm.rimuoviPrenotazioneTm(prima, true));
+
+        assertEquals(3, tm.getListaPrenotazioniAttive().size());
     }
 }
