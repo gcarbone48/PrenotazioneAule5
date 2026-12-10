@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @brief Test di unità per la classe Prenotazione.
  * 
+ * Verifica i due costruttori (prenotazione nuova e occorrenza di una serie)
 * Verifica del contratto dei metodi equals e hashcode (data, ora di inizio e id serie).
 * 
 * La gestione dell'identificativo di serie, l'ordinamento naturale per data e ora usato da
@@ -45,6 +46,73 @@ public class PrenotazioneTest {
     private Prenotazione singola(LocalTime inizio, LocalTime fine){
         return new Prenotazione(aula, docente, TipoAttivita.LEZIONE, "analisi", domani, domani, inizio, fine, false);
     }
+    
+    @Test
+    public void CostruttoreSingolaInizializzaTuttiGliAttributiTest(){
+        
+        Prenotazione p = singola(dieci, dodici);
+        assertSame(aula, p.getAula());
+        assertSame(docente, p.getDocente());
+        assertSame(TipoAttivita.LEZIONE, p.getAttivita());
+        assertSame("Analisi", p.getNomeAttivita());
+        assertSame(domani, p.getDataInizio());
+        assertSame(domani, p.getDataFine());
+        assertSame(dieci, p.getOraInizio());
+        assertSame(dodici, p.getOraFine());
+        assertFalse(p.isRicorrente());
+    }
+    
+    
+    @Test
+    public void CostruttoreSingolaForzaDataFineUgualaDataInizioTest(){
+        
+        Prenotazione p = new Prenotazione(aula, docente, 
+                TipoAttivita.ESAME, "Esame", domani, domani.plusWeeks(3), dieci, dodici, false);
+        
+        assertEquals(domani, p.getDataFine());
+      
+    }
+    
+    @Test
+    public void CostruttoreRicorrenteMantieneDataFineTest(){
+        
+        Prenotazione p = new Prenotazione(aula, docente, 
+                TipoAttivita.LEZIONE, "Corso", domani, domani.plusWeeks(3), dieci, dodici, true);
+        
+        assertTrue(p.isRicorrente());
+        assertEquals(domani, p.getDataInizio());
+        assertEquals(domani.plusWeeks(3), p.getDataFine());
+      
+    }
+    
+    @Test 
+    public void costruttoreGeneraIdSerieNonVuotoTest(){
+        Prenotazione p = singola(dieci, dodici);
+        assertNotNull(p.getIdSerie());
+        assertFalse(p.getIdSerie().trim().isEmpty());
+    }
+    
+    @Test
+    public void prenotazioniCreateSeparatamenteHannoIdSerieDiversiTest(){
+        Prenotazione p1 = singola(dieci, dodici);
+        Prenotazione p2 = singola(dieci, dodici);
+        
+        assertNotEquals(p1.getIdSerie(), p2.getIdSerie());
+    }    
+    
+    @Test
+    public void costruttoreOccorrenzaConservaIdSerieTest(){
+        Prenotazione prima = new Prenotazione(aula, docente, 
+                TipoAttivita.LEZIONE, "Corso", domani, domani.plusWeeks(2), dieci, dodici, true);
+        Prenotazione seconda = new Prenotazione(aula, docente, 
+                TipoAttivita.LEZIONE, "Corso", domani.plusWeeks(1), domani.plusWeeks(2), dieci, dodici, prima.getIdSerie());
+        
+        assertEquals(prima.getIdSerie(), seconda.getIdSerie());
+        assertTrue(seconda.isRicorrente());
+        assertEquals(domani.plusWeeks(1), seconda.getDataInizio());
+        assertEquals(domani.plusWeeks(2), seconda.getDataFine());
+    }
+    
     
     @Test
     public void equalsStessaDataOraESerieTest(){
@@ -146,5 +214,13 @@ public class PrenotazioneTest {
        assertTrue(occorrenzaPassata.isScaduta());
     }
     
+    @Test 
+    public void toStringContieneDatiPrincipaliTest(){
+    String s = singola(dieci, dodici).toString();
     
+    assertTrue(s.contains("Analisi"));
+    assertTrue(s.contains("LEZIONE"));
+    assertTrue(s.contains("AB1234"));
+    
+    }
 }
