@@ -730,4 +730,76 @@ public class TaskManagerTest {
         assertNull(tm.filtraAuleCapienza(0));
         assertNull(tm.filtraAuleCapienza(-5));
     }
+    
+    @Test
+    public void salvaTest() {
+        tm.aggiungiAulaTm(a1);
+        assertEquals(EsitoTm.SUCCESS, tm.salva());
+    }
+
+    @Test
+    public void salvaErrore() throws IOException {
+        TaskManager rotto = taskManagerNonScrive();
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, rotto.salva());
+    }
+
+    @Test
+    public void salvaECarica_ripristinaAuleDocentiEPrenotazioni() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiDocenteTm(d2);
+        Prenotazione singola = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione serie = new Prenotazione(a2, d2, TipoAttivita.LEZIONE, "Seminario",
+                base, base.plusDays(14), LocalTime.of(14,0), LocalTime.of(16,0), true); // 3 occorrenze
+        tm.aggiungiPrenotazioneTm(singola);
+        tm.aggiungiPrenotazioneTm(serie);
+        assertEquals(EsitoTm.SUCCESS, tm.salva());
+
+        TaskManager caricato = new TaskManager(percorso);
+        assertEquals(EsitoTm.SUCCESS, caricato.carica());
+
+        assertEquals(2, caricato.getListaAule().size());
+        assertEquals(2, caricato.getListaDocenti().size());
+        assertEquals(4, caricato.getListaPrenotazioniAttive().size());
+        assertEquals(1, caricato.filtraPrenotazioniTm(a1, null).size());
+        assertEquals(3, caricato.filtraPrenotazioniTm(a2, d2).size());
+    }
+
+    @Test
+    public void carica_prenotazioniRicollegateAiDocentiEAule() {
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiPrenotazioneTm(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false));
+
+        TaskManager caricato = new TaskManager(percorso);
+        caricato.carica();
+
+        // se il ricollegamento funziona, il filtro per aula/docente (basato su equals)
+        // trova la prenotazione, e non e' possibile prenotare la stessa aula nella stessa fascia
+        assertEquals(1, caricato.filtraPrenotazioniTm(a1, d1).size());
+        Prenotazione conflitto = new Prenotazione(a1, d2, TipoAttivita.LEZIONE, "Altro",
+                base, base, LocalTime.of(10,0), LocalTime.of(12,0), false);
+        assertEquals(EsitoTm.AULA_OCCUPATA, caricato.aggiungiPrenotazioneTm(conflitto));
+    }
+
+    @Test
+    public void carica_nonScartaPrenotazioniScaduteMaLeRimuove() {
+        // una prenotazione di ieri non deve comparire dopo il caricamento
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiDocenteTm(d1);
+        LocalDate ieri = LocalDate.now().minusDays(1);
+        tm.aggiungiPrenotazioneTm(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Passata",
+                ieri, ieri, LocalTime.of(9,0), LocalTime.of(11,0), false));
+        Prenotazione futura = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Futura",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(futura);
+
+        TaskManager caricato = new TaskManager(percorso);
+        assertEquals(EsitoTm.SUCCESS, caricato.carica());
+
+        assertEquals(1, caricato.filtraPrenotazioniTm(a1, null).size());
+    }
 }
