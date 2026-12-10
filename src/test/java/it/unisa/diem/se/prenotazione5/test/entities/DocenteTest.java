@@ -37,6 +37,32 @@ public class DocenteTest {
         rossi = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
     }
     
+    @Test 
+    public void CostruttoreInizializzaTuttiGliAttributiTest(){
+        assertEquals("m.rossi@unisa.it", rossi.getEmail());
+        assertEquals("Mario", rossi.getNome());
+        assertEquals("Rossi", rossi.getCognome());
+    }
+    
+    @Test
+    public void setEmailTest(){
+        rossi.setEmail("mario.rossi@unisa.it");
+        assertEquals("mario.rossi@unisa.it", rossi.getEmail());
+    }
+    
+    @Test
+    public void setNomeTest(){
+        rossi.setNome("Luca");
+        assertEquals("Luca", rossi.getNome());
+    }
+    
+    @Test
+    public void setCogomeTest(){
+        rossi.setNome("Bianchi");
+        assertEquals("Bianchi", rossi.getCognome());
+    }
+    
+    
     @Test
     public void equalsStessaEmailAltriDatiDiversiTest(){
         Docente emailUguale = new Docente("m.rossi@unisa.it", "Luca", "Bianchi");
@@ -149,6 +175,14 @@ public class DocenteTest {
         assertEquals(2, tree.size());
         assertEquals("Bianchi", tree.first().getCognome());
         
+    }
+    
+    @Test 
+    public void toStringContieneDatiTest(){
+        String s = rossi.toString();
+        assertTrue(s.contains("m.rossii@unisa.it"));
+        assertTrue(s.contains("Mario"));
+        assertTrue(s.contains("Rossi"));
     }
     
 }
