@@ -95,11 +95,11 @@ public class DocenteTest {
     
     @Test
     public void compareToCaseInsensitiveTest(){
-        Docente maiuscolo = new Docente("x@unisa.it", "MARIO", "ROSSI");
-        Docente minuscolo = new Docente("y@unisa.it", "mario", "rossi");
-        
-        assertTrue(minuscolo.compareTo(maiuscolo) < 0);
-        
+        Docente bianchi = new Docente("x@unisa.it", "mario", "bianchi");
+        Docente rossi = new Docente("y@unisa.it", "mario", "ROSSI");
+
+        assertTrue(bianchi.compareTo(rossi) < 0);
+        assertTrue(rossi.compareTo(bianchi) > 0);
     }
     
     @Test

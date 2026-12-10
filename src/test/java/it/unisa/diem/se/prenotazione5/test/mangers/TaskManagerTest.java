@@ -7,6 +7,8 @@ package it.unisa.diem.se.prenotazione5.test.mangers;
 
 import it.unisa.diem.se.prenotazioneaule5.entities.Aula;
 import it.unisa.diem.se.prenotazioneaule5.entities.Docente;
+import it.unisa.diem.se.prenotazioneaule5.entities.Prenotazione;
+import it.unisa.diem.se.prenotazioneaule5.entities.TipoAttivita;
 import it.unisa.diem.se.prenotazioneaule5.managers.EsitoTm;
 import it.unisa.diem.se.prenotazioneaule5.managers.TaskManager;
 import java.io.IOException;
@@ -16,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.nio.file.Path;
+import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
@@ -91,7 +94,7 @@ public class TaskManagerTest {
     @Test
     public void aggiungiAulaIdDuplicato(){
         tm.aggiungiAulaTm(a1);
-        Aula stessoId = new Aula("A1", "Altra aula", "Edificio X", "Piano Terra", 30);
+        Aula stessoId = new Aula("AA0001", "Altra aula", "Edificio X", "Piano Terra", 30);
 
         assertEquals(EsitoTm.ID_DUPLICATO, tm.aggiungiAulaTm(stessoId));
         assertEquals(1, tm.getListaAule().size());
@@ -166,5 +169,163 @@ public class TaskManagerTest {
         assertEquals(1, ripristinata.size());
         assertEquals("Aula P1", ripristinata.get(0).getNome());
         assertEquals(120, ripristinata.get(0).getCapienza());
+    }
+    
+    //hardCancel aule
+    @Test
+    public void hardCancelAulaTest(){
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiAulaTm(a2);
+        tm.aggiungiDocenteTm(d1);
+        Prenotazione pa1 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione pa2 = new Prenotazione(a2, d2, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        
+        tm.aggiungiPrenotazioneTm(pa1);
+        tm.aggiungiPrenotazioneTm(pa2);
+        
+        assertEquals(EsitoTm.SUCCESS, tm.hardCancelAula(a1));
+        assertEquals(1, tm.getListaAule().size());
+        assertTrue(tm.getListaAule().contains(a2));
+        
+        List<Prenotazione> rimaste = tm.getListaPrenotazioniAttive();
+        assertEquals(1, rimaste.size());
+        assertTrue(rimaste.contains(pa2));
+    }
+    
+    @Test
+    public void hardCancelAulaNull(){
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.hardCancelAula(null));
+    }
+    
+    @Test
+    public void hardCancelAulaAssente(){
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.hardCancelAula(a1));
+    }
+    
+    @Test
+    public void hardCancelRollback() throws Exception{
+        tm.aggiungiAulaTm(a1);
+        tm.aggiungiDocenteTm(d1);
+        Prenotazione p = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(p);
+        rompiSalvataggio();
+
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, tm.hardCancelAula(a1));
+
+        assertEquals(1, tm.getListaAule().size());
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+        assertTrue(tm.getListaPrenotazioniAttive().contains(p));
+    }
+    
+    //docenti
+    
+    //aggiunta
+    @Test
+    public void aggiungiDocenteTmTest(){
+        assertEquals(EsitoTm.SUCCESS, tm.aggiungiDocenteTm(d1));
+        assertEquals(1, tm.getListaDocenti().size());
+        assertTrue(tm.getListaDocenti().contains(d1));
+    }
+    
+    @Test
+    public void aggiungiDocenteNull(){
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.aggiungiDocenteTm(null));
+    }
+    
+    @Test
+    public void aggiungiDocenteMailDuplicata(){
+        tm.aggiungiDocenteTm(d1);
+        Docente stessaEmail = new Docente( "mario.rossi@unisa.it", "Altro", "Nome");
+
+        assertEquals(EsitoTm.EMAIL_DUPLICATA, tm.aggiungiDocenteTm(stessaEmail));
+        assertEquals(1, tm.getListaDocenti().size());
+    }
+    
+    @Test
+    public void aggiungiDocenteMailDuplicataCI(){
+        tm.aggiungiDocenteTm(d1);
+        Docente stessaEmail = new Docente( "MARIO.ROSSI@unisa.it", "Altro", "Nome");
+
+        assertEquals(EsitoTm.EMAIL_DUPLICATA, tm.aggiungiDocenteTm(stessaEmail));
+        assertEquals(1, tm.getListaDocenti().size());
+    }
+    
+    @Test
+    public void aggiungiDocenteErroreScrittura() throws Exception{
+        TaskManager rotto = taskManagerNonScrive();
+        
+        assertEquals(EsitoTm.ERRORE_SALVATAGGIO, rotto.aggiungiDocenteTm(d1));
+        assertTrue(rotto.getListaDocenti().isEmpty());
+    }
+    
+    //modifica docenti
+    @Test
+    public void modificaDocenteTest() {
+        tm.aggiungiDocenteTm(d1);
+        Docente nuovo = new Docente("mario.rossi@unisa.it", "Mario", "Verdi");
+
+        assertEquals(EsitoTm.SUCCESS, tm.modificaDocenteTm(d1, nuovo));
+
+        assertEquals(1, tm.getListaDocenti().size());
+        assertEquals(1, tm.cercaDocenti("verdi").size());
+    }
+    
+    @Test
+    public void modificaDocenteEmail(){
+        tm.aggiungiDocenteTm(d1);
+        Docente nuovo = new Docente("mario.verdi@unisa.it", "Mario", "Verdi");
+        
+        assertEquals(EsitoTm.SUCCESS, tm.modificaDocenteTm(d1, nuovo));
+        assertEquals(1, tm.getListaDocenti().size());
+        assertEquals(1, tm.cercaDocenti("verdi").size());
+    }
+    
+    @Test
+    public void modificaDocenteInesistente(){
+        Docente nuovo = new Docente("mario.verdi@unisa.it", "Mario", "Verdi");
+        assertEquals(EsitoTm.NON_TROVATO, tm.modificaDocenteTm(d1, nuovo));
+    }
+    
+    @Test
+    public void modificaDocenteNull(){
+        tm.aggiungiDocenteTm(d1);
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.modificaDocenteTm(null, d1));
+        assertEquals(EsitoTm.DATI_NON_VALIDI, tm.modificaDocenteTm(d1, null));
+    }
+    
+    @Test
+    public void modificaDocenteEmailDuplicata(){
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiDocenteTm(d2);
+        Docente maild2 = new Docente("luca.bianchi@unisa.it", "Mario", "Rossi");
+        
+        assertEquals(EsitoTm.EMAIL_DUPLICATA, tm.modificaDocenteTm(d1, maild2));
+        assertEquals(1, tm.cercaDocenti("mario.rossi@unisa.it").size());
+        assertEquals(1, tm.cercaDocenti("luca.bianchi@unisa.it").size());
+    }
+    
+    //hardCancel docenti
+    @Test
+    public void hardCancelDocentiTest(){
+        tm.aggiungiDocenteTm(d1);
+        tm.aggiungiDocenteTm(d2);
+        tm.aggiungiAulaTm(a1);
+        
+        Prenotazione pd1 = new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                base, base, LocalTime.of(9,0), LocalTime.of(11,0), false);
+        Prenotazione pd2 = new Prenotazione(a1, d2, TipoAttivita.LEZIONE, "Corso",
+                base.plusDays(1), base.plusDays(1),LocalTime.of(9,0) , LocalTime.of(11,0), false);
+        tm.aggiungiPrenotazioneTm(pd1);
+        tm.aggiungiPrenotazioneTm(pd2);
+
+        assertEquals(EsitoTm.SUCCESS, tm.hardCancelDocente(d1));
+
+        assertEquals(1, tm.getListaDocenti().size());
+        assertTrue(tm.getListaDocenti().contains(d2));
+        assertEquals(1, tm.getListaPrenotazioniAttive().size());
+        assertTrue(tm.getListaPrenotazioniAttive().contains(pd2));
     }
 }
