@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @brief Test di unità per la classe Docente
  * 
+ * Verifica costruttore, getter e setter.
 * Verifica del contratto dei metodi equals e hashcode: identità basata su email, case insensitive.
 * 
 * GestoreDocenti usa un ordinamento naturale basato su cognome, nome ed email per mostrare l'elenco
