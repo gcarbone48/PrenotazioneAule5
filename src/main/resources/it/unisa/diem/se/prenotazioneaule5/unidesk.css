@@ -183,7 +183,7 @@
     -fx-border-color: #d99ba2;
 }
 
-#azzeraFiltriAule
+#azzeraFiltriAule,
 #azzeraDocentiButton,
 #azzeraPrenotazioniButton {
     -fx-text-fill: #52657d;
