@@ -25,155 +25,389 @@ import org.junit.jupiter.api.Test;
  */
 
 public class GestoreAuleTest {
-    
+ 
     private GestoreAule ga;
-    private Aula a1;
-    private Aula a2;
-    private Aula a3;
-    
+    private Aula a1, a2, a3;
+
     @BeforeEach
-    public void setup(){
+    public void setUp() {
         ga = new GestoreAule();
         a1 = new Aula("AA0001", "Aula P1", "Edificio F", "Piano Terra", 120);
         a2 = new Aula("AA0002", "Aula P2", "Edificio E", "Primo Piano", 70);
         a3 = new Aula("AA0003", "Aula P3", "Edificio A", "Secondo Piano", 100);
     }
-    
-    @Test
-    public void aggiungiAulaValidaTest(){
-        EsitoAula esito = ga.aggiungiAula(a1);
-        
-        assertEquals(EsitoAula.AULA_OK, esito);
-        assertEquals(1, ga.getAule().size());
-        assertEquals(a1, ga.ricercaId("AA0001"));
-    
-    }
-    
-    @Test
-    public void aggiungiAulaTest(){
-        
-        assertEquals(EsitoAula.AULA_OK, ga.aggiungiAula(a1));
-        assertEquals(a1, ga.ricercaId("AA0001"));
-        assertEquals(EsitoAula.AULA_NULL, ga.aggiungiAula(null));
-        
-        Aula duplicata = new Aula("AA0001", "Altra", "Edificio x", "Terra", 50);
-        assertEquals(EsitoAula.ID_DUPLICATO, ga.aggiungiAula(duplicata));
-        assertEquals(1, ga.getAule().size());
-    }
-    
-    
-     @Test
-    public void ModificaAulaStessoIdTest(){
-        ga.aggiungiAula(a1);
-        EsitoAula esito = ga.modificaAula("AA0001", "AA0001", "Aula P1 Rinnovata", "Edificio F", "Primo Piano", 150);
-        
-        assertEquals(EsitoAula.AULA_OK, esito);
-        assertEquals(1, ga.getAule().size());
-        
-        Aula modificata = ga.ricercaId("AA0001");
-        assertEquals("Aula P1 Rinnovata", modificata.getNome());
-        assertEquals(150, modificata.getCapienza());
-        
-    }
-    
-    @Test
-    public void ModificaAulaCambioIdTest(){
-        ga.aggiungiAula(a1);
-        EsitoAula esito = ga.modificaAula("AA0001", "AA0004", "Aula Nuova", "Edificio G", "Secondo Piano", 60);
-        
-        assertEquals(EsitoAula.AULA_OK, esito);
-        assertEquals(1, ga.getAule().size());
-        assertNull(ga.ricercaId("AA0001"));
-        assertNotNull(ga.ricercaId("AA0004"));
-    }
-    
-    @Test
-    public void ModificaAulaErroriTest(){
-        
+
+    private void aggiungiTutte() {
         ga.aggiungiAula(a1);
         ga.aggiungiAula(a2);
-         
-        EsitoAula esito = ga.modificaAula("ZZ9999", "ZZ9999", "Aula X", "Edificio X", "Terra", 50);
-    
-        assertEquals(EsitoAula.AULA_INESISTENTE, esito);
-        assertEquals(EsitoAula.AULA_NULL, ga.modificaAula("AA0001", null, "X", "Y", "Z", 50));
-        assertEquals(EsitoAula.ID_DUPLICATO, ga.modificaAula("AA0001", "AA0002", "X", "Y", "Z", 50));
+        ga.aggiungiAula(a3);
+    }
+
+
+    @Test
+    public void testGestoreNuovoVuoto() {
+        assertNotNull(ga.getAule());
+        assertTrue(ga.getAule().isEmpty());
+    }
+
+
+    @Test
+    public void testAggiungiAulaValida() {
+        assertEquals(EsitoAula.AULA_OK, ga.aggiungiAula(a1));
+        assertEquals(1, ga.getAule().size());
+        assertSame(a1, ga.ricercaId("AA0001"));
+    }
+
+    @Test
+    public void testAggiungiPiuAule() {
+        assertEquals(EsitoAula.AULA_OK, ga.aggiungiAula(a1));
+        assertEquals(EsitoAula.AULA_OK, ga.aggiungiAula(a2));
+        assertEquals(EsitoAula.AULA_OK, ga.aggiungiAula(a3));
+        assertEquals(3, ga.getAule().size());
+    }
+
+    @Test
+    public void testAggiungiAulaNull() {
+        assertEquals(EsitoAula.AULA_NULL, ga.aggiungiAula(null));
+        assertTrue(ga.getAule().isEmpty());
+    }
+
+    @Test
+    public void testAggiungiAulaIdDuplicato() {
+        ga.aggiungiAula(a1);
+        Aula dup = new Aula("AA0001", "Altra Aula", "Edificio X", "Terra", 30);
+
+        assertEquals(EsitoAula.ID_DUPLICATO, ga.aggiungiAula(dup));
+        assertEquals(1, ga.getAule().size());
+        assertSame(a1, ga.ricercaId("AA0001"));   
+    }
+
+    @Test
+    public void testAggiungiStessaIstanzaDueVolte() {
+        ga.aggiungiAula(a1);
+        assertEquals(EsitoAula.ID_DUPLICATO, ga.aggiungiAula(a1));
+        assertEquals(1, ga.getAule().size());
+    }
+
+    @Test
+    public void testAggiungiDopoRimozioneStessoId() {
+        ga.aggiungiAula(a1);
+        ga.rimuoviAula("AA0001");
+        assertEquals(EsitoAula.AULA_OK, ga.aggiungiAula(a1));  
+        assertEquals(1, ga.getAule().size());
+    }
+
+
+    @Test
+    public void testModificaStessoIdAggiornaTuttiICampi() {
+        ga.aggiungiAula(a1);
+        EsitoAula e = ga.modificaAula("AA0001", "AA0001", "Aula Rinnovata", "Edificio G", "Primo Piano", 150);
+
+        assertEquals(EsitoAula.AULA_OK, e);
+        Aula m = ga.ricercaId("AA0001");
+        assertEquals("AA0001", m.getId());
+        assertEquals("Aula Rinnovata", m.getNome());
+        assertEquals("Edificio G", m.getEdificio());
+        assertEquals("Primo Piano", m.getPiano());
+        assertEquals(150, m.getCapienza());
+        assertEquals(1, ga.getAule().size());
+    }
+
+    @Test
+    public void testModificaCambioIdValido() {
+        ga.aggiungiAula(a1);
+        assertEquals(EsitoAula.AULA_OK,
+            ga.modificaAula("AA0001", "AA0004", "Aula Nuova", "Edificio G", "Secondo Piano", 60));
+
+        assertNull(ga.ricercaId("AA0001"));          
+        assertNotNull(ga.ricercaId("AA0004"));
+        assertEquals(1, ga.getAule().size());       
+    }
+
+    @Test
+    public void testModificaMantieneLaStessaIstanza() {
         
+        ga.aggiungiAula(a1);
+        ga.modificaAula("AA0001", "AA0009", "Aula Nuova", "Edificio G", "2", 80);
+
+        assertSame(a1, ga.ricercaId("AA0009"));
+        assertEquals("AA0009", a1.getId());
+        assertEquals("Aula Nuova", a1.getNome());
+        assertEquals(80, a1.getCapienza());
+    }
+
+    @Test
+    public void testModificaNonToccaLeAltreAule() {
+        aggiungiTutte();
+        ga.modificaAula("AA0001", "AA0001", "Cambiata", "Edificio F", "Terra", 10);
+
+        assertEquals("Aula P2", ga.ricercaId("AA0002").getNome());
+        assertEquals("Aula P3", ga.ricercaId("AA0003").getNome());
+        assertEquals(3, ga.getAule().size());
+    }
+
+    @Test
+    public void testModificaAulaInesistente() {
+        ga.aggiungiAula(a1);
+        assertEquals(EsitoAula.AULA_INESISTENTE,
+            ga.modificaAula("ZZ9999", "ZZ9999", "X", "X", "X", 50));
         assertEquals("Aula P1", ga.ricercaId("AA0001").getNome());
+        assertEquals(1, ga.getAule().size());
+    }
+
+    @Test
+    public void testModificaSuGestoreVuoto() {
+        assertEquals(EsitoAula.AULA_INESISTENTE,
+            ga.modificaAula("AA0001", "AA0001", "X", "X", "X", 50));
+        assertTrue(ga.getAule().isEmpty());
+    }
+
+    @Test
+    public void testModificaNuovoIdNull() {
+        ga.aggiungiAula(a1);
+        assertEquals(EsitoAula.AULA_NULL,
+            ga.modificaAula("AA0001", null, "X", "X", "X", 50));
+
+        
+        assertSame(a1, ga.ricercaId("AA0001"));
+        assertEquals("Aula P1", a1.getNome());
+        assertEquals(120, a1.getCapienza());
+    }
+
+    @Test
+    public void testModificaNuovoIdDuplicato() {
+        ga.aggiungiAula(a1);
+        ga.aggiungiAula(a2);
+        assertEquals(EsitoAula.ID_DUPLICATO,
+            ga.modificaAula("AA0001", "AA0002", "X", "X", "X", 50));
+
+        assertEquals("Aula P1", ga.ricercaId("AA0001").getNome());
+        assertEquals("Aula P2", ga.ricercaId("AA0002").getNome());
         assertEquals(2, ga.getAule().size());
     }
-    
-    
-     @Test
-     public void RimuoviAulaPerId(){
-         ga.aggiungiAula(a1);
-         
-         assertNull(ga.rimuoviAula("ZZ9999"));
-         assertNull(ga.rimuoviAula((String) null));
-         assertEquals(a1, ga.rimuoviAula("AA0001"));
-         assertTrue(ga.getAule().isEmpty());
-     }
-     
-     
-     @Test
-     public void RimuoviAlulaPerOggettoTest(){
-         ga.aggiungiAula(a1);
-         
-         assertNull(ga.rimuoviAula((Aula) null));
-         assertEquals(a1, ga.rimuoviAula(a1));
-         assertTrue(ga.getAule().isEmpty());
-     }
-    
-     @Test
-     public void RicercaEGetAuleTest(){
-         assertTrue(ga.getAule().isEmpty());
-         ga.aggiungiAula(a1);
-         ga.aggiungiAula(a2);
-          
-         assertEquals(a1, ga.ricercaId("AA0001"));
-         assertNull(ga.ricercaId("ZZ0000"));
-         assertNull(ga.ricercaId(null));
-         assertEquals(2, ga.getAule().size());
-          
-     }
-    
-     @Test
-     public void FiltraNomeTest(){
+
+
+
+    @Test
+    public void testRimuoviPerIdValido() {
         ga.aggiungiAula(a1);
-        ga.aggiungiAula(a2);
-        ga.aggiungiAula(a3);
-        
+        assertSame(a1, ga.rimuoviAula("AA0001"));
+        assertTrue(ga.getAule().isEmpty());
+        assertNull(ga.ricercaId("AA0001"));
+    }
+
+    @Test
+    public void testRimuoviPerIdLasciaLeAltre() {
+        aggiungiTutte();
+        ga.rimuoviAula("AA0002");
+        assertEquals(2, ga.getAule().size());
+        assertNotNull(ga.ricercaId("AA0001"));
+        assertNotNull(ga.ricercaId("AA0003"));
+        assertNull(ga.ricercaId("AA0002"));
+    }
+
+    @Test
+    public void testRimuoviPerIdInesistente() {
+        ga.aggiungiAula(a1);
+        assertNull(ga.rimuoviAula("ZZ9999"));
+        assertEquals(1, ga.getAule().size());
+    }
+
+    @Test
+    public void testRimuoviPerIdNull() {
+        ga.aggiungiAula(a1);
+        assertNull(ga.rimuoviAula((String) null));
+        assertEquals(1, ga.getAule().size());
+    }
+
+    @Test
+    public void testRimuoviDueVolteStessoId() {
+        ga.aggiungiAula(a1);
+        ga.rimuoviAula("AA0001");
+        assertNull(ga.rimuoviAula("AA0001"));
+    }
+
+
+    @Test
+    public void testRimuoviPerOggettoValido() {
+        ga.aggiungiAula(a1);
+        assertSame(a1, ga.rimuoviAula(a1));
+        assertTrue(ga.getAule().isEmpty());
+    }
+
+    @Test
+    public void testRimuoviPerOggettoNull() {
+        ga.aggiungiAula(a1);
+        assertNull(ga.rimuoviAula((Aula) null));
+        assertEquals(1, ga.getAule().size());
+    }
+
+    @Test
+    public void testRimuoviPerOggettoNonPresente() {
+        ga.aggiungiAula(a1);
+        assertNull(ga.rimuoviAula(a2));
+        assertEquals(1, ga.getAule().size());
+    }
+
+
+    @Test
+    public void testRicercaIdEsistente() {
+        aggiungiTutte();
+        assertSame(a2, ga.ricercaId("AA0002"));
+    }
+
+    @Test
+    public void testRicercaIdInesistente() {
+        aggiungiTutte();
+        assertNull(ga.ricercaId("ZZ0000"));
+    }
+
+    @Test
+    public void testRicercaIdNull() {
+        aggiungiTutte();
+        assertNull(ga.ricercaId(null));
+    }
+
+    @Test
+    public void testRicercaSuGestoreVuoto() {
+        assertNull(ga.ricercaId("AA0001"));
+    }
+
+    @Test
+    public void testGetAuleContieneTutte() {
+        aggiungiTutte();
+        List<Aula> lista = ga.getAule();
+        assertEquals(3, lista.size());
+        assertTrue(lista.contains(a1));
+        assertTrue(lista.contains(a2));
+        assertTrue(lista.contains(a3));
+    }
+
+
+    @Test
+    public void testFiltraNomeCaseInsensitive() {
+        aggiungiTutte();
         assertEquals(3, ga.filtraNome("aUlA").size());
-        
-        List<Aula> l = ga.filtraNome("p 3");
-        
-        assertEquals(1, l.size());
-        assertTrue(l.contains(a3));
+    }
+
+    @Test
+    public void testFiltraNomeParziale() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraNome("p 3");
+        assertEquals(1, r.size());
+        assertTrue(r.contains(a3));
+    }
+
+    @Test
+    public void testFiltraNomeCorrispondenzaEsatta() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraNome("Aula P2");
+        assertEquals(1, r.size());
+        assertTrue(r.contains(a2));
+    }
+
+    @Test
+    public void testFiltraNomeNull() {
+        aggiungiTutte();
+        assertNotNull(ga.filtraNome(null));
         assertTrue(ga.filtraNome(null).isEmpty());
+    }
+
+    @Test
+    public void testFiltraNomeNessunRisultato() {
+        aggiungiTutte();
         assertTrue(ga.filtraNome("Inesistente").isEmpty());
-     }
-     
-     @Test
-     public void FiltraCodiceTest(){
-        ga.aggiungiAula(a1);
-        ga.aggiungiAula(a2);
-        ga.aggiungiAula(a3);
-        
+    }
+
+    @Test
+    public void testFiltraNomeSuGestoreVuoto() {
+        assertTrue(ga.filtraNome("Aula").isEmpty());
+    }
+
+    @Test
+    public void testFiltraCodiceCaseInsensitive() {
+        aggiungiTutte();
         assertEquals(3, ga.filtraCodice("aa").size());
-        assertTrue(ga.filtraCodice("aa0003").contains(a3));
+    }
+
+    @Test
+    public void testFiltraCodiceParziale() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraCodice("aa 0003");
+        assertEquals(1, r.size());
+        assertTrue(r.contains(a3));
+    }
+
+    @Test
+    public void testFiltraCodiceEsatto() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraCodice("AA0001");
+        assertEquals(1, r.size());
+        assertTrue(r.contains(a1));
+    }
+
+    @Test
+    public void testFiltraCodiceNull() {
+        aggiungiTutte();
+        assertNotNull(ga.filtraCodice(null));
         assertTrue(ga.filtraCodice(null).isEmpty());
+    }
+
+    @Test
+    public void testFiltraCodiceNessunRisultato() {
+        aggiungiTutte();
         assertTrue(ga.filtraCodice("XY9999").isEmpty());
-     }
-     
-     @Test
-     public void FiltraCapienzaTest(){
-        ga.aggiungiAula(a1);
-        ga.aggiungiAula(a2);
-        ga.aggiungiAula(a3);
-        
-        assertEquals(2, ga.filtraCapienza(100).size());
-        assertEquals(1, ga.filtraCapienza(101).size());
-        assertTrue(ga.filtraCapienza(400).isEmpty());
-     }
+    }
+
+    @Test
+    public void testFiltraCapienzaSogliaEsatta() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraCapienza(100);     
+        assertEquals(2, r.size());
+        assertTrue(r.contains(a1));
+        assertTrue(r.contains(a3));
+    }
+
+    @Test
+    public void testFiltraCapienzaSopraSoglia() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraCapienza(101);   
+        assertEquals(1, r.size());
+        assertTrue(r.contains(a1));
+    }
+
+    @Test
+    public void testFiltraCapienzaSottoSoglia() {
+        aggiungiTutte();
+        assertEquals(3, ga.filtraCapienza(99).size());
+    }
+
+    @Test
+    public void testFiltraCapienzaMinimaRestituisceTutte() {
+        aggiungiTutte();
+        assertEquals(3, ga.filtraCapienza(0).size());
+    }
+
+    @Test
+    public void testFiltraCapienzaTroppoAlta() {
+        aggiungiTutte();
+        List<Aula> r = ga.filtraCapienza(400);
+        assertNotNull(r);
+        assertTrue(r.isEmpty());
+    }
+
+    @Test
+    public void testFiltraCapienzaDopoModifica() {
+        aggiungiTutte();
+        ga.modificaAula("AA0002", "AA0002", "Aula P2", "Edificio E", "Primo Piano", 200);
+        assertTrue(ga.filtraCapienza(150).contains(a2));
+    }
+
+
+    @Test
+    public void testToStringNonNullo() {
+        aggiungiTutte();
+        assertNotNull(ga.toString());
+    }
+}   
     
-}
