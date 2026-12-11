@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -243,6 +244,175 @@ public class FileManagerTest {
         fm.salvaPrenotazioni(new GestorePrenotazioni());
 
         assertTrue(fm.caricaPrenotazioni().visualizzaPrenotazioniDefault().isEmpty());
+    }
+    
+
+    @Test
+    public void salvaTuttoCreazioneAule() throws Exception {
+        fm.salvaTutto(new GestoreAule(), new GestoreDocenti(), new GestorePrenotazioni());
+
+        assertTrue(Files.exists(Paths.get(base + "_aule.ser")));
+    }
+    
+    @Test
+    public void salvaTuttoCreazioneDocenti() throws Exception {
+        fm.salvaTutto(new GestoreAule(), new GestoreDocenti(), new GestorePrenotazioni());
+
+        assertTrue(Files.exists(Paths.get(base + "_docenti.ser")));
+    }
+    
+    @Test
+    public void salvaTuttoCreazionePrenotazioni() throws Exception {
+        fm.salvaTutto(new GestoreAule(), new GestoreDocenti(), new GestorePrenotazioni());
+
+        assertTrue(Files.exists(Paths.get(base + "_prenotazioni.ser")));
+    }
+    
+    @Test
+    public void salvaTuttoRipristinaAule() throws Exception {
+        GestoreAule ga = new GestoreAule();
+        ga.aggiungiAula(a1);
+
+        fm.salvaTutto(ga, new GestoreDocenti(), new GestorePrenotazioni());
+
+        assertEquals(1, fm.caricaAule().getAule().size());
+    }
+    
+    @Test
+    public void salvaTuttoRipristinaDocenti() throws Exception {
+        GestoreDocenti gd = new GestoreDocenti();
+        gd.aggiungiDocente(d1);
+
+        fm.salvaTutto(new GestoreAule(), gd, new GestorePrenotazioni());
+
+        assertEquals(1, fm.caricaDocenti().listaOrdinata().size());
+    }
+
+    @Test
+    public void salvaTuttoRipristinaPrenotazioni() throws Exception {
+        GestorePrenotazioni gp = new GestorePrenotazioni();
+        gp.aggiungiPrenotazione(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Corso",
+                data, data, LocalTime.of(9,0), LocalTime.of(11,0), false));
+
+        fm.salvaTutto(new GestoreAule(), new GestoreDocenti(), gp);
+
+        assertEquals(1, fm.caricaPrenotazioni().visualizzaPrenotazioniDefault().size());
+    }
+    
+    //altri test
+    
+    @Test
+    public void salvaEsegueSovrascrittura() throws Exception {
+        GestoreAule due = new GestoreAule();
+        due.aggiungiAula(a1);
+        due.aggiungiAula(a2);
+        fm.salvaAule(due);
+
+        GestoreAule una = new GestoreAule();
+        una.aggiungiAula(a1);
+        fm.salvaAule(una);
+
+        assertEquals(1, fm.caricaAule().getAule().size());
+    }
+
+    @Test
+    public void salvaCreaCartelle() throws Exception {
+        FileManager annidato = new FileManager(dir.resolve("a").resolve("b").resolve("archivio").toString());
+        GestoreAule ga = new GestoreAule();
+        ga.aggiungiAula(a1);
+
+        annidato.salvaAule(ga);
+
+        assertTrue(Files.exists(dir.resolve("a").resolve("b").resolve("archivio_aule.ser")));
+        assertEquals(1, annidato.caricaAule().getAule().size());
+    }
+    
+    @Test
+    public void nuovoFileManagerTest() throws Exception {
+        GestoreAule ga = new GestoreAule();
+        ga.aggiungiAula(a1);
+        fm.salvaAule(ga);
+
+        FileManager altro = new FileManager(base);
+
+        assertEquals(1, altro.caricaAule().getAule().size());
+    }
+    
+    //caricamento prenotazioni scadute
+
+    @Test
+    public void caricaPrenotazioniRimuoveScadute() throws Exception {
+        LocalDate ieri = LocalDate.now().minusDays(1);
+        GestorePrenotazioni gp = new GestorePrenotazioni();
+        gp.aggiungiPrenotazione(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Passata",
+                ieri, ieri, LocalTime.of(9,0), LocalTime.of(11, 0), false));
+        gp.aggiungiPrenotazione(new Prenotazione(a1, d1, TipoAttivita.LEZIONE, "Futura",
+                data, data, LocalTime.of(9,0), LocalTime.of(11, 0), false));
+        fm.salvaPrenotazioni(gp);
+
+        GestorePrenotazioni caricato = fm.caricaPrenotazioni();
+
+        // filtraPrenotazioni con un filtro non esclude le scadute
+        List<Prenotazione> contenute = caricato.filtraPrenotazioni(a1, null);
+        assertEquals(1, contenute.size());
+        assertEquals("Futura", contenute.get(0).getNomeAttivita());
+    }
+    
+    //errori di scrittura
+
+    @Test
+    public void salvaAulePercorsoNonScrivibile() throws Exception {
+        Path file = Files.createFile(dir.resolve("file.txt"));
+        FileManager rotto = new FileManager(file.resolve("archivio").toString());
+
+        assertThrows(ScritturaException.class, () -> rotto.salvaAule(new GestoreAule()));
+    }
+    
+    @Test
+    public void salvaDocentiPercorsoNonScrivibile() throws Exception {
+        Path file = Files.createFile(dir.resolve("file.txt"));
+        FileManager rotto = new FileManager(file.resolve("archivio").toString());
+
+        assertThrows(ScritturaException.class, () -> rotto.salvaDocenti(new GestoreDocenti()));
+    }
+    
+    @Test
+    public void salvaPrenotazioniPercorsoNonScrivibile() throws Exception {
+        Path file = Files.createFile(dir.resolve("file.txt"));
+        FileManager rotto = new FileManager(file.resolve("archivio").toString());
+
+        assertThrows(ScritturaException.class, () -> rotto.salvaPrenotazioni(new GestorePrenotazioni()));
+    }
+    
+    @Test
+    public void salvaTutto_percorsoNonScrivibile() throws Exception {
+        Path file = Files.createFile(dir.resolve("file.txt"));
+        FileManager rotto = new FileManager(file.resolve("archivio").toString());
+
+        assertThrows(ScritturaException.class, () ->
+                rotto.salvaTutto(new GestoreAule(), new GestoreDocenti(), new GestorePrenotazioni()));
+    }
+    
+    //errori di lettura
+    @Test
+    public void caricaAule_fileCorrotto() throws Exception {
+        Files.write(Paths.get(base + "_aule.ser"), new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+
+        assertThrows(LetturaException.class, () -> fm.caricaAule());
+    }
+
+    @Test
+    public void caricaDocenti_fileCorrotto() throws Exception {
+        Files.write(Paths.get(base + "_docenti.ser"), new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+
+        assertThrows(LetturaException.class, () -> fm.caricaDocenti());
+    }
+
+    @Test
+    public void caricaPrenotazioni_fileCorrotto() throws Exception {
+        Files.write(Paths.get(base + "_prenotazioni.ser"), new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+
+        assertThrows(LetturaException.class, () -> fm.caricaPrenotazioni());
     }
     
     
