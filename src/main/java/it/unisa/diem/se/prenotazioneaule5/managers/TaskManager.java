@@ -469,7 +469,7 @@ public class TaskManager{
             fileManager.salvaDocenti(gestoreDocenti);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
         }catch(ScritturaException e){
-            gestoreDocenti.modificaDocente(dNuovo, oldNome, oldCognome, oldEmail);
+            gestoreDocenti.modificaDocente(d, oldNome, oldCognome, oldEmail);
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
