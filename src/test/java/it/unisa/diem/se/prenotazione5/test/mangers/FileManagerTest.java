@@ -385,7 +385,7 @@ public class FileManagerTest {
     }
     
     @Test
-    public void salvaTutto_percorsoNonScrivibile() throws Exception {
+    public void salvaTuttoPercorsoNonScrivibile() throws Exception {
         Path file = Files.createFile(dir.resolve("file.txt"));
         FileManager rotto = new FileManager(file.resolve("archivio").toString());
 
@@ -395,25 +395,90 @@ public class FileManagerTest {
     
     //errori di lettura
     @Test
-    public void caricaAule_fileCorrotto() throws Exception {
+    public void caricaAuleFileCorrotto() throws Exception {
         Files.write(Paths.get(base + "_aule.ser"), new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
 
         assertThrows(LetturaException.class, () -> fm.caricaAule());
     }
 
     @Test
-    public void caricaDocenti_fileCorrotto() throws Exception {
+    public void caricaDocentiFileCorrotto() throws Exception {
         Files.write(Paths.get(base + "_docenti.ser"), new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
 
         assertThrows(LetturaException.class, () -> fm.caricaDocenti());
     }
 
     @Test
-    public void caricaPrenotazioni_fileCorrotto() throws Exception {
+    public void caricaPrenotazioniFileCorrotto() throws Exception {
         Files.write(Paths.get(base + "_prenotazioni.ser"), new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
 
         assertThrows(LetturaException.class, () -> fm.caricaPrenotazioni());
     }
     
+    //errori lettura file 0 byte
+    @Test
+    public void caricaAuleFileVuoto() throws Exception {
+        Files.createFile(Paths.get(base + "_aule.ser"));
+
+        assertThrows(LetturaException.class, () -> fm.caricaAule());
+    }
+
+    @Test
+    public void caricaDocentiFileVuoto() throws Exception {
+        Files.createFile(Paths.get(base + "_docenti.ser"));
+
+        assertThrows(LetturaException.class, () -> fm.caricaDocenti());
+    }
+
+    @Test
+    public void caricaPrenotazioniFileVuoto() throws Exception {
+        Files.createFile(Paths.get(base + "_prenotazioni.ser"));
+
+        assertThrows(LetturaException.class, () -> fm.caricaPrenotazioni());
+    }
+    
+    //oggetto null serializzato
+        @Test
+    public void caricaAuleOggettoNull() throws Exception {
+        scriviOggetto(base + "_aule.ser", null);
+
+        assertThrows(LetturaException.class, () -> fm.caricaAule());
+    }
+
+    @Test
+    public void caricaDocentiOggettoNull() throws Exception {
+        scriviOggetto(base + "_docenti.ser", null);
+
+        assertThrows(LetturaException.class, () -> fm.caricaDocenti());
+    }
+
+    @Test
+    public void caricaPrenotazioniOggetto() throws Exception {
+        scriviOggetto(base + "_prenotazioni.ser", null);
+
+        assertThrows(LetturaException.class, () -> fm.caricaPrenotazioni());
+    }
+    
+    //classe sbagliata
+    @Test
+    public void caricaAuleOggettoClasseSbagliata() throws Exception {
+        scriviOggetto(base + "_aule.ser", "non sono un GestoreAule");
+
+        assertThrows(LetturaException.class, () -> fm.caricaAule());
+    }
+
+    @Test
+    public void caricaDocentiOggettoClasseSbagliata() throws Exception {
+        scriviOggetto(base + "_docenti.ser", "non sono un GestoreDocenti");
+
+        assertThrows(LetturaException.class, () -> fm.caricaDocenti());
+    }
+
+    @Test
+    public void caricaPrenotazioniOggettoClasseSbagliata() throws Exception {
+        scriviOggetto(base + "_prenotazioni.ser", "non sono un GestorePrenotazioni");
+
+        assertThrows(LetturaException.class, () -> fm.caricaPrenotazioni());
+    }
     
 }
