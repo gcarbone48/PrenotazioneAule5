@@ -84,6 +84,8 @@ public class TaskManager{
                  Allora la situazione è questa, se non viene trovato il docente o l'aula andiamo avanti, altrimenti fallirebbe tutto il caricamento.
                  Non so però quando può accadere una cosa del genere, spero mai!!! FNS
                 */
+                
+                // Sono sempre io, non dovrebbe accadere mai! andiamo a gonfie vele....
                 if (a != null && d != null) {
                     Prenotazione pCollegata = p.isRicorrente()
                     ? new Prenotazione(a, d, p.getAttivita(), p.getNomeAttivita(), p.getDataInizio(), p.getDataFine(), p.getOraInizio(), p.getOraFine(), p.getIdSerie())
