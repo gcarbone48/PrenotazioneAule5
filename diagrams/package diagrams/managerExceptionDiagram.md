@@ -1,3 +1,4 @@
+```mermaid
 classDiagram
     direction TB
 
@@ -34,3 +35,4 @@ classDiagram
     PersistenzaException <|-- LetturaException
     PersistenzaException <|-- ScritturaException
     PersistenzaException <|-- FormatoException
+```
