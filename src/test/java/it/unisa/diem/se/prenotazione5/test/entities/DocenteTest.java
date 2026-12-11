@@ -59,7 +59,7 @@ public class DocenteTest {
     
     @Test
     public void setCogomeTest(){
-        rossi.setNome("Bianchi");
+        rossi.setCognome("Bianchi");
         assertEquals("Bianchi", rossi.getCognome());
     }
     
@@ -181,7 +181,7 @@ public class DocenteTest {
     @Test 
     public void toStringContieneDatiTest(){
         String s = rossi.toString();
-        assertTrue(s.contains("m.rossii@unisa.it"));
+        assertTrue(s.contains("m.rossi@unisa.it"));
         assertTrue(s.contains("Mario"));
         assertTrue(s.contains("Rossi"));
     }

@@ -64,20 +64,20 @@ public class AuleTest {
     
     @Test
     public void setEdificioTest(){
-        aula.setNome("F");
+        aula.setEdificio("F");
         assertEquals("F", aula.getEdificio());
     }
     
     @Test
     public void setPianoTest(){
-        aula.setNome("Terra");
+        aula.setPiano("Terra");
         assertEquals("Terra", aula.getPiano());
     }
     
     @Test
     public void setCapienzaTest(){
         aula.setCapienza(200);
-        assertEquals("200", aula.getCapienza());
+        assertEquals(200, aula.getCapienza());
     }
     
     @Test

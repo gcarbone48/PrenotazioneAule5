@@ -43,6 +43,7 @@ public class PrenotazioneTest {
         domani =  LocalDate.now().plusDays(1);
     }
     
+    //metodo helper che crea singola prenotazione semplificato
     private Prenotazione singola(LocalTime inizio, LocalTime fine){
         return new Prenotazione(aula, docente, TipoAttivita.LEZIONE, "analisi", domani, domani, inizio, fine, false);
     }
@@ -51,14 +52,14 @@ public class PrenotazioneTest {
     public void CostruttoreSingolaInizializzaTuttiGliAttributiTest(){
         
         Prenotazione p = singola(dieci, dodici);
-        assertSame(aula, p.getAula());
-        assertSame(docente, p.getDocente());
-        assertSame(TipoAttivita.LEZIONE, p.getAttivita());
-        assertSame("Analisi", p.getNomeAttivita());
-        assertSame(domani, p.getDataInizio());
-        assertSame(domani, p.getDataFine());
-        assertSame(dieci, p.getOraInizio());
-        assertSame(dodici, p.getOraFine());
+        assertEquals(aula, p.getAula());
+        assertEquals(docente, p.getDocente());
+        assertEquals(TipoAttivita.LEZIONE, p.getAttivita());
+        assertEquals("analisi", p.getNomeAttivita());
+        assertEquals(domani, p.getDataInizio());
+        assertEquals(domani, p.getDataFine());
+        assertEquals(dieci, p.getOraInizio());
+        assertEquals(dodici, p.getOraFine());
         assertFalse(p.isRicorrente());
     }
     
@@ -218,7 +219,7 @@ public class PrenotazioneTest {
     public void toStringContieneDatiPrincipaliTest(){
     String s = singola(dieci, dodici).toString();
     
-    assertTrue(s.contains("Analisi"));
+    assertTrue(s.contains("analisi"));
     assertTrue(s.contains("LEZIONE"));
     assertTrue(s.contains("AB1234"));
     
