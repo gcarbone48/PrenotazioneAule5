@@ -179,13 +179,15 @@ public class FileManager{
         if(!file.exists())
             return new GestoreAule();
         
-        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+        try(FileInputStream fis = new FileInputStream(file);
+            BufferedInputStream bis = new BufferedInputStream(fis);
+            ObjectInputStream ois = new ObjectInputStream(bis)){
             GestoreAule ga = (GestoreAule) ois.readObject();
             
             if(ga == null)
                 throw new LetturaException("Il file " + pathAule + " è vuoto.");
             return ga;
-        }catch(IOException | ClassNotFoundException e){
+        }catch(IOException | ClassNotFoundException | ClassCastException e){
             throw new LetturaException("Errore in fase di lettura delle Aule: " + e.getMessage());
         } 
         
@@ -204,13 +206,15 @@ public class FileManager{
         if(!file.exists())
             return new GestoreDocenti();
         
-        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+        try(FileInputStream fis = new FileInputStream(file);
+            BufferedInputStream bis = new BufferedInputStream(fis);
+            ObjectInputStream ois = new ObjectInputStream(bis)){
             GestoreDocenti gd = (GestoreDocenti) ois.readObject();
             
             if(gd == null)
                 throw new LetturaException("Il file " + pathDocenti + " è vuoto.");
             return gd;
-        }catch(IOException | ClassNotFoundException e){
+        }catch(IOException | ClassNotFoundException | ClassCastException e){
             throw new LetturaException("Errore in fase di lettura dei Docenti: " + e.getMessage());
         } 
         
@@ -229,7 +233,9 @@ public class FileManager{
         if(!file.exists())
             return new GestorePrenotazioni();
         
-        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+        try(FileInputStream fis = new FileInputStream(file);
+            BufferedInputStream bis = new BufferedInputStream(fis);
+            ObjectInputStream ois = new ObjectInputStream(bis)){
             GestorePrenotazioni gp = (GestorePrenotazioni) ois.readObject();
             
             if(gp == null)
@@ -237,7 +243,7 @@ public class FileManager{
             
             gp.rimuoviPrenotazioniScadute();
             return gp;
-        }catch(IOException | ClassNotFoundException e){
+        }catch(IOException | ClassNotFoundException | ClassCastException e){
             throw new LetturaException("Errore in fase di lettura delle Prenotazioni: " + e.getMessage());
         } 
         
