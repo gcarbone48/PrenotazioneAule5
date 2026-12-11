@@ -1,29 +1,41 @@
 ```mermaid
-%%package gestori ed entities
-    classDiagram
-        namespace it.unisa.diem.se.prenotazioneaule5.gestori {
+%% Package sotto it.unisa.diem.se.prenotazioneaule5
+classDiagram
+    namespace gestori {
         class GestoreAule
         class GestoreDocenti
         class GestorePrenotazioni
+        class EsitoAula {
+            <<enumeration>>
         }
+        class EsitoDocente {
+            <<enumeration>>
+        }
+        class EsitoPrenotazione {
+            <<enumeration>>
+        }
+    }
 
-
-        namespace it.unisa.diem.se.prenotazioneaule5.entities {
+    namespace entities {
         class Aula
         class Docente
         class Prenotazione
-        class EsitoAula
-        class EsitoPrenotazione
-        class EsitoDocente
-        class TipoAttivita
+        class TipoAttivita {
+            <<enumeration>>
         }
+    }
 
     GestoreAule --> Aula
-    GestoreAule --> EsitoAula
     GestoreDocenti --> Docente
-    GestoreDocenti --> EsitoDocente
     GestorePrenotazioni --> Prenotazione
-    GestorePrenotazioni --> EsitoPrenotazione
 
-    
+    GestoreAule ..> EsitoAula : restituisce
+    GestoreDocenti ..> EsitoDocente : restituisce
+    GestorePrenotazioni ..> EsitoPrenotazione : restituisce
+    GestorePrenotazioni ..> Aula : usa
+    GestorePrenotazioni ..> Docente : usa
+
+    Prenotazione --> Aula
+    Prenotazione --> Docente
+    Prenotazione --> TipoAttivita
 ```

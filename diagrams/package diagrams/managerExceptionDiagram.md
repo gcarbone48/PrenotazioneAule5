@@ -1,29 +1,36 @@
-```mermaid
-%% Package manager, gestori ed eccezioni
 classDiagram
-    namespace it.unisa.diem.se.prenotazioneaule5.managers {
+    direction TB
+
+    namespace managers {
         class TaskManager
-        class EsitoTm
+        class FileManager
+        class EsitoTm {
+            <<enumeration>>
+        }
     }
 
-    namespace it.unisa.diem.se.prenotazioneaule5.gestori {
+    namespace gestori {
         class GestoreAule
         class GestoreDocenti
         class GestorePrenotazioni
     }
 
-    namespace it.unisa.diem.se.prenotazioneaule5.managers.eccezioni {
+    namespace managers.eccezioni {
         class PersistenzaException
         class FormatoException
         class LetturaException
         class ScritturaException
     }
 
+    TaskManager --> FileManager
     TaskManager --> GestoreAule
     TaskManager --> GestoreDocenti
     TaskManager --> GestorePrenotazioni
+    TaskManager ..> EsitoTm : restituisce
 
-    TaskManager --> PersistenzaException
+    TaskManager ..> LetturaException : intercetta
+    TaskManager ..> ScritturaException : intercetta
 
-
-```
+    PersistenzaException <|-- LetturaException
+    PersistenzaException <|-- ScritturaException
+    PersistenzaException <|-- FormatoException

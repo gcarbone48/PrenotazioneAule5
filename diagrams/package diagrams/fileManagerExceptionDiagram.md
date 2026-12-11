@@ -1,21 +1,22 @@
 ```mermaid
-%% Package fileManager ed eccezioni
+%% Package sotto it.unisa.diem.se.prenotazioneaule5
+%% managers_eccezioni rappresenta il package Java managers.eccezioni
 classDiagram
-    namespace it.unisa.diem.se.prenotazioneaule5.managers {
+    namespace managers {
         class FileManager
     }
-    
-    
-    namespace it.unisa.diem.se.prenotazioneaule5.managers.eccezioni {
+
+    namespace managers_eccezioni {
         class PersistenzaException
         class FormatoException
         class LetturaException
         class ScritturaException
     }
 
-    FileManager --> PersistenzaException
-    FormatoException <|-- PersistenzaException
-    ScritturaException <|-- PersistenzaException
-    LetturaException <|-- PersistenzaException
-    
+    FileManager ..> LetturaException : lancia in lettura
+    FileManager ..> ScritturaException : lancia in scrittura
+
+    PersistenzaException <|-- FormatoException
+    PersistenzaException <|-- LetturaException
+    PersistenzaException <|-- ScritturaException
 ```
