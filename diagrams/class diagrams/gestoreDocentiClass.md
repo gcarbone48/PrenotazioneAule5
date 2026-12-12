@@ -35,7 +35,7 @@ classDiagram
         + GestoreDocenti()
         %%restituisce l'esito dell'operazione
         + aggiungiDocente(Docente d) EsitoDocente
-        %%restituisce l'esito della prenotazione
+        %%restituisce l'esito dell'operazione
         + rimuoviDocente (Docente d) Docente
         %%restituisce il docente
         + modificaDocente (Docente d, String nome, String cognome, String email) EsitoDocente
