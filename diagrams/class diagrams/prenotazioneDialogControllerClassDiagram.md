@@ -9,9 +9,8 @@ classDiagram
     }
 
     class PrenotazioneDialogController {
-        -prenotazioneDaModificare: Prenotazione
         +initialize(url: URL, rb: ResourceBundle) void
-        +initData(docenti: List~Docente~, aule: List~Aula~, prenotazioneDaModificare: Prenotazione) void
+        +initData(docenti: List~Docente~, aule: List~Aula~) void
         -validaCampi() boolean
         +costruisciPrenotazione() Prenotazione
     }
