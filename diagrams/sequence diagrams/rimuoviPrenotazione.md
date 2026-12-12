@@ -6,7 +6,7 @@ sequenceDiagram
     participant TM as taskManager:TaskManager
     participant GP as gestorePrenotazioni:GestorePrenotazioni
     participant P as p:Prenotazione
-    participant Pi as pi:Prenotazione
+    participant D as dummy:Prenotazione
     participant FM as fileManager:FileManager
 
     Operatore ->> TM: rimuoviPrenotazioneTm(p, eliminaRicorrenze)
@@ -15,48 +15,44 @@ sequenceDiagram
     TM ->> GP: rimuoviPrenotazione(p, eliminaRicorrenze)
     activate GP
 
+    GP ->> P: getDataInizio()
+    activate P
+    P -->> GP: dataCorrente
+    deactivate P
+
+    GP ->> GP: rimuove p dal TreeSet associato a dataCorrente
+    activate GP
+    deactivate GP
+    Note over GP: rimosse = [p]<br/>(se il TreeSet resta vuoto rimuove anche la chiave)
+
     opt eliminaRicorrenze == true
         GP ->> P: isRicorrente()
         activate P
         P -->> GP: ricorrente: boolean
         deactivate P
-    end
 
-    alt eliminaRicorrenze == true && ricorrente == true
-        GP ->> P: getIdSerie()
-        activate P
-        P -->> GP: idSerieTarget
-        deactivate P
+        opt ricorrente == true
+            GP ->> P: getDataFine()
+            activate P
+            P -->> GP: dataFine
+            deactivate P
 
-        GP ->> P: getDataInizio()
-        activate P
-        P -->> GP: dataTarget
-        deactivate P
-
-        loop per ogni pi nella collezione interna
-            GP ->> Pi: getIdSerie()
-            activate Pi
-            Pi -->> GP: idSerieCorrente
-            deactivate Pi
-
-            GP ->> Pi: getDataInizio()
-            activate Pi
-            Pi -->> GP: dataCorrente
-            deactivate Pi
-
-            opt idSerieCorrente == idSerieTarget && !dataCorrente.isBefore(dataTarget)
-                GP ->> GP: rimuovi da lista/mappa(pi)
+            loop finché dataCorrente + 1 settimana non supera dataFine
+                Note over GP: dataCorrente = dataCorrente + 1 settimana
+                opt esistono prenotazioni in dataCorrente
+                    GP ->> D: new Prenotazione(campi di p, dataCorrente, dataFine, idSerie)
+                    Note over GP: equals confronta dataInizio, oraInizio e idSerie,<br/>quindi dummy individua l'occorrenza della serie
+                    opt rimozione di dummy riuscita
+                        Note over GP: rimosse.add(dummy)
+                    end
+                end
             end
         end
-
-    else eliminaRicorrenze == false || ricorrente == false
-        GP ->> GP: rimuovi da lista/mappa(p)
     end
 
-    GP -->> TM: List<Prenotazione> (rimosse)
+    GP -->> TM: rimosse: List<Prenotazione>
     deactivate GP
 
-    %% Salvataggio su file (solo caso positivo)
     TM ->> FM: salvaPrenotazioni(gp)
     activate FM
     FM -->> TM: void
