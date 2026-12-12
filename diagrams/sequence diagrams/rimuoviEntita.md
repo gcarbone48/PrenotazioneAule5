@@ -10,7 +10,7 @@ sequenceDiagram
     Operatore->>+TaskManager: hardCancelEntità(e: Entità)
     
     TaskManager->>+GestoreEntita: rimuoviEntità(e)
-    GestoreEntita-->>-TaskManager: EsitoEntità.OK
+    GestoreEntita-->>-TaskManager: entitàRimossa: Entità
 
     TaskManager->>+GestorePrenotazioni: rimuoviPrenotazioniEntita(e)
     GestorePrenotazioni-->>-TaskManager: List<Prenotazione>

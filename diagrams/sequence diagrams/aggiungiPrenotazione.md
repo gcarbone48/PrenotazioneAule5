@@ -1,5 +1,5 @@
 ```mermaid
-%% Diagramma di sequenza: aggiunta prenotazione (Flusso standard)
+%% Diagramma di sequenza: aggiunta prenotazione (flusso senza conflitti)
 sequenceDiagram
     autonumber
     actor Operatore
@@ -15,15 +15,17 @@ sequenceDiagram
     TM ->> GP: aggiungiPrenotazione(p)
     activate GP
 
+    Note over GP: nuovePrenotazioni = [p]
+
     GP ->> P: isRicorrente()
     activate P
     P -->> GP: ricorrente: boolean
     deactivate P
 
-    alt ricorrente == true
+    opt ricorrente == true
         GP ->> P: getDataInizio()
         activate P
-        P -->> GP: dataInizio
+        P -->> GP: data
         deactivate P
 
         GP ->> P: getDataFine()
@@ -31,15 +33,25 @@ sequenceDiagram
         P -->> GP: dataFine
         deactivate P
 
-        loop per ogni settimana da dataInizio a dataFine
-            GP ->> Occ: new Prenotazione(...)
-            GP ->> GP: aggiunta di Occ nella collezione interna
-            activate GP
-            deactivate GP
+        loop finché data + 1 settimana non supera dataFine
+            Note over GP: data = data + 1 settimana
+            GP ->> Occ: new Prenotazione(campi di p, data, dataFine, idSerie)
+            Note over GP: nuovePrenotazioni.add(occ)
         end
+    end
 
-    else ricorrente == false
-        GP ->> GP: aggiunta di p nella collezione interna
+    loop per ogni pi in nuovePrenotazioni (fase 1: verifica)
+        GP ->> GP: isAulaDisponibile(aula, data, oraInizio, oraFine)
+        activate GP
+        deactivate GP
+        GP ->> GP: isDocenteDisponibile(docente, data, oraInizio, oraFine)
+        activate GP
+        deactivate GP
+    end
+    Note over GP: tutte le verifiche restituiscono true (flusso senza conflitti):<br/>al primo conflitto il metodo restituisce AULA_OCCUPATA<br/>o DOCENTE_OCCUPATO senza aver inserito nulla
+
+    loop per ogni pi in nuovePrenotazioni (fase 2: inserimento)
+        GP ->> GP: inserisce pi nella mappa (chiave = dataInizio di pi)
         activate GP
         deactivate GP
     end
@@ -52,6 +64,6 @@ sequenceDiagram
     FM -->> TM: void
     deactivate FM
 
-    TM -->> Operatore: EsitoTm.OK
+    TM -->> Operatore: EsitoTm.SUCCESS
     deactivate TM
 ```

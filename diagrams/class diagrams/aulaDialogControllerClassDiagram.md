@@ -9,6 +9,7 @@ classDiagram
 
     class AulaDialogController {
         +initialize(url: URL, rb: ResourceBundle) void
+        +initData(Aula aula) void
         +getAulaInserita() Aula
         -validaCampi() boolean
     }

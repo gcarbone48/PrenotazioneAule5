@@ -42,7 +42,7 @@ classDiagram
         + rimuoviPrenotazioniDocente(Docente d) List~Prenotazione~
 
         %% rimuovi prenotazioni scadute (da chiamare all'avvio PS3)
-        + rimuoviPrenotazioniScadute() EsitoPrenotazione
+        + rimuoviPrenotazioniScadute() void
 
         %% controllo aula disponibile 
         + isAulaDisponibile(Aula a, LocalDate data, LocalTime inizio, LocalTime fine) boolean

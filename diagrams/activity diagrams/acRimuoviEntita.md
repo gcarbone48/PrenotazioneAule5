@@ -1,28 +1,23 @@
 ```mermaid
 flowchart TD
     Start((Inizio)) --> Call["Operatore: hardCancelEntità(e)"]
-    Call --> RimEnt["GE: rimuoviEntità(e)"]
-    RimEnt --> RimPren["GP: rimosse = rimuoviPrenotazioniEntita(e)"]
-    
+    Call --> CheckNull{"e == null?"}
+    CheckNull -- Sì --> ErrDati["TM: Ritorna EsitoTm.DATI_NON_VALIDI"]
+    ErrDati --> End(((Fine)))
+
+    CheckNull -- No --> RimEnt["GE: rimosso = rimuoviEntità(e)"]
+    RimEnt --> CheckFound{"rimosso == null?"}
+    CheckFound -- Sì --> ErrDati
+
+    CheckFound -- No --> RimPren["GP: rimosse = rimuoviPrenotazioniEntità(rimosso)"]
     RimPren --> SalvaEnt["FM: salvaEntità(ge)"]
-    SalvaEnt --> CheckExc1{"ScritturaException?"}
-    
-    %% Primo errore: fallisce salvataggio entità
-    CheckExc1 -- Sì --> Rollback1["TM: Rollback in memoria<br/>(reinserisce 'e' in GE e 'rimosse' in GP)"]
-    Rollback1 --> ErrOut1["TM: Ritorna Errore / EsitoTm.ERRORE_*"]
-    ErrOut1 --> End((Fine))
-    
-    %% Primo salvataggio OK, passa al secondo
-    CheckExc1 -- No --> SalvaPren["FM: salvaPrenotazioni(gp)"]
-    SalvaPren --> CheckExc2{"ScritturaException?"}
-    
-    %% Secondo errore: fallisce salvataggio prenotazioni
-    CheckExc2 -- Sì --> Rollback2["TM: Rollback in memoria<br/>(reinserisce 'e' in GE e 'rimosse' in GP tramite ripristinaPrenotazioni)"]
-    Rollback2 --> RollbackDisk["FM: salvaEntità(ge) per annullare<br/>la scrittura precedente su disco"]
-    RollbackDisk --> ErrOut2["TM: Ritorna Errore / EsitoTm.ERRORE_*"]
-    ErrOut2 --> End
-    
-    %% Tutto OK
-    CheckExc2 -- No --> OkOut["TM: Ritorna EsitoTm.SUCCESS"]
+    SalvaEnt --> SalvaPren["FM: salvaPrenotazioni(gp)"]
+    SalvaPren --> CheckExc{"ScritturaException<br/>in uno dei due salvataggi?"}
+
+    CheckExc -- Sì --> Rollback["TM: Rollback in memoria<br/>GE.aggiungiEntità(rimosso)<br/>GP.ripristinaPrenotazioni(rimosse)"]
+    Rollback --> ErrSave["TM: Ritorna EsitoTm.ERRORE_SALVATAGGIO"]
+    ErrSave --> End
+
+    CheckExc -- No --> OkOut["TM: Ritorna EsitoTm.SUCCESS"]
     OkOut --> End
 ```
