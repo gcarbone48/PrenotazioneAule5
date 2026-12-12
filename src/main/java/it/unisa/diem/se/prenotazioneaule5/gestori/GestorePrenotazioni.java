@@ -304,7 +304,7 @@ public class GestorePrenotazioni implements Serializable{
                 //prenotazione sovrapposta se inizia prima che un'altra finisca
                 //e finisce dopo che l'altra è iniziata
                 boolean sovrapposta = inizio.isBefore(p.getOraFine()) && 
-                        fine.isAfter(p.getOraInizio());
+                        fine.isAfter(p.getOraInizio());          
 
                 if (sovrapposta) {
                     return false;
