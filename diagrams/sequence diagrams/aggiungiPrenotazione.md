@@ -11,16 +11,17 @@ sequenceDiagram
 
     Operatore ->> TM: aggiungiPrenotazioneTm(p)
     activate TM
-
     TM ->> GP: aggiungiPrenotazione(p)
     activate GP
+
+    Note over GP: nuovePrenotazioni = [p]
 
     GP ->> P: isRicorrente()
     activate P
     P -->> GP: ricorrente: boolean
     deactivate P
 
-    alt ricorrente == true
+    opt ricorrente == true
         GP ->> P: getDataInizio()
         activate P
         P -->> GP: dataInizio
@@ -31,18 +32,15 @@ sequenceDiagram
         P -->> GP: dataFine
         deactivate P
 
-        loop per ogni settimana da dataInizio a dataFine
-            GP ->> Occ: new Prenotazione(...)
-            GP ->> GP: aggiunta di Occ nella collezione interna
-            activate GP
-            deactivate GP
-        end
-
-    else ricorrente == false
-        GP ->> GP: aggiunta di p nella collezione interna
+        oop per ogni pi in nuovePrenotazioni (fase 1: verifica)
+        GP ->> GP: isAulaDisponibile(aula, data, oraInizio, oraFine)
+        activate GP
+        deactivate GP
+        GP ->> GP: isDocenteDisponibile(docente, data, oraInizio, oraFine)
         activate GP
         deactivate GP
     end
+
 
     GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
     deactivate GP
@@ -52,6 +50,6 @@ sequenceDiagram
     FM -->> TM: void
     deactivate FM
 
-    TM -->> Operatore: EsitoTm.OK
+    TM -->> Operatore: EsitoTm.SUCCESS
     deactivate TM
 ```
