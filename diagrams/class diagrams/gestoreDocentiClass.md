@@ -23,7 +23,6 @@ classDiagram
         EMAIL_DUPLICATA
         %%restituita se il docente passato è null
         DOCENTE_NULL
-        DATI_NON_VALIDI
         
         - String messaggio
         - EsitoDocente(String messaggio)
@@ -37,7 +36,7 @@ classDiagram
         + aggiungiDocente(Docente d) EsitoDocente
         %%restituisce l'esito dell'operazione
         + rimuoviDocente (Docente d) Docente
-        %%restituisce il docente
+        %%restituisce l'esito dell'operazione
         + modificaDocente (Docente d, String nome, String cognome, String email) EsitoDocente
         %%restituisce una lista ordinata contenente i docenti
         + listaOrdinata () List~Docente~
