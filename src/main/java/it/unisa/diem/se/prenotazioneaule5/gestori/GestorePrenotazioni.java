@@ -454,7 +454,7 @@ public class GestorePrenotazioni implements Serializable{
             for(Prenotazione p : set){
                 boolean okAula = (a == null) || p.getAula().equals(a);
                 boolean okDocente = (d == null) || p.getDocente().equals(d);
-                if(okAula && okDocente)
+                if(okAula && okDocente && !p.isScaduta())
                     filtered.add(p);
             }
         }
