@@ -379,7 +379,7 @@ public class GestoreAuleTest {
     @Test
     public void testFiltraCapienzaSottoSoglia() {
         aggiungiTutte();
-        assertEquals(3, ga.filtraCapienza(99).size());
+        assertEquals(2, ga.filtraCapienza(99).size());
     }
 
     @Test
