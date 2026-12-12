@@ -27,7 +27,7 @@ classDiagram
         -mostraErrore(titolo: String, messaggio: String) void
     }
 
-    Initializable <|.. controllerMain
+    Initializable <|.. ControllerMain
 
     ControllerMain ..> PrenotazioneDialogController : apre
     ControllerMain ..> DocenteDialogController : apre
