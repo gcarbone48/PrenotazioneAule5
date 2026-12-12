@@ -42,7 +42,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.4</version>
                 <configuration>
-                    <mainClass>it.unisa.diem.se.prenotazioneaule5.App</mainClass>
+                    <mainClass>it.unisa.diem.se.prenotazioneaule5.main.Main</mainClass>
                 </configuration>
                 <executions>
                     <execution>
