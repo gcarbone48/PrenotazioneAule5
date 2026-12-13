@@ -3,15 +3,15 @@
 sequenceDiagram
     autonumber
     actor Operatore as Operatore
-    participant Ctrl as Controller
+    participant TaskManager as TaskManager
     participant Gestore as gestorePrenotazioni
     participant Pren as Prenotazione (p)
-    participant FileMgr as fileManager
+    participant FileManager as FileManager
 
-    Operatore->>Ctrl: aggiungiPrenotazioneTm(p)
-    activate Ctrl
+    Operatore->>TaskManager: aggiungiPrenotazioneTm(p)
+    activate TaskManager
 
-    Ctrl->>Gestore: aggiungiPrenotazione(p)
+    TaskManager->>Gestore: aggiungiPrenotazione(p)
     activate Gestore
 
     %% Fase 1: Gestione ricorrenza
@@ -38,15 +38,15 @@ sequenceDiagram
         Gestore->>Gestore: aggiungi a mappa prenotazioni
     end
 
-    Gestore-->>Ctrl: EsitoPrenotazione.PRENOTAZIONE_OK
+    Gestore-->>TaskManager: EsitoPrenotazione.PRENOTAZIONE_OK
     deactivate Gestore
 
     %% Fase 4: Persistenza su file
-    Ctrl->>FileMgr: salvaPrenotazioni(gestorePrenotazioni)
-    activate FileMgr
-    FileMgr-->>Ctrl: void (salvato)
-    deactivate FileMgr
+    TaskManager->>FileManager: salvaPrenotazioni(gestorePrenotazioni)
+    activate FileManager
+    FileManager-->>TaskManager: void (salvato)
+    deactivate FileManager
 
-    Ctrl-->>Operatore: EsitoTm.SUCCESS
-    deactivate Ctrl
+    TaskManager-->>Operatore: EsitoTm.SUCCESS
+    deactivate TaskManager
 ```
