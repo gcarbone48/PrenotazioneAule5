@@ -94,7 +94,7 @@
                               <Label fx:id="aulaPlaceholder" />
                            </placeholder>
                            <columns>
-                              <TableColumn fx:id="codiceAuleColumn" prefWidth="172.66665172576904" resizable="false" text="Codice" />
+                              <TableColumn fx:id="codiceAuleColumn" prefWidth="172.66665172576904" text="Codice" />
                               <TableColumn fx:id="nomeAuleColumn" prefWidth="285.33335876464844" text="Nome" />
                               <TableColumn fx:id="edificioAuleColumn" prefWidth="240.66659545898438" text="Edificio" />
                               <TableColumn fx:id="pianoAuleColumn" prefWidth="189.3333740234375" text="Piano" />
