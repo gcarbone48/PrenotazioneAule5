@@ -8,7 +8,7 @@ import it.unisa.diem.se.prenotazioneaule5.gestori.EsitoDocente;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreAule;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreDocenti;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestorePrenotazioni;
-import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.LetturaException;
+import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.PersistenzaException;
 import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.ScritturaException;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -102,11 +102,13 @@ public class TaskManager{
             this.gestoreDocenti = gdTemp;
             this.gestorePrenotazioni = gpRicollegato;
 
-        } catch (LetturaException e) {
+        } catch (PersistenzaException e) {
             return EsitoTm.ERRORE_CARICAMENTO;
         }
         
-        return EsitoTm.SUCCESS;
+        EsitoTm es = this.salva();
+        
+        return es;
     }
     
     /**
@@ -285,12 +287,18 @@ public class TaskManager{
                 break;
         }
         
-        try{
+        try {
             fileManager.salvaAule(gestoreAule);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
-            // questa modificaAula restituisce SEMPRE AULA_OK, quindi no problem tt ok sn contento
+        } catch (ScritturaException e) {
             gestoreAule.modificaAula(a.getId(), oldId, oldNome, oldEdificio, oldPiano, oldCapienza);
+
+            try {
+                fileManager.salvaAule(gestoreAule);
+            } catch (ScritturaException ex) {
+                // Compensazione fallita
+            }
+
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
@@ -475,17 +483,25 @@ public class TaskManager{
                 
             case EMAIL_DUPLICATA:
                 return EsitoTm.EMAIL_DUPLICATA;
-                
+            case DOCENTE_NULL:
+                return EsitoTm.DATI_NON_VALIDI;
             default:
                 break;
         
         }
         
-        try{
+        try {
             fileManager.salvaDocenti(gestoreDocenti);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
+        } catch (ScritturaException e) {
             gestoreDocenti.modificaDocente(d, oldNome, oldCognome, oldEmail);
+
+            try {
+                fileManager.salvaDocenti(gestoreDocenti);
+            } catch (ScritturaException ex) {
+                // Compensazione fallita
+            }
+
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
