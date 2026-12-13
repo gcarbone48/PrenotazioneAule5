@@ -140,28 +140,36 @@ public class TaskManager{
      * @post Se l'esito è EsitoTm.SUCCESS, il docente viene eliminato dal sistema e con esso
      * le prenotazioni ad esso associate
      */
-    public EsitoTm hardCancelDocente (Docente d){
-        if(d == null)
+    public EsitoTm hardCancelDocente(Docente d) {
+        if (d == null)
             return EsitoTm.DATI_NON_VALIDI;
-        
+
         Docente docenteRimosso = gestoreDocenti.rimuoviDocente(d);
-        if(docenteRimosso == null)
+        if (docenteRimosso == null)
             return EsitoTm.DATI_NON_VALIDI;
-        
-        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazioniDocente(docenteRimosso);
-        
-        try{
+
+        List<Prenotazione> prenotazioniRimosse =
+                gestorePrenotazioni.rimuoviPrenotazioniDocente(docenteRimosso);
+
+        try {
             fileManager.salvaDocenti(gestoreDocenti);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
+        } catch (ScritturaException e) {
             gestoreDocenti.aggiungiDocente(docenteRimosso);
             gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
-            
+
+            try {
+                // Riallinea il file dei docenti
+                fileManager.salvaDocenti(gestoreDocenti);
+            } catch (ScritturaException ex) {
+                //compensazione fallita, verrà ripetuta alla prossima modifica
+            }
+
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
-        
-        return EsitoTm.SUCCESS;
-    }
+
+    return EsitoTm.SUCCESS;
+}
     
     /**
      * @brief Elimina un'aula e rimuove a cascata tutte le prenotazioni ad essa
@@ -176,30 +184,36 @@ public class TaskManager{
      * @post Se l'esito è EsitoTm.SUCCESS, l'aula viene eliminata dal sistema e con essa
      * le prenotazioni ad essa associate
      */
-    public EsitoTm hardCancelAula (Aula a){
-        if(a == null)
+    public EsitoTm hardCancelAula(Aula a) {
+        if (a == null)
             return EsitoTm.DATI_NON_VALIDI;
-        
-        Aula aulaRimossa = gestoreAule.rimuoviAula(a);
-        if(aulaRimossa == null)
-            return EsitoTm.DATI_NON_VALIDI;
-        
-        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazioniAula(aulaRimossa);
 
-        
-        
-        try{
+        Aula aulaRimossa = gestoreAule.rimuoviAula(a);
+        if (aulaRimossa == null)
+            return EsitoTm.DATI_NON_VALIDI;
+
+        List<Prenotazione> prenotazioniRimosse =
+                gestorePrenotazioni.rimuoviPrenotazioniAula(aulaRimossa);
+
+        try {
             fileManager.salvaAule(gestoreAule);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
+        } catch (ScritturaException e) {
             gestoreAule.aggiungiAula(aulaRimossa);
             gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
-            
-            return EsitoTm.ERRORE_SALVATAGGIO;
-        }
-        
-        return EsitoTm.SUCCESS;
+
+            try {
+                // Riallinea il file delle aule
+                fileManager.salvaAule(gestoreAule);
+            } catch (ScritturaException ex) {
+                //compensazione fallita, verrà ripetuta alla prossima modifica
+            }
+
+        return EsitoTm.ERRORE_SALVATAGGIO;
     }
+
+    return EsitoTm.SUCCESS;
+}
     
     /**
      * @brief Aggiunge una nuova aula al sistema e aggiorna il file di persistenza.
