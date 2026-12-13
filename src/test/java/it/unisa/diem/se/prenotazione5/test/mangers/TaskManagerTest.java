@@ -392,7 +392,7 @@ public class TaskManagerTest {
         tm.aggiungiDocenteTm(d1);
         tm.aggiungiDocenteTm(d2);
 
-        assertTrue(tm.cercaDocenti(null).isEmpty());
+        assertEquals(2, tm.cercaDocenti(null).size());
     }
     
     @Test
