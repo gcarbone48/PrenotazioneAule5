@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@unidesk.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.ControllerMain">
+<BorderPane minHeight="560.0" minWidth="900.0" prefHeight="600.0" prefWidth="800.0" stylesheets="@unidesk.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenotazioneaule5.gui.ControllerMain">
    <top>
       <HBox fx:id="appHeader" alignment="CENTER_LEFT" spacing="12.0">
    <padding>
@@ -37,6 +37,10 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
+            <Label fx:id="dataAttuale" alignment="CENTER" minWidth="90" prefHeight="38" style="-fx-background-color: #244779;                                 -fx-background-radius: 8;                                 -fx-text-fill: white;                                 -fx-font-size: 18px;                                 -fx-font-weight: bold;" text="--:--">
+               <HBox.margin>
+                  <Insets left="320.0" />
+               </HBox.margin></Label>
       </children>
         </HBox>
     </top>
@@ -60,18 +64,14 @@
                                          <children>
                                             <Label text="Cerca per" />
                                             <ChoiceBox fx:id="filterRicercaAule" prefWidth="150.0" />
-                                            <TextField fx:id="ricercaAuletf"
-                                                       promptText="Valore da cercare"
-                                                       HBox.hgrow="ALWAYS" />
+                                            <TextField fx:id="ricercaAuletf" promptText="Valore da cercare" HBox.hgrow="ALWAYS" />
                                          </children>
                                       </HBox>
 
                                       <HBox alignment="CENTER_LEFT" spacing="8.0">
                                          <children>
                                             <Label text="Libere il" />
-                                            <DatePicker fx:id="datePickerAule"
-                                                        editable="false"
-                                                        promptText="Data" />
+                                            <DatePicker fx:id="datePickerAule" editable="false" promptText="Data" />
                                             <Label text="dalle" />
                                             <ChoiceBox fx:id="oraInizioAulaFilter" prefWidth="70.0" />
                                             <Label text="alle" />
@@ -83,14 +83,8 @@
 
                                 <VBox alignment="CENTER" spacing="8.0">
                                    <children>
-                                      <Button fx:id="cercaAuleButton"
-                                              mnemonicParsing="false"
-                                              onAction="#onCercaAule"
-                                              text="Cerca" />
-                                      <Button fx:id="azzeraFiltriAule"
-                                              mnemonicParsing="false"
-                                              onAction="#onAzzeraAula"
-                                              text="Azzera" />
+                                      <Button fx:id="cercaAuleButton" mnemonicParsing="false" onAction="#onCercaAule" text="Cerca" />
+                                      <Button fx:id="azzeraFiltriAule" mnemonicParsing="false" onAction="#onAzzeraAula" text="Azzera" />
                                    </children>
                                 </VBox>
                              </children>
@@ -116,7 +110,7 @@
                         </HBox>
                         <HBox prefHeight="14.0" prefWidth="871.0">
                            <children>
-                              <Label fx:id="lblResultAule" id="lblResultAule" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;"  text="ResultAule" />
+                              <Label id="lblResultAule" fx:id="lblResultAule" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;" text="ResultAule" />
                            </children>
                         </HBox>
                      </children>
@@ -159,7 +153,7 @@
                         </HBox>
                         <HBox prefHeight="13.0" prefWidth="871.0">
                            <children>
-                              <Label fx:id="lblResultDocenti" id="lblResultDocenti" text="ResultDocenti" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;"  />
+                              <Label id="lblResultDocenti" fx:id="lblResultDocenti" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;" text="ResultDocenti" />
                            </children>
                         </HBox>
                      </children>
@@ -208,7 +202,7 @@
                         </HBox>
                         <HBox prefHeight="0.0" prefWidth="871.0">
                            <children>
-                              <Label fx:id="lblResultPrenotazione" id="lblResultPrenotazione" text="ResultPrenotazione" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;"  />
+                              <Label id="lblResultPrenotazione" fx:id="lblResultPrenotazione" style="-fx-text-fill: #087f72; -fx-font-weight: bold; -fx-font-size: 14px;" text="ResultPrenotazione" />
                            </children>
                         </HBox>
                      </children>

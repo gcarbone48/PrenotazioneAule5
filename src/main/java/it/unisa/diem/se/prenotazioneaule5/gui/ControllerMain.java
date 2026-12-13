@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +41,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.StringConverter;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 
 
 
@@ -154,6 +160,8 @@ public class ControllerMain implements Initializable {
     private Button rimuoviPrenotazioneButton;
     @FXML
     private Label lblResultPrenotazione;
+    @FXML
+    private Label dataAttuale;
     
     
     /** Controller centrale della logica applicativa e della persistenza usato dalla GUI */
@@ -185,6 +193,22 @@ public class ControllerMain implements Initializable {
         tipoPrenotazioneColumn.setCellValueFactory(new PropertyValueFactory<>("attivita"));
         attivitaPrenotazioneColumn.setCellValueFactory(new PropertyValueFactory<>("nomeAttivita"));
         ricorrentePrenotazioneColumn.setCellValueFactory(new PropertyValueFactory<>("ricorrente"));
+        
+        DateTimeFormatter formato =
+        DateTimeFormatter.ofPattern("EEEE dd/MM/yyyy · HH:mm", Locale.ITALIAN);
+
+        String dataOra = LocalDateTime.now().format(formato);
+            dataAttuale.setText(
+             dataOra.substring(0, 1).toUpperCase(Locale.ITALIAN) + dataOra.substring(1)
+            );
+
+
+        Timeline orologio = new Timeline(
+            new KeyFrame(Duration.minutes(1), e ->
+                dataAttuale.setText(LocalDateTime.now().format(formato)))
+        );
+        orologio.setCycleCount(Timeline.INDEFINITE);
+        orologio.play();
 
         aulaPrenotazioneColumn.setCellFactory(col -> new TableCell<Prenotazione, Aula>() {
             @Override protected void updateItem(Aula aula, boolean empty) {
