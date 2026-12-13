@@ -197,18 +197,17 @@ public class ControllerMain implements Initializable {
         DateTimeFormatter formato =
         DateTimeFormatter.ofPattern("EEEE dd/MM/yyyy · HH:mm", Locale.ITALIAN);
 
-        String dataOra = LocalDateTime.now().format(formato);
-            dataAttuale.setText(
-             dataOra.substring(0, 1).toUpperCase(Locale.ITALIAN) + dataOra.substring(1)
-            );
-
-
+        
         Timeline orologio = new Timeline(
-            new KeyFrame(Duration.minutes(1), e ->
-                dataAttuale.setText(LocalDateTime.now().format(formato)))
+             new KeyFrame(Duration.seconds(1), e -> {
+             String dataOra = LocalDateTime.now().format(formato);
+             dataAttuale.setText(
+                 dataOra.substring(0, 1).toUpperCase(Locale.ITALIAN) + dataOra.substring(1)
+             );
+            })
         );
-        orologio.setCycleCount(Timeline.INDEFINITE);
-        orologio.play();
+         orologio.setCycleCount(Timeline.INDEFINITE);
+         orologio.play();
 
         aulaPrenotazioneColumn.setCellFactory(col -> new TableCell<Prenotazione, Aula>() {
             @Override protected void updateItem(Aula aula, boolean empty) {
