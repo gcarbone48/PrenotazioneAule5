@@ -154,7 +154,7 @@ public class GestoreDocenti implements Serializable{
     public List<Docente> ricercaDocente(String query){
         List<Docente> result = new ArrayList<>();
             if(query == null || query.trim().isEmpty()){
-                return result;
+                return listaOrdinata();
             }
         String filter = query.trim().toLowerCase();
             for(Docente d : docenti){
