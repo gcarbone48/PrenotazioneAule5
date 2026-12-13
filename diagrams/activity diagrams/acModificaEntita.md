@@ -1,21 +1,17 @@
 ```mermaid
 flowchart TD
-    Start((Inizio)) --> Input{"Parametri validi?"}
-    Input -- No --> Invalid["Restituisci DATI_NON_VALIDI"] --> End(((Fine)))
-    Input -- Sì --> Backup["Memorizza i valori precedenti<br/>Per Aula, ricerca per ID"]
-    Backup -- "Aula assente" --> Missing["Restituisci NON_TROVATO"] --> End
-    Backup --> Modify["Applica la modifica tramite il gestore"]
-    Modify --> Result{"Modifica riuscita?"}
-    Result -- No --> Reject["Restituisci l'EsitoTm corrispondente"] --> End
-
-    Result -- Sì --> SaveEntity["Salva l'anagrafica"]
-    SaveEntity -- "ScritturaException" --> Restore["Ripristina i valori precedenti in memoria"]
-    SaveEntity -- "Riuscito" --> SaveBookings["Salva le prenotazioni"]
-    SaveBookings -- "Riuscito" --> Success["Restituisci SUCCESS"] --> End
-    SaveBookings -- "ScritturaException" --> Restore
-
-    Restore --> Written{"Anagrafica già salvata?"}
-    Written -- No --> Error["Restituisci ERRORE_SALVATAGGIO"] --> End
-    Written -- Sì --> Rewrite["Riscrivi l'anagrafica con i valori ripristinati"]
-    Rewrite --> Error
+    I((Inizio)) --> A["TaskManager:<br/>modificaEntitàTm(rif, nuovaEntità)"]
+    A --> B["copia = new Entita(rifData...)<br/>(salva stato precedente)"]
+    B --> C["esito = gestoreEntità.modificaEntità(rif, nuoviCampi...)"]
+    C --> D{esito == OK?}
+    D -- No --> E["Restituisci EsitoTm (esito)"]
+    D -- Sì --> F["fileManager.salvaEntità(gestoreEntità)<br/>fileManager.salvaPrenotazioni(gp)"]
+    F --> G{Scritture riuscite?}
+    G -- Sì --> H["Restituisci<br/>EsitoTm.SUCCESS"]
+    G -- "No (ScritturaException)" --> L["gestoreEntità.modificaEntità(rif, copia.getCampi()...)"]
+    L --> M["fileManager.salvaEntità(gestoreEntità)<br/>(riallinea il file delle entità)"]
+    M --> N["Restituisci<br/>EsitoTm.ERRORE_SALVATAGGIO"]
+    E --> Z(((Fine)))
+    H --> Z
+    N --> Z
 ```
