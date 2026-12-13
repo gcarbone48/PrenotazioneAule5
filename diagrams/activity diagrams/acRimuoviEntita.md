@@ -15,9 +15,10 @@ flowchart TD
     SalvaPren --> CheckExc{"ScritturaException<br/>in uno dei due salvataggi?"}
 
     CheckExc -- Sì --> Rollback["TM: Rollback in memoria<br/>GE.aggiungiEntità(rimosso)<br/>GP.ripristinaPrenotazioni(rimosse)"]
-    Rollback --> ErrSave["TM: Ritorna EsitoTm.ERRORE_SALVATAGGIO"]
+    Rollback --> Riallinea["FM: salvaEntità(ge)<br/>(riallinea il file delle entità)"]
+    Riallinea --> ErrSave["TM: Ritorna EsitoTm.ERRORE_SALVATAGGIO"]
     ErrSave --> End
 
     CheckExc -- No --> OkOut["TM: Ritorna EsitoTm.SUCCESS"]
     OkOut --> End
-```
+    ```
