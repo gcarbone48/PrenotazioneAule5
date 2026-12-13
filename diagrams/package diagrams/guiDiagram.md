@@ -2,20 +2,20 @@
 classDiagram
     direction TB
 
-    namespace it_unisa_diem_se_prenotazioneaule5_gui {
+    namespace it.unisa.diem.se.prenotazioneaule5.gui {
         class ControllerMain
         class PrenotazioneDialogController
         class AulaDialogController
         class DocenteDialogController
     }
 
-    namespace it_unisa_diem_se_prenotazioneaule5_managers {
+    namespace it.unisa.diem.se.prenotazioneaule5.managers {
         class TaskManager
         class EsitoTm
         class FileManager
     }
 
-    namespace it_unisa_diem_se_prenotazioneaule5_entities {
+    namespace it.unisa.diem.se.prenotazioneaule5.entities {
         class Prenotazione
         class Aula
         class Docente
