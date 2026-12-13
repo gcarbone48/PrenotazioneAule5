@@ -2,13 +2,13 @@
 %% Diagramma di sequenza: aggiunta prenotazione (flusso senza conflitti)
 sequenceDiagram
     autonumber
-    actor Utente as Chiamante
+    actor Operatore as Operatore
     participant Ctrl as Controller
     participant Gestore as gestorePrenotazioni
     participant Pren as Prenotazione (p)
     participant FileMgr as fileManager
 
-    Utente->>Ctrl: aggiungiPrenotazioneTm(p)
+    Operatore->>Ctrl: aggiungiPrenotazioneTm(p)
     activate Ctrl
 
     Ctrl->>Gestore: aggiungiPrenotazione(p)
@@ -47,6 +47,6 @@ sequenceDiagram
     FileMgr-->>Ctrl: void (salvato)
     deactivate FileMgr
 
-    Ctrl-->>Utente: EsitoTm.SUCCESS
+    Ctrl-->>Operatore: EsitoTm.SUCCESS
     deactivate Ctrl
 ```
