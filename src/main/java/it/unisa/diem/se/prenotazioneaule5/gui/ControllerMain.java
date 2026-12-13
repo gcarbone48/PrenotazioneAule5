@@ -45,6 +45,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.util.Duration;
 
 
@@ -295,10 +296,22 @@ public class ControllerMain implements Initializable {
         });
         
         PrenotazioniTab.selectedProperty().addListener((osservabile, prima, selezionata) -> {
-        if (selezionata) {
-            prenotazioniTable.refresh();
-        }
-    });
+            if (selezionata) {
+                prenotazioniTable.refresh();
+            }
+              
+        });
+        
+        Platform.runLater(() -> {
+                tabPane.getScene().getWindow().setOnCloseRequest(event -> {
+                    EsitoTm esito = taskManager.salva();
+
+                    if (esito != EsitoTm.SUCCESS) {
+                        event.consume();
+                        mostraErrore("Salvataggio", esito.getMessaggio());
+                    }
+                });
+        });
     }
       
 
