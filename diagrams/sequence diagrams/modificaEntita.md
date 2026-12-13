@@ -1,28 +1,22 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Operatore
+    actor O as Operatore
     participant TM as TaskManager
-    participant GE as GestoreEntità<br/>(GestoreDocenti / GestoreAule)
+    participant GE as GestoreEntità
     participant FM as FileManager
 
-    Operatore->>+TM: modificaEntitàTm(rif, nuovaEntità)
+    O->>TM: modificaEntitàTm(rif, nuovaEntità)
+    Note over TM: Memorizza i valori precedenti
+    TM->>GE: modificaEntità(rif, nuoviCampi)
+    GE-->>TM: EsitoEntità.OK
 
-    opt entità = Aula
-        TM->>+GE: ricercaId(vecchioId)
-        GE-->>-TM: vecchia: Aula
-    end
-    Note over TM: memorizza i campi attuali per un eventuale rollback
+    TM->>FM: salvaEntità(ge)
+    FM-->>TM: Scrittura completata
 
-    TM->>+GE: modificaEntità(rif, nuoviCampi...)
-    GE-->>-TM: EsitoEntità.OK
+    TM->>FM: salvaPrenotazioni(gp)
+    FM-->>TM: Scrittura completata
 
-    TM->>+FM: salvaEntità(ge: GestoreEntità)
-    FM-->>-TM: void
-
-    TM->>+FM: salvaPrenotazioni(gp: GestorePrenotazioni)
-    FM-->>-TM: void
-
-    TM-->>-Operatore: EsitoTm.SUCCESS
+    TM-->>O: EsitoTm.SUCCESS
 
 ```
