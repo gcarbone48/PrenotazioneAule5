@@ -152,7 +152,7 @@ public class GestoreDocentiTest {
         List<Docente> risultati = gd.ricercaDocente(null);
 
         assertNotNull(risultati);
-        assertTrue(risultati.isEmpty());
+        assertEquals(1, risultati.size());
     }
 
     @Test
@@ -163,7 +163,7 @@ public class GestoreDocentiTest {
         List<Docente> risultati = gd.ricercaDocente("   ");
 
         assertNotNull(risultati);
-        assertTrue(risultati.isEmpty());
+        assertEquals(1, risultati.size());
     }
 
     @Test

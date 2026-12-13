@@ -1,27 +1,20 @@
 ```mermaid
-    %% Diagramma di sequenza: UC11 - Ricerca in Lista Docenti
 sequenceDiagram
     autonumber
     actor Operatore
     participant TM as :TaskManager
     participant GD as gestoreDocenti:GestoreDocenti
 
-    Operatore ->> TM: cercaDocenti(query: String)
-    activate TM
-
-    TM ->> GD: ricercaDocente(query)
-    activate GD
+    Operatore->>+TM: cercaDocenti(query: String)
+    TM->>+GD: ricercaDocente(query)
 
     alt query == null || query.trim().isEmpty()
-        Note over GD: risultati = [] (lista vuota)
-    else query non vuota
+        GD->>+GD: listaOrdinata()
+        GD-->>-GD: risultati: List<Docente>
+    else query non vuoto
+        Note over GD: Normalizza query e l'oggetto della ricerca(rimuove spazi, lowercase)<br/>e filtra docenti per cognome o e-mail<br/>mantenendo l'ordinamento del TreeSet
     end
 
-    GD -->> TM: risultati: List<Docente>
-    deactivate GD
-
-    TM -->> Operatore: risultati: List<Docente>
-    deactivate TM
-
-   
+    GD-->>-TM: risultati: List<Docente>
+    TM-->>-Operatore: risultati: List<Docente>
 ```
