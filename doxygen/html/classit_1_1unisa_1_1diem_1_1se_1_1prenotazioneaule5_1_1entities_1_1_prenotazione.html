@@ -235,7 +235,9 @@ dataInizio != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null </dd>
 <dd>
 oraFine.isAfter(oraInizio) </dd>
 <dd>
-!ricorrente || (dataFine != null &amp;&amp; dataFine.isAfter(dataInizio))</dd></dl>
+</dd>
+<dd>
+!ricorrente || (dataFine != null &amp;&amp; !dataFine.isBefore(dataInizio))</dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a291ecf394e0e5be69ded7363282cbe16" title="Indica se la prenotazione fa parte di una serie ricorrente.">isRicorrente()</a> == ricorrente </dd>
 <dd>
 !isRicorrente() =&gt; <a class="el" href="#a996a41057363aa8f59505225700d8b71" title="Restituisce la data di fine della prenotazione.">getDataFine()</a>.equals(getDataInizio()) </dd>

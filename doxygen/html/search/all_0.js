@@ -12,5 +12,6 @@ var searchData=
   ['aula_5fnull_9',['AULA_NULL',['../enumit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_esito_aula.html#a20efd2d93014c6cdd44751245ea17b68',1,'it::unisa::diem::se::prenotazioneaule5::gestori::EsitoAula']]],
   ['aula_5foccupata_10',['AULA_OCCUPATA',['../enumit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_esito_prenotazione.html#a2358fabb4f0662c4bed980697ef250ca',1,'it.unisa.diem.se.prenotazioneaule5.gestori.EsitoPrenotazione.AULA_OCCUPATA'],['../enumit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1managers_1_1_esito_tm.html#afe0d66ba62f89f0239328e8af7fd9a7a',1,'it.unisa.diem.se.prenotazioneaule5.managers.EsitoTm.AULA_OCCUPATA']]],
   ['aula_5fok_11',['AULA_OK',['../enumit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gestori_1_1_esito_aula.html#afe037eb4b574bb11b51c9dba6950eaa6',1,'it::unisa::diem::se::prenotazioneaule5::gestori::EsitoAula']]],
-  ['auladialogcontroller_12',['AulaDialogController',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_aula_dialog_controller.html',1,'it::unisa::diem::se::prenotazioneaule5::gui']]]
+  ['auladialogcontroller_12',['AulaDialogController',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_aula_dialog_controller.html',1,'it::unisa::diem::se::prenotazioneaule5::gui']]],
+  ['auletest_13',['AuleTest',['../classit_1_1unisa_1_1diem_1_1se_1_1prenotazione5_1_1test_1_1entities_1_1_aule_test.html',1,'it::unisa::diem::se::prenotazione5::test::entities']]]
 ];
