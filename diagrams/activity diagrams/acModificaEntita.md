@@ -1,21 +1,17 @@
 ```mermaid
 flowchart TD
-    Start((Inizio)) --> CallMod["TaskManager: modificaEntitàTm(rif, nuovaEntità)"]
-    CallMod --> CheckNull{"rif == null o nuovaEntità == null?"}
-    CheckNull -- Sì --> RetDati["Restituisci EsitoTm.DATI_NON_VALIDI"] --> End(((Fine)))
-
-    CheckNull -- No --> SaveOld["Memorizza i campi attuali dell'entità<br/>(per Aula: vecchia = ricercaId(vecchioId),<br/>se null restituisce NON_TROVATO)"]
-
-    SaveOld --> ExecMod["esito = gestoreEntità.modificaEntità(rif, nuoviCampi...)"]
-    ExecMod --> CheckEsito{"esito == OK?"}
-
-    CheckEsito -- No --> RetAnn["Restituisci traduci(esito) in EsitoTm<br/>(NON_TROVATO / ID_DUPLICATO / EMAIL_DUPLICATA)"] --> End
-
-    CheckEsito -- Sì --> CallSalva["fileManager.salvaEntità(gestoreEntità)<br/>fileManager.salvaPrenotazioni(gestorePrenotazioni)"]
-    CallSalva --> CheckScrittura{"Scrittura riuscita?"}
-
-    CheckScrittura -- Sì --> RetOk["Restituisci EsitoTm.SUCCESS"] --> End
-
-    CheckScrittura -- No (ScritturaException) --> Restore["gestoreEntità.modificaEntità(rif, campi memorizzati...)"]
-    Restore --> RetErr["Restituisci EsitoTm.ERRORE_SALVATAGGIO"] --> End
+    I((Inizio)) --> A["TaskManager:<br/>modificaEntitàTm(rif, nuovaEntità)"]
+    A --> B["copia = new Entita(rifData...)<br/>(salva stato precedente)"]
+    B --> C["esito = gestoreEntità.modificaEntità(rif, nuoviCampi...)"]
+    C --> D{esito == OK?}
+    D -- No --> E["Restituisci EsitoTm (esito)"]
+    D -- Sì --> F["fileManager.salvaEntità(gestoreEntità)<br/>fileManager.salvaPrenotazioni(gp)"]
+    F --> G{Scritture riuscite?}
+    G -- Sì --> H["Restituisci<br/>EsitoTm.SUCCESS"]
+    G -- "No (ScritturaException)" --> L["gestoreEntità.modificaEntità(rif, copia.getCampi()...)"]
+    L --> M["fileManager.salvaEntità(gestoreEntità)<br/>(riallinea il file delle entità)"]
+    M --> N["Restituisci<br/>EsitoTm.ERRORE_SALVATAGGIO"]
+    E --> Z(((Fine)))
+    H --> Z
+    N --> Z
 ```

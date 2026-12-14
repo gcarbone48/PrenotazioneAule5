@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Controller JavaFX per la finestra di dialogo di inserimento e modifica prenotazione.  
+<p>Controller JavaFX per la finestra di dialogo di inserimento prenotazione.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.se.prenotazioneaule5.gui.PrenotazioneDialogController:</div>
@@ -125,13 +125,13 @@ Inheritance diagram for it.unisa.diem.se.prenotazioneaule5.gui.PrenotazioneDialo
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a07f2dda626a284ede3ea7194ac50891c" id="r_a07f2dda626a284ede3ea7194ac50891c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07f2dda626a284ede3ea7194ac50891c">initialize</a> (URL url, ResourceBundle rb)</td></tr>
 <tr class="memdesc:a07f2dda626a284ede3ea7194ac50891c"><td class="mdescLeft">&#160;</td><td class="mdescRight">metodo chiamato immediatamente da JavaFX per caricare le risorse. Bisogna inizializzare cbNPtipoAttivita, cbNPoraInizio, cbNPoraFine, e gestire chbNPricorrente (dpNPdataFine disabilitato di default)  <br /></td></tr>
-<tr class="memitem:af3d9917361f6fe38ddf8d5098c77cf6b" id="r_af3d9917361f6fe38ddf8d5098c77cf6b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af3d9917361f6fe38ddf8d5098c77cf6b">initData</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_docente.html">Docente</a> &gt; docenti, List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html">Aula</a> &gt; aule, <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_prenotazione.html">Prenotazione</a> prenotazioneDaModificare)</td></tr>
-<tr class="memdesc:af3d9917361f6fe38ddf8d5098c77cf6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Popola cbNPdocente e cbNPaula con le liste passate dal MainController e, se prenotazioneDaModificare != null, precompila i campi del form in modalità modifica.  <br /></td></tr>
+<tr class="memitem:a006650ddb6fdf695197a6f7ff96bcd28" id="r_a006650ddb6fdf695197a6f7ff96bcd28"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a006650ddb6fdf695197a6f7ff96bcd28">initData</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_docente.html">Docente</a> &gt; docenti, List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html">Aula</a> &gt; aule)</td></tr>
+<tr class="memdesc:a006650ddb6fdf695197a6f7ff96bcd28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Popola cbNPdocente e cbNPaula con le liste passate dal <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_controller_main.html">ControllerMain</a>.  <br /></td></tr>
 <tr class="memitem:a712579d930956ede24c88e16fa3be21c" id="r_a712579d930956ede24c88e16fa3be21c"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a712579d930956ede24c88e16fa3be21c">costruisciPrenotazione</a> ()</td></tr>
 <tr class="memdesc:a712579d930956ede24c88e16fa3be21c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce e restituisce l'oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_prenotazione.html" title="Rappresenta una prenotazione di un&#39;aula universitaria gestita dal sistema.">Prenotazione</a> a partire dai valori inseriti nei controlli del form.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Controller JavaFX per la finestra di dialogo di inserimento e modifica prenotazione. </p>
+<div class="textblock"><p>Controller JavaFX per la finestra di dialogo di inserimento prenotazione. </p>
 <dl class="section invariant"><dt>Invariant</dt><dd>I componenti @FXML sono inizializzati dal loader JavaFX prima dell'invocazione di initialize. </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>giuse </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -156,8 +156,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="af3d9917361f6fe38ddf8d5098c77cf6b" name="af3d9917361f6fe38ddf8d5098c77cf6b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af3d9917361f6fe38ddf8d5098c77cf6b">&#9670;&#160;</a></span>initData()</h2>
+<a id="a006650ddb6fdf695197a6f7ff96bcd28" name="a006650ddb6fdf695197a6f7ff96bcd28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a006650ddb6fdf695197a6f7ff96bcd28">&#9670;&#160;</a></span>initData()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -170,27 +170,21 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>aule</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazioneDaModificare</em></span>&#160;)</td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>aule</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Popola cbNPdocente e cbNPaula con le liste passate dal MainController e, se prenotazioneDaModificare != null, precompila i campi del form in modalità modifica. </p>
+<p>Popola cbNPdocente e cbNPaula con le liste passate dal <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_controller_main.html">ControllerMain</a>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">docenti</td><td>lista dei docenti per popolare la comboBox </td></tr>
     <tr><td class="paramname">aule</td><td>lista delle aule per popolare la comboBox </td></tr>
-    <tr><td class="paramname">prenotazioneDaModificare</td><td>null se è nuova, valorizzata per modifica</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>docenti != null &amp;&amp; aule != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Le tendine di docenti e aule sono popolate e i campi riflettono la modalità </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le tendine di docenti e aule sono popolate </dd></dl>
 
 </div>
 </div>

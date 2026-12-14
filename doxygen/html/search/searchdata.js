@@ -1,7 +1,7 @@
 var indexSectionsWithContent =
 {
   0: "acdefghilmnprstv",
-  1: "acdefglpst",
+  1: "acdefglmpst",
   2: "acdefghilmprstv",
   3: "adeilnps"
 };

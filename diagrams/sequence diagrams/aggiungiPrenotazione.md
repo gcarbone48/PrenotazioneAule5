@@ -2,68 +2,51 @@
 %% Diagramma di sequenza: aggiunta prenotazione (flusso senza conflitti)
 sequenceDiagram
     autonumber
-    actor Operatore
-    participant TM as taskManager:TaskManager
-    participant GP as gestorePrenotazioni:GestorePrenotazioni
-    participant P as p:Prenotazione
-    participant Occ as occ:Prenotazione
-    participant FM as fileManager:FileManager
+    actor Operatore as Operatore
+    participant TaskManager as TaskManager
+    participant Gestore as gestorePrenotazioni
+    participant Pren as Prenotazione (p)
+    participant FileManager as FileManager
 
-    Operatore ->> TM: aggiungiPrenotazioneTm(p)
-    activate TM
+    Operatore->>TaskManager: aggiungiPrenotazioneTm(p)
+    activate TaskManager
 
-    TM ->> GP: aggiungiPrenotazione(p)
-    activate GP
+    TaskManager->>Gestore: aggiungiPrenotazione(p)
+    activate Gestore
 
-    Note over GP: nuovePrenotazioni = [p]
+    %% Fase 1: Gestione ricorrenza
+    Gestore->>Pren: isRicorrente()
+    activate Pren
+    Pren-->>Gestore: boolean
+    deactivate Pren
 
-    GP ->> P: isRicorrente()
-    activate P
-    P -->> GP: ricorrente: boolean
-    deactivate P
-
-    opt ricorrente == true
-        GP ->> P: getDataInizio()
-        activate P
-        P -->> GP: data
-        deactivate P
-
-        GP ->> P: getDataFine()
-        activate P
-        P -->> GP: dataFine
-        deactivate P
-
-        loop finché data + 1 settimana non supera dataFine
-            Note over GP: data = data + 1 settimana
-            GP ->> Occ: new Prenotazione(campi di p, data, dataFine, idSerie)
-            Note over GP: nuovePrenotazioni.add(occ)
+    opt Se p è ricorrente
+        loop Fino a dataFine (+1 settimana)
+            create participant Occ as occ : Prenotazione
+            Gestore->>Occ: new Prenotazione(...)
         end
     end
 
-    loop per ogni pi in nuovePrenotazioni (fase 1: verifica)
-        GP ->> GP: isAulaDisponibile(aula, data, oraInizio, oraFine)
-        activate GP
-        deactivate GP
-        GP ->> GP: isDocenteDisponibile(docente, data, oraInizio, oraFine)
-        activate GP
-        deactivate GP
-    end
-    Note over GP: tutte le verifiche restituiscono true (flusso senza conflitti):<br/>al primo conflitto il metodo restituisce AULA_OCCUPATA<br/>o DOCENTE_OCCUPATO senza aver inserito nulla
-
-    loop per ogni pi in nuovePrenotazioni (fase 2: inserimento)
-        GP ->> GP: inserisce pi nella mappa (chiave = dataInizio di pi)
-        activate GP
-        deactivate GP
+    %% Fase 2: Validazione disponibilità
+    loop Per ogni prenotazione (pi) nella lista
+        Gestore->>Gestore: isAulaDisponibile(...)
+        Gestore->>Gestore: isDocenteDisponibile(...)
     end
 
-    GP -->> TM: EsitoPrenotazione.PRENOTAZIONE_OK
-    deactivate GP
+    %% Fase 3: Salvataggio in memoria
+    loop Per ogni prenotazione (pi) nella lista
+        Gestore->>Gestore: aggiungi a mappa prenotazioni
+    end
 
-    TM ->> FM: salvaPrenotazioni(gp)
-    activate FM
-    FM -->> TM: void
-    deactivate FM
+    Gestore-->>TaskManager: EsitoPrenotazione.PRENOTAZIONE_OK
+    deactivate Gestore
 
-    TM -->> Operatore: EsitoTm.SUCCESS
-    deactivate TM
+    %% Fase 4: Persistenza su file
+    TaskManager->>FileManager: salvaPrenotazioni(gestorePrenotazioni)
+    activate FileManager
+    FileManager-->>TaskManager: void (salvato)
+    deactivate FileManager
+
+    TaskManager-->>Operatore: EsitoTm.SUCCESS
+    deactivate TaskManager
 ```

@@ -123,10 +123,10 @@ Inheritance diagram for it.unisa.diem.se.prenotazioneaule5.gui.AulaDialogControl
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a2db641edc186d37bf048cecf75465d46" id="r_a2db641edc186d37bf048cecf75465d46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2db641edc186d37bf048cecf75465d46">initialize</a> (URL url, ResourceBundle rb)</td></tr>
+<tr class="memdesc:a2db641edc186d37bf048cecf75465d46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il controller della classe.  <br /></td></tr>
 <tr class="memitem:ad103c053d231eb1166e1e447d0ab21e1" id="r_ad103c053d231eb1166e1e447d0ab21e1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad103c053d231eb1166e1e447d0ab21e1">initData</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html">Aula</a> aula)</td></tr>
-<tr class="memdesc:ad103c053d231eb1166e1e447d0ab21e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il controller della classe.  <br /></td></tr>
-<tr class="memitem:a2db641edc186d37bf048cecf75465d46" id="r_a2db641edc186d37bf048cecf75465d46"><td class="memItemLeft"><a id="a2db641edc186d37bf048cecf75465d46" name="a2db641edc186d37bf048cecf75465d46"></a>
-void&#160;</td><td class="memItemRight"><b>initialize</b> (URL url, ResourceBundle rb)</td></tr>
+<tr class="memdesc:ad103c053d231eb1166e1e447d0ab21e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica).  <br /></td></tr>
 <tr class="memitem:a09581a94c61283a5c16d27bbe7664aa9" id="r_a09581a94c61283a5c16d27bbe7664aa9"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a09581a94c61283a5c16d27bbe7664aa9">getAulaInserita</a> ()</td></tr>
 <tr class="memdesc:a09581a94c61283a5c16d27bbe7664aa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legge i campi di testo e restituisce un nuovo oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html" title="Rappresenta un&#39;aula universitaria gestita dal sistema.">Aula</a>.  <br /></td></tr>
 </table>
@@ -169,18 +169,40 @@ void&#160;</td><td class="memItemRight"><b>initialize</b> (URL url, ResourceBund
       </table>
 </div><div class="memdoc">
 
+<p>Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">aula</td><td>L'aula selezionata dalla tabella da modificare </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2db641edc186d37bf048cecf75465d46" name="a2db641edc186d37bf048cecf75465d46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2db641edc186d37bf048cecf75465d46">&#9670;&#160;</a></span>initialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.se.prenotazioneaule5.gui.AulaDialogController.initialize </td>
+          <td>(</td>
+          <td class="paramtype">URL</td>          <td class="paramname"><span class="paramname"><em>url</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ResourceBundle</td>          <td class="paramname"><span class="paramname"><em>rb</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 <p>Inizializza il controller della classe. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">url</td><td>L'ubicazione per risolvere i percorsi relativi, o null. </td></tr>
-    <tr><td class="paramname">rb</td><td>Le risorse utilizzate per localizzare l'oggetto root, o null.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Inizializza i campi del form con i dati di un'aula esistente (Modalità modifica)</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">docente</td><td>L'aula selezionata dalla tabella da modificare </td></tr>
+    <tr><td class="paramname">rb</td><td>Le risorse utilizzate per localizzare l'oggetto root, o null. </td></tr>
   </table>
   </dd>
 </dl>

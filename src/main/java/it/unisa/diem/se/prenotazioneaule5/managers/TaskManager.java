@@ -8,7 +8,7 @@ import it.unisa.diem.se.prenotazioneaule5.gestori.EsitoDocente;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreAule;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestoreDocenti;
 import it.unisa.diem.se.prenotazioneaule5.gestori.GestorePrenotazioni;
-import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.LetturaException;
+import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.PersistenzaException;
 import it.unisa.diem.se.prenotazioneaule5.managers.eccezioni.ScritturaException;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -102,11 +102,13 @@ public class TaskManager{
             this.gestoreDocenti = gdTemp;
             this.gestorePrenotazioni = gpRicollegato;
 
-        } catch (LetturaException e) {
+        } catch (PersistenzaException e) {
             return EsitoTm.ERRORE_CARICAMENTO;
         }
         
-        return EsitoTm.SUCCESS;
+        EsitoTm es = this.salva();
+        
+        return es;
     }
     
     /**
@@ -140,28 +142,36 @@ public class TaskManager{
      * @post Se l'esito è EsitoTm.SUCCESS, il docente viene eliminato dal sistema e con esso
      * le prenotazioni ad esso associate
      */
-    public EsitoTm hardCancelDocente (Docente d){
-        if(d == null)
+    public EsitoTm hardCancelDocente(Docente d) {
+        if (d == null)
             return EsitoTm.DATI_NON_VALIDI;
-        
+
         Docente docenteRimosso = gestoreDocenti.rimuoviDocente(d);
-        if(docenteRimosso == null)
+        if (docenteRimosso == null)
             return EsitoTm.DATI_NON_VALIDI;
-        
-        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazioniDocente(docenteRimosso);
-        
-        try{
+
+        List<Prenotazione> prenotazioniRimosse =
+                gestorePrenotazioni.rimuoviPrenotazioniDocente(docenteRimosso);
+
+        try {
             fileManager.salvaDocenti(gestoreDocenti);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
+        } catch (ScritturaException e) {
             gestoreDocenti.aggiungiDocente(docenteRimosso);
             gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
-            
+
+            try {
+                // Riallinea il file dei docenti
+                fileManager.salvaDocenti(gestoreDocenti);
+            } catch (ScritturaException ex) {
+                //compensazione fallita, verrà ripetuta alla prossima modifica
+            }
+
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
-        
-        return EsitoTm.SUCCESS;
-    }
+
+    return EsitoTm.SUCCESS;
+}
     
     /**
      * @brief Elimina un'aula e rimuove a cascata tutte le prenotazioni ad essa
@@ -176,30 +186,36 @@ public class TaskManager{
      * @post Se l'esito è EsitoTm.SUCCESS, l'aula viene eliminata dal sistema e con essa
      * le prenotazioni ad essa associate
      */
-    public EsitoTm hardCancelAula (Aula a){
-        if(a == null)
+    public EsitoTm hardCancelAula(Aula a) {
+        if (a == null)
             return EsitoTm.DATI_NON_VALIDI;
-        
-        Aula aulaRimossa = gestoreAule.rimuoviAula(a);
-        if(aulaRimossa == null)
-            return EsitoTm.DATI_NON_VALIDI;
-        
-        List<Prenotazione> prenotazioniRimosse = gestorePrenotazioni.rimuoviPrenotazioniAula(aulaRimossa);
 
-        
-        
-        try{
+        Aula aulaRimossa = gestoreAule.rimuoviAula(a);
+        if (aulaRimossa == null)
+            return EsitoTm.DATI_NON_VALIDI;
+
+        List<Prenotazione> prenotazioniRimosse =
+                gestorePrenotazioni.rimuoviPrenotazioniAula(aulaRimossa);
+
+        try {
             fileManager.salvaAule(gestoreAule);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
+        } catch (ScritturaException e) {
             gestoreAule.aggiungiAula(aulaRimossa);
             gestorePrenotazioni.ripristinaPrenotazioni(prenotazioniRimosse);
-            
-            return EsitoTm.ERRORE_SALVATAGGIO;
-        }
-        
-        return EsitoTm.SUCCESS;
+
+            try {
+                // Riallinea il file delle aule
+                fileManager.salvaAule(gestoreAule);
+            } catch (ScritturaException ex) {
+                //compensazione fallita, verrà ripetuta alla prossima modifica
+            }
+
+        return EsitoTm.ERRORE_SALVATAGGIO;
     }
+
+    return EsitoTm.SUCCESS;
+}
     
     /**
      * @brief Aggiunge una nuova aula al sistema e aggiorna il file di persistenza.
@@ -271,12 +287,18 @@ public class TaskManager{
                 break;
         }
         
-        try{
+        try {
             fileManager.salvaAule(gestoreAule);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
-            // questa modificaAula restituisce SEMPRE AULA_OK, quindi no problem tt ok sn contento
+        } catch (ScritturaException e) {
             gestoreAule.modificaAula(a.getId(), oldId, oldNome, oldEdificio, oldPiano, oldCapienza);
+
+            try {
+                fileManager.salvaAule(gestoreAule);
+            } catch (ScritturaException ex) {
+                // Compensazione fallita
+            }
+
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
@@ -461,17 +483,25 @@ public class TaskManager{
                 
             case EMAIL_DUPLICATA:
                 return EsitoTm.EMAIL_DUPLICATA;
-                
+            case DOCENTE_NULL:
+                return EsitoTm.DATI_NON_VALIDI;
             default:
                 break;
         
         }
         
-        try{
+        try {
             fileManager.salvaDocenti(gestoreDocenti);
             fileManager.salvaPrenotazioni(gestorePrenotazioni);
-        }catch(ScritturaException e){
+        } catch (ScritturaException e) {
             gestoreDocenti.modificaDocente(d, oldNome, oldCognome, oldEmail);
+
+            try {
+                fileManager.salvaDocenti(gestoreDocenti);
+            } catch (ScritturaException ex) {
+                // Compensazione fallita
+            }
+
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
         
