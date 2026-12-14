@@ -80,12 +80,7 @@ public class TaskManager{
                 Docente d = cercaDocenteEmail(gdTemp, p.getDocente().getEmail());
                 Aula a = gaTemp.ricercaId(p.getAula().getId());
                 
-                /*
-                 Allora la situazione è questa, se non viene trovato il docente o l'aula andiamo avanti, altrimenti fallirebbe tutto il caricamento.
-                 Non so però quando può accadere una cosa del genere, spero mai!!! FNS
-                */
-                
-                // Sono sempre io, non dovrebbe accadere mai! andiamo a gonfie vele....
+           
                 if (a != null && d != null) {
                     Prenotazione pCollegata = p.isRicorrente()
                     ? new Prenotazione(a, d, p.getAttivita(), p.getNomeAttivita(), p.getDataInizio(), p.getDataFine(), p.getOraInizio(), p.getOraFine(), p.getIdSerie())
@@ -238,7 +233,6 @@ public class TaskManager{
         try{
             fileManager.salvaAule(gestoreAule);
         }catch(ScritturaException e){
-            // non fallisce mai perché è stata appena aggiunta
             gestoreAule.rimuoviAula(a);
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
@@ -365,7 +359,7 @@ public class TaskManager{
      * @post Lo stato corrente rimane invariato.
      */
     
-    /* SE VOGLIAMO POSSIAMO TENERLA. <---------------
+    /* 
     public List<Aula> filtraAule(String nome, String codice, int capienza) {
         return null;
     }*/
@@ -448,7 +442,6 @@ public class TaskManager{
         try{
             fileManager.salvaDocenti(gestoreDocenti);
         }catch(ScritturaException e){
-            // non fallisce mai perché è stato appena aggiunto!
             gestoreDocenti.rimuoviDocente(d);
             return EsitoTm.ERRORE_SALVATAGGIO;
         }
