@@ -424,7 +424,7 @@ public class ControllerMain implements Initializable {
             aulaPickerPrenotazioni.getItems().setAll(aule);
             if (!aule.contains(aulaPickerPrenotazioni.getValue())) aulaPickerPrenotazioni.setValue(null);
             prenotazioniTable.getItems().setAll(taskManager.getListaPrenotazioniAttive());
-            lblResultAule.setText("Aula rimossa e prenotazioni associate eliminate."); // REQUISITO NICE TO HAVE
+            lblResultAule.setText("Aula rimossa e prenotazioni associate eliminate."); 
         } else mostraErrore("Rimozione aula", esito.getMessaggio());
     }
 
@@ -563,7 +563,7 @@ public class ControllerMain implements Initializable {
             docentePickerPrenotazione.getItems().setAll(docenti);
             if (!docenti.contains(docentePickerPrenotazione.getValue())) docentePickerPrenotazione.setValue(null);
             prenotazioniTable.getItems().setAll(taskManager.getListaPrenotazioniAttive());
-            lblResultDocenti.setText("Docente rimosso e prenotazioni associate eliminate."); //REQUISITO NICE TO HAVE
+            lblResultDocenti.setText("Docente rimosso e prenotazioni associate eliminate.");
         } else mostraErrore("Rimozione docente", esito.getMessaggio());
     }
     
