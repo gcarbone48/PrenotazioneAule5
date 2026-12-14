@@ -70,7 +70,7 @@ public class FileManager{
         if(ga == null)
             throw new IllegalArgumentException("GestoreAule non può essere null!");
         
-        // qui gestisce il file, se non esiste la directory la crea let's go!!
+        // qui gestisce il file, se non esiste la directory la crea
         File file = new File(pathAule);
         File parentDir = file.getParentFile();
         if(parentDir != null && !parentDir.exists())
