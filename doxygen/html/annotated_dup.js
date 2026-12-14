@@ -26,6 +26,7 @@ var annotated_dup =
                 [ "PrenotazioneDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_prenotazione_dialog_controller.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_prenotazione_dialog_controller" ]
               ] ],
               [ "main", null, [
+                [ "Launcher", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1main_1_1_launcher.html", null ],
                 [ "Main", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1main_1_1_main.html", null ]
               ] ],
               [ "managers", null, [

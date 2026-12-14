@@ -31,6 +31,7 @@ var hierarchy =
       [ "it.unisa.diem.se.prenotazioneaule5.gui.DocenteDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_docente_dialog_controller.html", null ],
       [ "it.unisa.diem.se.prenotazioneaule5.gui.PrenotazioneDialogController", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1gui_1_1_prenotazione_dialog_controller.html", null ]
     ] ],
+    [ "it.unisa.diem.se.prenotazioneaule5.main.Launcher", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1main_1_1_launcher.html", null ],
     [ "it.unisa.diem.se.prenotazione5.test.entities.PrenotazioneTest", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazione5_1_1test_1_1entities_1_1_prenotazione_test.html", null ],
     [ "Serializable", null, [
       [ "it.unisa.diem.se.prenotazioneaule5.entities.Aula", "classit_1_1unisa_1_1diem_1_1se_1_1prenotazioneaule5_1_1entities_1_1_aula.html", null ],
