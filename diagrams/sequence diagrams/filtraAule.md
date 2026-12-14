@@ -23,7 +23,7 @@ sequenceDiagram
 
         GA-->>-TM: risultato
     else param non valido (null / minore o uguale a 0)
-        Note over TM: risultato = []
+        Note over TM: risultato = null
     end
 
     TM-->>-Operatore: risultato

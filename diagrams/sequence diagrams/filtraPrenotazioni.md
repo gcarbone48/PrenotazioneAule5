@@ -10,7 +10,7 @@ sequenceDiagram
     Operatore ->>+ TM: filtraPrenotazioniTm(a, d)
     TM ->>+ GP: filtraPrenotazioni(a, d)
 
-    Note over GP: crea listaRisultato vuota e cattura istante attuale
+    Note over GP: crea listaRisultato vuota
 
     loop per ogni prenotazione p in collezione
         GP ->>+ P: isScaduta()

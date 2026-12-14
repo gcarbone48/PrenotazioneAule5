@@ -19,7 +19,7 @@ sequenceDiagram
             end
         end
     else parametri non validi
-        Note over TM: disponibili = []
+        Note over TM: disponibili = null
     end
     TM-->>-Operatore: disponibili
 ```

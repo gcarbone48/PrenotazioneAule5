@@ -341,28 +341,7 @@ public class TaskManager{
     public List<Aula> getListaAule() {
         return gestoreAule.getAule();
     }
-    
-    /**
-     * @brief Filtra le aule in base a nome, codice identificativo o capienza.
-     *
-     * @param nome Filtro sul nome dell'aula.
-     * @param codice Filtro sul codice identificativo dell'aula.
-     * @param capienza Filtro sulla capienza minima dell'aula.
-     * 
-     * @pre uno tra nome, codice e capienza DEVE essere != null. In particolare se:
-     * nome != null --> codice e capienza == null
-     * codice != null --> nome e capienza == null
-     * capienza != null --> nome e codice == null
-     * 
-     * @return Lista delle aule che soddisfano i criteri di filtro.
-     *
-     * @post Lo stato corrente rimane invariato.
-     */
-    
-    /* 
-    public List<Aula> filtraAule(String nome, String codice, int capienza) {
-        return null;
-    }*/
+   
     
     /**
      * @brief Restituisce una lista delle aule che hanno il nome compatibile a quello passato
@@ -403,7 +382,7 @@ public class TaskManager{
     }
     
     /**
-     * @brief Restituisce una lista delle aule che hanno uan capienza compatibile a quella passata
+     * @brief Restituisce una lista delle aule che hanno una capienza compatibile a quella passata
      * come parametro
      * 
      * @pre n > 0

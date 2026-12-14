@@ -12,7 +12,7 @@ sequenceDiagram
         GD->>+GD: listaOrdinata()
         GD-->>-GD: risultati: List<Docente>
     else query non vuoto
-        Note over GD: Normalizza query e l'oggetto della ricerca(rimuove spazi, lowercase)<br/>e filtra docenti per cognome o e-mail<br/>mantenendo l'ordinamento del TreeSet
+        Note over GD: Normalizza query e l'oggetto della ricerca(trim, lowercase)<br/>e filtra docenti per cognome o e-mail<br/>mantenendo l'ordinamento del TreeSet
     end
 
     GD-->>-TM: risultati: List<Docente>

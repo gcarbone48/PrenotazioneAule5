@@ -11,8 +11,7 @@ sequenceDiagram
     TM->>GP: visualizzaPrenotazioniDefault()
     activate GP
 
-    Note over GP: 1. Cattura l'istante attuale (adesso)<br/>2. Filtra le attive (isScaduta() == false)<br/>3. Ordina secondo i criteri standard 
-
+    Note over GP: 1. Salta le date passate<br/>2. Per la data odierna tiene solo isScaduta() == false<br/>3. Le date future sono incluse (ordine già garantito da TreeMap/TreeSet)
     loop Per ogni prenotazione in archivio
         GP->>P: isScaduta()
         P-->>GP: boolean
