@@ -49,8 +49,6 @@ public class GestoreAule implements Serializable {
         return EsitoAula.AULA_NULL;
     }
     
-    // TODO: AGGIUNGERE CONTROLLI SULL'AULA
-    
     if (this.aule.containsKey(aula.getId())) {
         return EsitoAula.ID_DUPLICATO; 
     }
